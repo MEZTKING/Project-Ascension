@@ -191,8 +191,15 @@ function Environment.start()
  local function pine(x:number,z:number,scale:number)
   local origin=Vector3.new(x,1,z)
   local yaw=rng:NextNumber(0,6)
+  local tree=Instance.new("Model")
+  tree.Name="GroveTree"
+  tree:SetAttribute("Root",CFrame.new(origin)*CFrame.Angles(0,yaw,0))
+  tree:SetAttribute("Scale",scale)
+  tree:SetAttribute("Species",if (z>53 and math.abs(x)<20) or x==-48 or x==36 then "Cherry" else "Pine")
+  tree.Parent=folder
   local function limb(a:Vector3,b:Vector3,w:number)
    local branch=styled("Bark",Vector3.new(w,w,(b-a).Magnitude),origin+(a+b)/2,"Timber",false)
+   branch.Parent=tree
    branch.CFrame=CFrame.lookAt(branch.Position,origin+b)
   end
   local bend=Vector3.new(math.cos(yaw),0,math.sin(yaw))*scale
@@ -212,6 +219,7 @@ function Environment.start()
     mesh.MeshType=Enum.MeshType.Sphere
     mesh.Scale=Vector3.new(1.17,1.14,1.18)
     mesh.VertexColor=if layer==0 then Vector3.new(.78,.93,.87) else Vector3.new(1.13,1.08,.9)
+    crown.Parent=tree
     mesh.Parent=crown
     crown.Material=Enum.Material.SmoothPlastic
     crown.Color=crown.Color:Lerp(Color3.fromRGB(48,127,99),rng:NextNumber(.1,.65))
