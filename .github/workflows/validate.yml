@@ -1,0 +1,20 @@
+name: Validate prototype
+on: [push, pull_request]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Luau CLI
+        run: |
+          git clone --depth 1 https://github.com/luau-lang/luau.git /tmp/luau
+          cmake -S /tmp/luau -B /tmp/luau/build -DCMAKE_BUILD_TYPE=Release -DLUAU_BUILD_TESTS=OFF
+          cmake --build /tmp/luau/build --target Luau.Repl.CLI Luau.Compile.CLI -j 2
+      - name: Compile source
+        run: find src tests -name '*.luau' -print0 | xargs -0 -n 1 /tmp/luau/build/luau-compile > /dev/null
+      - name: Power rules tests
+        run: /tmp/luau/build/luau tests/power_rules.luau
+      - name: Install Rojo
+        run: cargo install rojo --version 7.5.1 --locked
+      - name: Build place
+        run: rojo build default.project.json -o Ascension.rbxlx
