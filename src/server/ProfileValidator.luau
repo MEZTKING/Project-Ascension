@@ -25,7 +25,7 @@ function Validator.valid(p: any): boolean
   local n=0
   for k,v in pairs(p.Gear) do
    n+=1
-   if not integer(k,1,#p.Gear) or type(v)~="table" or (v.Slot~="Accessory" and v.Slot~="Trinket") or not integer(v.Tier,1,4) or v.Value~=v.Tier*2 or (v.Stat~="Vitality" and v.Stat~="Melee" and v.Stat~="Sword" and v.Stat~="Power") then return false end
+   if not integer(k,1,#p.Gear) or type(v)~="table" or (v.Slot~="Accessory" and v.Slot~="Trinket") or not integer(v.Tier,1,4) or (v.Locked~=nil and type(v.Locked)~="boolean") or v.Value~=v.Tier*2 or (v.Stat~="Vitality" and v.Stat~="Melee" and v.Stat~="Sword" and v.Stat~="Power") then return false end
   end
   if n~=#p.Gear then return false end
  end
