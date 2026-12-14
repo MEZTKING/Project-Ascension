@@ -9,6 +9,7 @@ local Inventory = require(script.Parent.InventoryService)
 local Progress = require(script.Parent.ProgressionService)
 local Visuals = require(script.Parent.CombatVisuals)
 local Forms=require(script.Parent.TransformationService)
+local Gear=require(ReplicatedStorage.Shared.EquipmentRules)
 local Combat = {}
 type State = {Cooldowns:{[string]:number}, Last:number, Dash:number, Reinforced:boolean, Combo:number, ComboUntil:number}
 local states: {[Player]:State} = {}
@@ -122,7 +123,7 @@ function Combat.start(enemies: Folder)
   for i=1,count do
    local target=targets[i]
    local damage=ability.Damage*(if s.Reinforced then 1.02 else 1)
-   damage*=1+0.01*((profile.Stats or {})[slot] or 0)
+   damage*=1+0.01*(((profile.Stats or {})[slot] or 0)+Gear.bonus(profile,slot))
    if slot=="Power" and powerId~="plasma" and stage>=2 and stage<=3 then damage*=if stage==2 then 1.15 else 1.18 end
    local before = target.Humanoid.Health
    local position = target.Root.Position
