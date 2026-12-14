@@ -1,4 +1,12 @@
-# Studio checks for v0.4.6-dev
+# Studio checks for v0.4.7-dev
+
+## Mobile and island iteration
+
+In iPhone 6 Plus simulation, activate Sword, Hit, Power, Reinf., X, V and Dash outside the safe zone facing golems. Check server mastery, reinforcement and dash acceptance. In the first combat pass, simulated buttons yielded six mastery, reinforcement true and an accepted dash. Final retest confirmed the Power selector, reinforcement tint and dash cooldown. QA captures returned a black 3D layer behind the HUD. A fresh desktop Studio instance rendered the coast. Physical multitouch, portrait, camera usability, performance and full visual review remain open. No dedicated new Figma mobile frame was used.
+
+The smoke script now checks the safe spawn, sea, path and shrine. Run without moving until PASS. An initial off-center observation was inconclusive because the character was moving. The isolated retest spawned at (0, 3.97, 25) and passed both server specs and smoke with the island enabled. Water is decorative and falling off the island still leads to respawn.
+
+## Local workflow
 
 Run from the root with Rojo 7.5.1 and the Luau CLI on PATH in PowerShell.
 

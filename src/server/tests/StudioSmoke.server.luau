@@ -17,6 +17,11 @@ local player = assert(Players:GetPlayers()[1],"Player failed to join")
 repeat task.wait(.1) until player:GetAttribute("EquippedPower") or os.clock()>deadline
 local p = assert(Session.get(player),"No temporary session")
 assert(p.Powers.flame and p.EquippedPower=="flame" and not p.Inventory.flame)
+local character = player.Character or player.CharacterAdded:Wait()
+local root = character:WaitForChild("HumanoidRootPart",5)
+assert(root and root:IsA("BasePart") and (root.Position-Vector3.new(0,4,25)).Magnitude<12,"Expected safe spawn")
+local village = workspace.AscensionTraining.Village
+assert(village:FindFirstChild("Sea") and village:FindFirstChild("PilgrimWay") and village:FindFirstChild("SpiritCore"))
 local enemies = workspace.AscensionTraining.Enemies:GetChildren()
 assert(#enemies==5,"Expected five golems")
 for _,model in enemies do

@@ -1,5 +1,6 @@
 # Changelog
 ## v0.4.7-dev
+- Added layered shoreline, sea stacks, tiled routes, lanterns and foliage. Recessed the spawn pad and limited sign visibility. Extended Studio smoke checks for safe spawn and landmarks.
 - Direct compact combat controls for loadouts, attacks, cooldowns, reinforcement, form and dash. Studio phone simulation confirmed power mastery, reinforcement and dash. Locked form activation, physical touch and portrait remain unverified.
 
 ## v0.4.6-dev
