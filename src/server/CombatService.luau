@@ -83,15 +83,19 @@ function Combat.start(enemies: Folder)
   for i=1,count do
    local target=targets[i]
    local damage=math.floor(ability.Damage*(if s.Reinforced then 1.02 else 1))
+   local before = target.Humanoid.Health
+   local position = target.Root.Position
    target.Humanoid:TakeDamage(damage)
-   effect(target.Root.Position,if slot=="Power" then Color3.fromRGB(255,100,30) else Color3.fromRGB(120,210,255))
+   effect(position,if slot=="Power" then Color3.fromRGB(255,100,30) else Color3.fromRGB(120,210,255))
    remote:FireClient(player,"Hit",damage)
-   if target.Humanoid.Health<=0 and not target.Model:GetAttribute("Rewarded") then
+   if before>0 and target.Humanoid.Health<=0 and not target.Model:GetAttribute("Rewarded") then
     target.Model:SetAttribute("Rewarded",true)
-    Inventory.add(profile,"iron_ore",3)
+    local added, reason = Inventory.add(profile,"iron_ore",3)
+    if not added then warn("Training loot rejected", player.UserId, reason) end
     profile.Gold+=10
     profile.Experience+=20
-    remote:FireClient(player,"Loot",3,profile.Gold,profile.Experience)
+    remote:FireClient(player,"Loot",if added then 3 else 0,profile.Gold,profile.Experience)
+    print("[Training] Kill reward",player.UserId,if added then 3 else 0,"iron ore")
    end
   end
  end)
