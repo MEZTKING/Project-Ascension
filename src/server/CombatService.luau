@@ -8,6 +8,7 @@ local Session = require(script.Parent.SessionService)
 local Inventory = require(script.Parent.InventoryService)
 local Progress = require(script.Parent.ProgressionService)
 local Visuals = require(script.Parent.CombatVisuals)
+local Forms=require(script.Parent.TransformationService)
 local Combat = {}
 type State = {Cooldowns:{[string]:number}, Last:number, Dash:number, Reinforced:boolean, Combo:number, ComboUntil:number}
 local states: {[Player]:State} = {}
@@ -39,7 +40,14 @@ function Combat.start(enemies: Folder)
   if now-s.Last<0.08 then return end
   s.Last=now
   if slot=="Utility" then
-   if key=="J" then s.Reinforced=not s.Reinforced; char:SetAttribute("Reinforced",s.Reinforced); Visuals.aura(char,s.Reinforced); remote:FireClient(player,"Reinforcement",s.Reinforced)
+   if key=="G" then
+    if (s.Cooldowns.Form or 0)>now then return end
+    s.Cooldowns.Form=now+1.5
+    local id=profile.EquippedPower
+    local stage=if id and profile.Powers[id] then profile.Powers[id].Evolution else 0
+    local on=Forms.toggle(char,id,stage)
+    if on then remote:FireAllClients("VFXForm",root.CFrame,id) end
+   elseif key=="J" then s.Reinforced=not s.Reinforced; char:SetAttribute("Reinforced",s.Reinforced); Visuals.aura(char,s.Reinforced); remote:FireClient(player,"Reinforcement",s.Reinforced)
    elseif key=="Q" and now-s.Dash>=1.5 then
     s.Dash=now
     local direction = hum.MoveDirection
@@ -152,6 +160,10 @@ function Combat.start(enemies: Folder)
   end
  end)
  local function bind(player: Player)
+  player:GetAttributeChangedSignal("EquippedPower"):Connect(function()
+   local char=player.Character
+   if char and char:GetAttribute("AscensionFormId")~=player:GetAttribute("EquippedPower") then Forms.clear(char) end
+  end)
   player.CharacterAdded:Connect(function(char)
    local s=state(player)
    s.Reinforced=false
