@@ -6,10 +6,11 @@ export type Profile = {
  SchemaVersion: number, Level: number, Experience: number, Gold: number,
  Inventory: {[string]: number}, Collection: {[string]: boolean},
  Powers: {[string]: PowerRecord}, Stats: {[string]:number}?,
+ Gear: {{Slot:string,Tier:number,Stat:string,Value:number}}?, EquippedGear: {[string]:number}?,
  EquippedPower: string?,
 }
 function Schema.new(): Profile
  return {SchemaVersion=1, Level=1, Experience=0, Gold=0,
- Stats={}, Inventory={}, Collection={}, Powers={}, EquippedPower=nil}
+ Gear={}, EquippedGear={}, Stats={}, Inventory={}, Collection={}, Powers={}, EquippedPower=nil}
 end
 return table.freeze(Schema)
