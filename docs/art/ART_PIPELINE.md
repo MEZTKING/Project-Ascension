@@ -12,3 +12,6 @@ Stylized anime fantasy, warm timber and ivory plaster, muted teal roofs, moss gr
 ## Current implementation
 ArtDirection.luau centralizes material colors and built-in Roblox materials. Starter village geometry has timber framing, roof slopes, window frames, layered foliage and shrine details. tools/art/build_textures.py generates deterministic original 512px albedo drafts into art/generated. These are procedural drafts, not hand-painted final textures, and are not yet uploaded or applied in Roblox. Custom meshes, normal/roughness maps, full asset registry and visual review remain pending.
 Run python tools/art/build_textures.py from repository root. Generated maps are reproducible; review them before upload.
+
+## v0.4.3-dev
+Eight draft materials with albedo, normal, roughness and metalness maps (32 PNGs). Normal maps derive from luminance and are provisional. CI validates dimensions, registry status and hashes, publishes generated maps as workflow artifacts. After owner uploads approved maps, fill assetIds and set status approved in manifest, run build_registry.py and commit. ArtDirection applies MaterialVariant only for registered materials; fallback otherwise. v0.4.2 CI passed run 49304744349. New build and visual QA pending.
