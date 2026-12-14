@@ -81,9 +81,9 @@ end
 UIS.InputBegan:Connect(function(input,processed)
  if processed then return end
  local k=input.KeyCode
- if k==Enum.KeyCode.One then slot="Melee"
- elseif k==Enum.KeyCode.Two then slot="Sword"
- elseif k==Enum.KeyCode.Three then slot="Power"
+ if k==Enum.KeyCode.One then slot="Melee"; remote:FireServer("Equip",slot)
+ elseif k==Enum.KeyCode.Two then slot="Sword"; remote:FireServer("Equip",slot)
+ elseif k==Enum.KeyCode.Three then slot="Power"; remote:FireServer("Equip",slot)
  elseif k==Enum.KeyCode.J then remote:FireServer("Utility",k.Name)
  elseif input.UserInputType==Enum.UserInputType.MouseButton1 then attack("M1")
  elseif k==Enum.KeyCode.Z or k==Enum.KeyCode.X or k==Enum.KeyCode.C or k==Enum.KeyCode.V then attack(k.Name)
