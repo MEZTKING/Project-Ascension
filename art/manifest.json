@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "style": "stylized anime fantasy",
+  "resolution": 512,
+  "materials": [
+    {
+      "key": "Timber",
+      "base": [
+        115,
+        78,
+        51
+      ],
+      "pattern": "wood"
+    },
+    {
+      "key": "Stone",
+      "base": [
+        130,
+        139,
+        131
+      ],
+      "pattern": "stone"
+    },
+    {
+      "key": "Roof",
+      "base": [
+        57,
+        83,
+        83
+      ],
+      "pattern": "tile"
+    },
+    {
+      "key": "Plaster",
+      "base": [
+        224,
+        205,
+        170
+      ],
+      "pattern": "plaster"
+    },
+    {
+      "key": "Grass",
+      "base": [
+        105,
+        143,
+        82
+      ],
+      "pattern": "grass"
+    }
+  ]
+}
