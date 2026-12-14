@@ -2,22 +2,7 @@
 local Workspace = game:GetService("Workspace")
 local World = {}
 function World.start(): Folder
- local folder = Instance.new("Folder")
- folder.Name = "AscensionTraining"
- folder.Parent = Workspace
- local floor = Instance.new("Part")
- floor.Name = "Arena"
- floor.Size = Vector3.new(160,2,160)
- floor.Position = Vector3.new(0,0,0)
- floor.Anchored = true
- floor.Color = Color3.fromRGB(55,65,75)
- floor.Parent = folder
- local spawn = Instance.new("SpawnLocation")
- spawn.Size = Vector3.new(8,1,8)
- spawn.Position = Vector3.new(0,2,25)
- spawn.Anchored = true
- spawn.Neutral = true
- spawn.Parent = folder
+ local folder = Workspace:WaitForChild("AscensionTraining") :: Folder
  local enemies = Instance.new("Folder")
  enemies.Name = "Enemies"
  enemies.Parent = folder
