@@ -68,9 +68,14 @@ local function refresh()
  local remaining=math.max(0,dashUntil-os.clock())
  dashButton.Text=if remaining>0 then string.format("Dash %.1fs",remaining) else "Dash [Q]"
  title.Text="TRAINING | "..slot
- local lightning=Players.LocalPlayer:GetAttribute("EquippedPower")=="lightning"
- local group=(Definitions :: any)[if slot=="Power" and lightning then "Lightning" else slot]
- if slot=="Power" then title.Text="TRAINING | "..(if lightning then "Lightning" else "Flame") end
+ local id=tostring(Players.LocalPlayer:GetAttribute("EquippedPower") or "flame")
+ local stage=tonumber(Players.LocalPlayer:GetAttribute("PowerStage")) or 1
+ local name=slot
+ if slot=="Power" then
+  name=if id=="plasma" then "Plasma" elseif id=="lightning" then (if stage>=5 then "ThunderGod" elseif stage==4 then "Thunderstorm" else "Lightning") else (if stage>=5 then "Solar" elseif stage==4 then "Inferno" else "Power")
+  title.Text="TRAINING | "..require(ReplicatedStorage.Shared.PowerRules).name(id,stage)
+ end
+ local group=(Definitions :: any)[name]
  for key,b in pairs(buttons) do
   local a=group[key]
   b.Visible=a~=nil
