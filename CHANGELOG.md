@@ -1,4 +1,5 @@
 # Changelog
+- Fix unpublished Studio startup: defer DataStore acquisition until an actual persistence operation, inside pcall. Reported by first playtest; retest pending.
 - Training hotfix: bake arena and spawn into Rojo place; initialize training world before session services. Studio verification pending.
 ## v0.2.0-dev — First training build (unverified)
 - Generated arena and respawning training golems.
