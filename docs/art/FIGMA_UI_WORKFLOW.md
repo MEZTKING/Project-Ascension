@@ -12,4 +12,4 @@ Process:
 4. Bind live data, enforce server authority, test Roblox Studio mouse/touch/gamepad; document deviations.
 5. Freeze approved screen version before next redesign.
 
-Current status: first Figma inventory design and a reusable button component created; Roblox UI migration from current controllers not done. Figma icons are temporary editable glyph placeholders, not approved uploaded assets.
+The v0.4.6-dev Archive adapts frame 1:10 with UITheme colors, Gotham typography, four desktop columns, real quantities, a close control and responsive compact rows. Studio rendered missing glyph boxes for the Figma text symbols. ArchiveMark uses temporary native geometry pending approved icons. The remaining pages reuse the shell and existing actions. Dedicated mobile and secondary-page designs and visual approval remain open.

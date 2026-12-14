@@ -1,12 +1,8 @@
-# Known issues and blockers
-- First training build is unverified in Roblox Studio. No production release.
-- Stationary enemies, no enemy attacks, actual stun/knockback, burn, animation assets, PvP, energy or mastery progression yet. Reinforcement defense not implemented.
-- Test loadouts bypass ownership intentionally. Movement not exploit-hardened.
-- Persistence prototype Studio-only and opt-in; default profiles reset on disconnect.
-- Inventory and validator tests authored but not executed; DataStore integration, throttling, lease and shutdown tests pending.
-- No schema migration beyond rejecting unsupported versions; no trade transaction recovery.
-- Inventory UI read-only, refresh-on-open and not virtualized.
-- Stat model and several design proposals await confirmation.
-- Google Drive backup not configured.
+# Known issues
 
-- v0.3.0-dev additions untested: quest state is session-only, Flame II is damage-only, sword and cast effects are placeholders, knockback is positional and not obstacle-aware. Custom animations, stats allocation, fusion and production saving remain pending.
+- [Studio evidence and remaining checks](docs/testing/TESTING.md). Solo prototype only. No multiplayer, sustained performance, real touch or controller certification.
+- Mobile combat needs dedicated loadout and utility controls. Compact HUD panels cover the center while expanded. Portrait simulation stayed landscape.
+- Cards rebuild on each query. Large catalogs need virtualization and payload profiling. Draft marks and unapproved artwork remain. Other pages need dedicated Figma designs.
+- Quest state is session-only. The progression HUD still summarizes Flame even when another power is active. Golem pursuit and positional knockback lack obstacle avoidance. Movement hardening, authored animation, audio and island art remain open.
+- Temporary profiles reset on disconnect. Opt-in Studio persistence needs lease, throttling, failure, migration and shutdown tests. No production saving or trade recovery.
+- Stat model and other proposals remain open in DECISIONS.md. Google Drive backup is unconfigured.

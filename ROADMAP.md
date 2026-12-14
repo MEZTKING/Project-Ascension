@@ -1,4 +1,7 @@
 # Roadmap
+
+Current focus is stabilization before island expansion. The Archive and solo smoke checks landed in v0.4.6-dev. Next verify mobile combat, multiplayer isolation, persistence and visual quality. See [test evidence](docs/testing/TESTING.md).
+
 - [ ] v0.0.1 Initialization: design, architecture, Rojo setup, local verification
 - [ ] v0.1.0 Foundation: versioned player data, item definitions, inventory, persistence tests
 - [ ] v0.2.0 Combat: switching, hit validation, cooldowns, movement, combos, dummy

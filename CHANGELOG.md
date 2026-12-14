@@ -1,4 +1,9 @@
 # Changelog
+## v0.4.6-dev
+- Reconstructed the inventory from Figma with a shared native Archive, live Gold, searchable stacks, power mastery, discovery history and category filters. Moved equipment, power and stat actions into separate pages.
+- Added compact cards, collapsible phone HUDs, input guards and bounded snapshot retries. Turned golems toward spawn.
+- Added opt-in Studio checks and temporary UI fixtures. See [results and limitations](docs/testing/TESTING.md). Draft marks and mobile controls remain in development.
+
 ## v0.3.0-dev
 - Starter Flame ownership, mastery on landed power hits, Flame II evolution, level/XP progression, five-golem quest, progression HUD, visible sword, cast effects, reinforcement highlight and bounded prototype knockback. Studio retest pending.
 ## v0.2.1-dev

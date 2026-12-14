@@ -6,4 +6,4 @@ Read design and art documentation before changes. Use Figma for UI design, reusa
 
 For every change: inspect existing code, define acceptance criteria, implement, run automated checks, playtest in Studio when available, inspect visuals and performance, fix regressions, document evidence and limitations. Do not claim runtime verification from compilation. Do not publish production releases or paid monetization without approval. Use descriptive commits. Keep credentials out of Git.
 
-Current priority: stabilize existing gameplay and UI, then polish one starter island. Studio MCP is not connected; runtime and visual approval remain blocked until access is established.
+Current priority: stabilize existing gameplay and UI, then polish one starter island. Check Studio MCP availability each session and follow docs/testing/TESTING.md.

@@ -1,4 +1,25 @@
-# Testing
-Status: no gameplay or Studio tests run.
-Initialization acceptance: repository readable, documentation committed, Rojo project builds, Studio sync succeeds.
-Future milestones: record test date, environment, steps, expected result, actual result and pass/fail. Never mark unexecuted tests passed.
+# Studio checks for v0.4.6-dev
+
+Run from the root with Rojo 7.5.1 and the Luau CLI on PATH in PowerShell.
+
+```powershell
+luau-compile --null (Get-ChildItem src,tests -Recurse -Filter *.luau).FullName
+luau tests/power_rules.luau tests/equipment_rules.luau
+rojo build default.project.json -o Ascension.rbxlx
+```
+
+Open the freshly built local file. Verify the client and server version in Output after Play. An existing Studio tab may still contain an older build.
+
+1. In Edit mode, leave EnableDevelopmentPersistence absent or false on SessionService. Set a boolean attribute RunSmoke to true on ServerScriptService.AscensionServer.tests.StudioSmoke. Use a disposable solo test place.
+2. Start Play. Expect InventorySpec passed, ProfileValidatorSpec passed and [Smoke] PASS. This checks remotes, starter ownership and five spawn-facing golems. It runs in the server process because requiring SessionService separately through MCP returned an isolated cache with no profile.
+3. Move outside the safe zone. Select 3 and use Z/X/C/V facing the golems. Verify per-kill changes of 10 Gold, 20 XP before level-up and three ore. Verify respawn after ten seconds. Press B and compare the ore quantity with the HUD.
+4. Stop Play. For UI fixtures only, also set SeedArchive to true on StudioSmoke. Restart. Expect eight cards, 1,250 Gold, four Materials, one Iron Ore result for "ore" and zero for "zzz". Clear search, cycle pages, reopen quickly and check Output. Roll a cloak in Equipment and expect 1,200 Gold. Check small and large screens.
+5. Stop and remove both attributes. Never commit enabled fixtures. The script exits outside Studio and rejects development persistence. No grant remote exists.
+
+## 2026-12-14 evidence
+
+GitHub baseline 0ed6f04 and the new sources ran in a separate local Studio place through MCP. Rojo build, Luau 0.750 compilation, power and equipment CLI suites, both server specs and seeded/unseeded smoke passed. The first attempt to seed via command bar failed on a nil profile. The in-process fixture resolved it.
+
+Desktop screenshots revealed missing glyphs. Native marks rendered on retest. B, rapid reopen, all five pages, Materials (4), text input "ore" (1), and cloak roll (1,250 to 1,200) worked. In a separate unseeded run the test positioned the character near golems on the server and used keyboard power attacks. Three kills yielded 30 Gold, 60 XP, 9 ore, 13 mastery and five healthy golems after respawn.
+
+iPhone 6 Plus landscape simulation exposed clipped quantities and crowded HUDs. Retest showed the compact row and collapsed controls. Requesting portrait still produced landscape. Resizing the open Archive to 736×355, 390×720 and 1440×900 produced 3, 2 and 4 columns with eight cards throughout. This checks layout only. Physical touch, portrait device, controller, multiplayer, persistence, no-match search, full progression and performance budgets remain unverified. CI does not run Studio.
