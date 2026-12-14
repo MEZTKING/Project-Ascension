@@ -1,4 +1,7 @@
 # Changelog
+## v0.4.7-dev
+- Direct compact combat controls for loadouts, attacks, cooldowns, reinforcement, form and dash. Studio phone simulation confirmed power mastery, reinforcement and dash. Locked form activation, physical touch and portrait remain unverified.
+
 ## v0.4.6-dev
 - Reconstructed the inventory from Figma with a shared native Archive, live Gold, searchable stacks, power mastery, discovery history and category filters. Moved equipment, power and stat actions into separate pages.
 - Fixed the progression HUD to show the equipped power and mastery after switching.

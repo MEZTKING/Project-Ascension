@@ -18,7 +18,17 @@ panel.Size=UDim2.fromOffset(320,300)
 panel.Position=UDim2.new(1,-330,1,-310)
 panel.BackgroundColor3=Color3.fromRGB(22,25,32)
 panel.Parent=gui;Theme.surface(panel)
-Archive.hud(panel,"Combat",true)
+local touch = Archive.box(gui,"Touch",Theme.Archive.Content)
+touch.BackgroundTransparency = 1
+touch.Size = UDim2.fromScale(1,1)
+local function arrange()
+ local mobile = UIS.TouchEnabled or gui.AbsoluteSize.X<800 or gui.AbsoluteSize.Y<500
+ touch.Visible = mobile
+ panel.Visible = not mobile
+end
+gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(arrange)
+UIS:GetPropertyChangedSignal("TouchEnabled"):Connect(arrange)
+arrange()
 local layout=Instance.new("UIListLayout")
 layout.SortOrder=Enum.SortOrder.LayoutOrder;layout.Parent=panel
 local order=0
@@ -43,12 +53,6 @@ local dashButton=Instance.new("TextButton")
 dashButton.Size=UDim2.fromOffset(100,40)
 dashButton.Position=UDim2.new(1,-420,1,-55)
 dashButton.Text="Dash [Q]"
-local function positionDash()
- local size = gui.AbsoluteSize
- dashButton.Position = if size.X<800 or size.Y<500 then UDim2.new(1,-116,0,102) else UDim2.new(1,-440,1,-55)
-end
-gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(positionDash)
-positionDash()
 dashButton.Parent=gui;Theme.button(dashButton)
 dashButton.Activated:Connect(function() remote:FireServer("Utility","Q") end)
 CAS:BindActionAtPriority("AscensionDash",function(_,state)
@@ -73,10 +77,53 @@ for _,key in {"M1","Z","X","C","V"} do
  buttons[key]=b
  b.Activated:Connect(function() attack(key) end)
 end
+local actions = {} :: {[string]: TextButton}
+local function control(key: string, caption: string, callback: () -> ())
+ local b = Archive.button(touch,key,caption)
+ b.TextSize = 13
+ b.Activated:Connect(function()
+  if not Archive.isOpen() then callback() end
+ end)
+ actions[key] = b
+ return b
+end
+for i,name in {"Melee","Sword","Power"} do
+ local b = control(name,name,function()
+  slot=name
+  remote:FireServer("Equip",slot)
+ end)
+ b.Size=UDim2.fromOffset(64,44)
+
+end
+for i,key in {"M1","Z","X","C","V"} do
+ local b=control(key,if key=="M1" then "Hit" else key,function() attack(key) end)
+ b.Size=UDim2.fromOffset(48,48)
+
+end
+for i,key in {"J","G"} do
+ local b=control(key,if key=="J" then "Reinf." else "Form",function() remote:FireServer("Utility",key) end)
+ b.Size=UDim2.fromOffset(66,44)
+ b.Position=UDim2.new(1,-78-(i-1)*70,0,56)
+end
+local function placeControls()
+ local narrow=gui.AbsoluteSize.X<510
+ for i,name in {"Melee","Sword","Power"} do
+  actions[name].Position=UDim2.new(.5,-100+(i-1)*68,0,if narrow then 112 else 6)
+ end
+ local short=gui.AbsoluteSize.Y<306
+ for i,key in {"M1","Z","X","C","V"} do
+  actions[key].Position=UDim2.new(1,-58-(i-1)*52,1,if short then -119 else -166)
+ end
+ dashButton.Size=UDim2.fromOffset(88,44)
+ dashButton.Position=if touch.Visible then UDim2.new(1,-240,0,56) else UDim2.new(1,-430,1,-55)
+end
+gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(placeControls)
+touch:GetPropertyChangedSignal("Visible"):Connect(placeControls)
+placeControls()
 local function refresh()
  if os.clock()>comboUntil then combo.Text="Combo: 0" end
  local remaining=math.max(0,dashUntil-os.clock())
- dashButton.Text=if remaining>0 then string.format("Dash %.1fs",remaining) else "Dash [Q]"
+ dashButton.Text=if remaining>0 then string.format("Dash %.1fs",remaining) elseif touch.Visible then "Dash" else "Dash [Q]"
  title.Text="TRAINING | "..slot
  local id=tostring(Players.LocalPlayer:GetAttribute("EquippedPower") or "flame")
  local stage=tonumber(Players.LocalPlayer:GetAttribute("PowerStage")) or 1
@@ -86,12 +133,19 @@ local function refresh()
   title.Text="TRAINING | "..require(ReplicatedStorage.Shared.PowerRules).name(id,stage)
  end
  local group=(Definitions :: any)[name]
+ for _,mode in {"Melee","Sword","Power"} do
+  actions[mode].BackgroundColor3=if slot==mode then Theme.Archive.Active else Theme.Archive.Tab
+  actions[mode].TextColor3=if slot==mode then Theme.Archive.Gold else Theme.Archive.Ink
+ end
  for key,b in pairs(buttons) do
   local a=group[key]
   b.Visible=a~=nil
+  actions[key].Visible=a~=nil
   if a then
    local left=math.max(0,(cooldowns[slot..":"..key] or 0)-os.clock())
    b.BackgroundColor3=if left>0 then Color3.fromRGB(35,39,45) else Color3.fromRGB(43,57,62)
+   actions[key].Text=if left>0 then string.format("%.1f",left) elseif key=="M1" then "Hit" else key
+   actions[key].TextColor3=if left>0 then Theme.Archive.Muted else Theme.Archive.Gold
    b.Text=key.."  "..a.Name..(if left>0 then string.format(" (%.1fs)",left) else "")
   end
  end
@@ -142,7 +196,7 @@ remote.OnClientEvent:Connect(function(kind,a,b,c)
    Debris:AddItem(anchor,0.8)
   end
  elseif kind=="Loot" then loot.Text=string.format("+%d ore | Gold %d | XP %d",a,b,c)
- elseif kind=="Reinforcement" then reinforcement.Text="J: Reinforcement "..(if a then "ON" else "OFF").." | Q: Dash"
+ elseif kind=="Reinforcement" then actions.J.TextColor3=if a then Theme.Archive.Gold else Theme.Archive.Ink; reinforcement.Text="J: Reinforcement "..(if a then "ON" else "OFF").." | Q: Dash"
  end
  refresh()
 end)
