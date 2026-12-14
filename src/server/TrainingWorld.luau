@@ -27,8 +27,9 @@ function World.start(): Folder
   head.Anchored = true
   head.Color = root.Color
   head.Parent = model
+  local arms:{Part}={}
   for _,x in {-2.1,2.1} do
-   local arm=Instance.new("Part");arm.Size=Vector3.new(1.2,3.5,1.4);arm.Position=position+Vector3.new(x,0,0);arm.Anchored=true;arm.CanCollide=false;arm.Color=root.Color;arm.Parent=model
+   local arm=Instance.new("Part");arm.Size=Vector3.new(1.2,3.5,1.4);arm.Position=position+Vector3.new(x,0,0);arm.Anchored=true;arm.CanCollide=false;arm.Color=root.Color;arm.Parent=model;table.insert(arms,arm)
   end
   local hum = Instance.new("Humanoid")
   hum.RequiresNeck = false
@@ -44,6 +45,7 @@ function World.start(): Folder
    while model.Parent and hum.Health>0 do
     task.wait(0.1)
     if not model.Parent or hum.Health<=0 then break end
+    for i,arm in arms do arm.CFrame=root.CFrame*CFrame.new(if i==1 then -2.1 else 2.1,0,0) end
     if os.clock()<(model:GetAttribute("StunUntil") or 0) then windup=0; continue end
     local id=model:GetAttribute("AggroUserId")
     local player=if type(id)=="number" then Players:GetPlayerByUserId(id) else nil
@@ -54,6 +56,11 @@ function World.start(): Folder
     if target and target:IsA("BasePart") and victim and victim.Health>0 and (target.Position-position).Magnitude<45 and (target.Position-Vector3.new(0,4,25)).Magnitude>12 then
      goal=Vector3.new(target.Position.X,position.Y,target.Position.Z)
      if (target.Position-root.Position).Magnitude<6 then
+      local flat=Vector3.new(target.Position.X,root.Position.Y,target.Position.Z)
+      if (flat-root.Position).Magnitude>0.1 then model:PivotTo(CFrame.lookAt(root.Position,flat)) end
+      if windup>0 then
+       for i,arm in arms do arm.CFrame=root.CFrame*CFrame.new(if i==1 then -2.1 else 2.1,0,0)*CFrame.Angles(-1.3,0,0) end
+      end
       if windup>0 and os.clock()>=windup then
        windup=0; nextAttack=os.clock()+1.5
        victim:TakeDamage(if char:GetAttribute("Reinforced") then 4.85 else 5)
