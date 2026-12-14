@@ -1,5 +1,6 @@
 --!strict
 local Theme=require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("UITheme"))
+local Rules=require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("PowerRules"))
 local player=game:GetService("Players").LocalPlayer
 local remote=game:GetService("ReplicatedStorage"):WaitForChild("AscensionRemotes"):WaitForChild("ProgressionAction") :: RemoteEvent
 local gui=Instance.new("ScreenGui")
@@ -33,10 +34,12 @@ while gui.Parent do
  level.Text=string.format("Lv %d | XP %d/%d | Gold %d",n("Level"),n("XP"),n("XPNeeded"),n("Gold"))
  local hum=player.Character and player.Character:FindFirstChildOfClass("Humanoid")
  hp.Text=if hum then string.format("HP %.0f / %.0f",hum.Health,hum.MaxHealth) else "HP —"
- mastery.Text=string.format("Flame %s | Mastery %d",if n("FlameEvolution")>=2 then "II" else "I",n("FlameMastery"))
+ local id=tostring(player:GetAttribute("EquippedPower") or "flame")
+ mastery.Text=string.format("%s | Mastery %d",Rules.name(id,math.max(1,n("PowerStage"))),n("PowerMastery"))
  quest.Text=string.format("Training quest: %d/5 golems",n("QuestKills"))
  claim.Text=if player:GetAttribute("QuestClaimed") then "Quest completed" else "Claim quest: 50 gold + crystal"
- evolve.Text=if n("FlameEvolution")>=2 then "Flame II unlocked" else "Evolve: 20 mastery + crystal"
+ evolve.Visible=id=="flame" and n("FlameEvolution")==1
+ evolve.Text="Flame II: 20 mastery + crystal"
  claim.Active=n("QuestKills")>=5 and not player:GetAttribute("QuestClaimed");claim.AutoButtonColor=claim.Active
  evolve.Active=n("FlameEvolution")==1 and n("FlameMastery")>=20 and n("SolarCrystals")>=1;evolve.AutoButtonColor=evolve.Active
  claim.BackgroundColor3=if claim.Active then Color3.fromRGB(70,150,90) else Color3.fromRGB(100,100,100)

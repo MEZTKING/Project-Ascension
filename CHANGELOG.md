@@ -1,6 +1,7 @@
 # Changelog
 ## v0.4.6-dev
 - Reconstructed the inventory from Figma with a shared native Archive, live Gold, searchable stacks, power mastery, discovery history and category filters. Moved equipment, power and stat actions into separate pages.
+- Fixed the progression HUD to show the equipped power and mastery after switching.
 - Added compact cards, collapsible phone HUDs, input guards and bounded snapshot retries. Turned golems toward spawn.
 - Added opt-in Studio checks and temporary UI fixtures. See [results and limitations](docs/testing/TESTING.md). Draft marks and mobile controls remain in development.
 

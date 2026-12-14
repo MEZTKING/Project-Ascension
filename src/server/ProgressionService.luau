@@ -30,7 +30,9 @@ function Progress.sync(player:Player)
  end
  player:SetAttribute("StatPoints",math.max(0,(p.Level-1)*3-spent))
  player:SetAttribute("EquippedPower",p.EquippedPower or "flame")
- player:SetAttribute("PowerStage",if p.EquippedPower and p.Powers[p.EquippedPower] then p.Powers[p.EquippedPower].Evolution else 1)
+ local equipped = p.EquippedPower and p.Powers[p.EquippedPower]
+ player:SetAttribute("PowerStage",if equipped then equipped.Evolution else 1)
+ player:SetAttribute("PowerMastery",if equipped then equipped.Mastery else 0)
  player:SetAttribute("LightningEvolution",if p.Powers.lightning then p.Powers.lightning.Evolution else 0)
  player:SetAttribute("KitsuneOwned",p.Powers.kitsune~=nil)
  player:SetAttribute("SpiritFragments",p.Inventory.spirit_fragment or 0)
