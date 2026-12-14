@@ -7,3 +7,4 @@
 - Stat model and several design proposals await confirmation.
 - Endgame equality requires playtesting; example values are not balanced.
 - Google Drive backup not configured.
+- Inventory UI is read-only, refresh-on-open and not virtualized; large inventory performance untested.
