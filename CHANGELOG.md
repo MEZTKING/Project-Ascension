@@ -22,3 +22,6 @@
 
 ## v0.3.1-dev
 Beginner golem balance, attack telegraph, safe zone, extra regeneration, village props, HUD placement, request throttling and equipment switching fix. Runtime retest pending.
+
+## v0.3.2-dev
+Four stats: Vitality +5 max HP/point; Melee, Sword, Power +1% respective damage/point. Three points per level, server validates budget; optional Stats field backwards-compatible with schema v1 and copied/validated. Lightning costs 100 gold, separate mastery, owned power switching, blue cast effects, shared power-slot cooldowns. Build menu added. Lightning evolution, stat refunds, defense stat, production persistence and Studio testing pending. All tuning provisional.
