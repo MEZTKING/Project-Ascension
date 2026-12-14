@@ -1,4 +1,6 @@
 # Changelog
+## v0.2.1-dev
+- Aggro-based golem pursuit and retaliation, stun pauses, reinforcement damage and defense, combo counter, floating damage and expanding hit effects. Studio retest pending.
 - Dash hotfix: temporary horizontal LinearVelocity, priority Q binding, clickable dash button and server-confirmed cooldown. Studio retest pending.
 - Change inventory shortcut to B to avoid default camera I binding; increase inventory text sizes. Keyboard retest pending.
 - Inventory hotfix: explicit zero canvas size, priority input binding, display order and client diagnostics. Retest pending.
