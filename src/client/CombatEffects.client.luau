@@ -123,6 +123,12 @@ remote.OnClientEvent:Connect(function(kind,a,b,c,d,e,f)
   if root and root:IsA("BasePart") and (root.Position-a).Magnitude<18 and not reduced then shake=math.max(shake,if c=="V" then 0.6 else 0.18) end
   local p=part(CFrame.new(a),Vector3.one,color,Enum.PartType.Ball);p.Transparency=0.2
   fade(p,0.25,{Size=Vector3.one*(if c=="V" then 10 else 4)})
+ elseif kind=="VFXForm" and typeof(a)=="CFrame" then
+  local root=Players.LocalPlayer.Character and Players.LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+  if root and root:IsA("BasePart") and (root.Position-a.Position).Magnitude>150 then return end
+  local color=palette[if b=="kitsune" then "Kitsune" elseif b=="plasma" then "Plasma" elseif b=="flame" then "Solar" else "ThunderGod"]
+  ring(a.Position-Vector3.new(0,2,0),color,10);particles(a.Position,color,32)
+  local p=part(a,Vector3.one*2,color,Enum.PartType.Ball);p.Transparency=0.5;fade(p,0.65,{Size=Vector3.one*12})
  elseif kind=="VFXDash" and typeof(a)=="CFrame" then
   local root=Players.LocalPlayer.Character and Players.LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
   if root and root:IsA("BasePart") and (root.Position-a.Position).Magnitude>150 then return end
