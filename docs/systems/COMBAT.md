@@ -1,0 +1,4 @@
+# Combat vertical slice v0.2.0-dev
+Studio prototype: generated arena, five stationary 200 HP golems, respawn after three seconds, melee/sword/Flame test loadouts, independent cooldowns, server range/facing/line-of-sight checks, damage, area attacks, dash, Reinforcement toggle (+2% damage, defense not testable yet), hit feedback and ore/gold/XP on kill. No client-supplied damage or target. All players get temporary access to these test loadouts regardless of inventory ownership.
+Controls: 1 melee, 2 sword, 3 power, M1 basic, Z/X/C/V abilities, Q dash, J reinforcement, I inventory. Face target. Keyboard recommended.
+Stun and knockback fields are reserved tuning metadata, not implemented yet; golems are stationary and cannot attack. No PvP, true combo stun, animations, burn, flight, energy, mastery, level-up, equipped sword ownership, or full mobile support yet. Neon spheres are placeholder hit effects. Movement is not exploit-hardened. Test only, no public release.
