@@ -49,9 +49,10 @@ function Progress.start()
   local p=Session.get(player)
   if not p then return end
   if action=="ClaimQuest" and (kills[player] or 0)>=5 and not claimed[player] then
-   claimed[player]=true
-   p.Gold+=50
-   Inventory.add(p,"solar_crystal",1)
+   if Inventory.add(p,"solar_crystal",1) then
+    claimed[player]=true
+    p.Gold+=50
+   end
   elseif action=="EvolveFlame" then
    local power=p.Powers.flame
    if power and power.Evolution==1 and power.Mastery>=20 and Inventory.remove(p,"solar_crystal",1) then power.Evolution=2 end
