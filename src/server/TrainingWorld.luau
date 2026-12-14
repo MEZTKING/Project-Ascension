@@ -2,8 +2,11 @@
 local Workspace = game:GetService("Workspace")
 local Players = game:GetService("Players")
 local World = {}
+local Debris=game:GetService("Debris")
 function World.start(): Folder
  local folder = Workspace:WaitForChild("AscensionTraining") :: Folder
+ local arena=folder:FindFirstChild("Arena")
+ if arena and arena:IsA("BasePart") then arena.Material=Enum.Material.Grass; arena.Color=Color3.fromRGB(89,125,70); arena.TopSurface=Enum.SurfaceType.Smooth end
  local enemies = Instance.new("Folder")
  enemies.Name = "Enemies"
  enemies.Parent = folder
@@ -24,38 +27,47 @@ function World.start(): Folder
   head.Anchored = true
   head.Color = root.Color
   head.Parent = model
+  for _,x in {-2.1,2.1} do
+   local arm=Instance.new("Part");arm.Size=Vector3.new(1.2,3.5,1.4);arm.Position=position+Vector3.new(x,0,0);arm.Anchored=true;arm.CanCollide=false;arm.Color=root.Color;arm.Parent=model
+  end
   local hum = Instance.new("Humanoid")
   hum.RequiresNeck = false
   hum.BreakJointsOnDeath = false
-  hum.MaxHealth = 200
-  hum.Health = 200
+  hum.MaxHealth = 120
+  hum.Health = 120
   hum.Parent = model
   model.PrimaryPart = root
   model.Parent = enemies
   task.spawn(function()
    local nextAttack=0
+   local windup=0
    while model.Parent and hum.Health>0 do
     task.wait(0.1)
     if not model.Parent or hum.Health<=0 then break end
-    if os.clock()<(model:GetAttribute("StunUntil") or 0) then continue end
+    if os.clock()<(model:GetAttribute("StunUntil") or 0) then windup=0; continue end
     local id=model:GetAttribute("AggroUserId")
     local player=if type(id)=="number" then Players:GetPlayerByUserId(id) else nil
     local char=player and player.Character
     local target=char and char:FindFirstChild("HumanoidRootPart")
     local victim=char and char:FindFirstChildOfClass("Humanoid")
     local goal=position
-    if target and target:IsA("BasePart") and victim and victim.Health>0 and (target.Position-position).Magnitude<45 then
+    if target and target:IsA("BasePart") and victim and victim.Health>0 and (target.Position-position).Magnitude<45 and (target.Position-Vector3.new(0,4,25)).Magnitude>12 then
      goal=Vector3.new(target.Position.X,position.Y,target.Position.Z)
      if (target.Position-root.Position).Magnitude<6 then
-      if os.clock()>=nextAttack then
-       nextAttack=os.clock()+1.5
-       victim:TakeDamage(if char:GetAttribute("Reinforced") then 7.76 else 8)
+      if windup>0 and os.clock()>=windup then
+       windup=0; nextAttack=os.clock()+1.5
+       victim:TakeDamage(if char:GetAttribute("Reinforced") then 4.85 else 5)
+       char:SetAttribute("LastCombat",os.clock())
+      elseif windup==0 and os.clock()>=nextAttack then
+       windup=os.clock()+0.55
+       local warning=Instance.new("Highlight");warning.FillColor=Color3.fromRGB(255,60,30);warning.Parent=model;Debris:AddItem(warning,0.55)
       end
       continue
      end
     else
      model:SetAttribute("AggroUserId",nil)
     end
+    windup=0
     local delta=goal-root.Position
     if delta.Magnitude>0.2 then
      local step=delta.Unit*math.min(0.7,delta.Magnitude)
