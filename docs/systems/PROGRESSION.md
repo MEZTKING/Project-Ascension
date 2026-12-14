@@ -1,2 +1,5 @@
 # Progression prototype v0.3.0-dev
 Starter Flame granted through inventory ownership service. Power hits grant one mastery per target. Flame II requires 20 mastery and consumes one solar crystal; damage multiplier 1.15. No new moveset yet. Golem kills grant 20 XP and 10 gold plus existing ore. XP threshold level*100; subtract threshold on level up, cap level 100 for prototype. Five kills unlock a once-per-session quest claim of 50 gold and one solar crystal. Claim only succeeds if crystal fits inventory. Quest state not persisted. No stat allocation, energy, full evolution, fusion or production balance. All tuning provisional.
+
+## v0.3.2-dev
+Four stats: Vitality +5 max HP/point; Melee, Sword, Power +1% respective damage/point. Three points per level, server validates budget; optional Stats field backwards-compatible with schema v1 and copied/validated. Lightning costs 100 gold, separate mastery, owned power switching, blue cast effects, shared power-slot cooldowns. Build menu added. Lightning evolution, stat refunds, defense stat, production persistence and Studio testing pending. All tuning provisional.
