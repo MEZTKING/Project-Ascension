@@ -5,17 +5,21 @@ local gui=Instance.new("ScreenGui")
 gui.Name="AscensionProgression";gui.ResetOnSpawn=false
 gui.Parent=player:WaitForChild("PlayerGui")
 local panel=Instance.new("Frame")
-panel.Position=UDim2.fromOffset(12,135);panel.Size=UDim2.fromOffset(250,190)
+panel.AnchorPoint=Vector2.new(0,1)
+panel.Position=UDim2.new(0,12,1,-20);panel.Size=UDim2.fromOffset(290,190)
 panel.BackgroundColor3=Color3.fromRGB(22,25,32);panel.Parent=gui
-local layout=Instance.new("UIListLayout");layout.Parent=panel
+local layout=Instance.new("UIListLayout");layout.SortOrder=Enum.SortOrder.LayoutOrder;layout.Parent=panel
+local order=0
 local function line():TextLabel
  local l=Instance.new("TextLabel")
+ order+=1;l.LayoutOrder=order
  l.Size=UDim2.new(1,0,0,26);l.BackgroundTransparency=1;l.TextColor3=Color3.new(1,1,1);l.TextSize=16;l.Parent=panel
  return l
 end
 local level=line();local hp=line();local mastery=line();local quest=line()
 local function button(name:string,action:string):TextButton
  local b=Instance.new("TextButton")
+ order+=1;b.LayoutOrder=order
  b.Size=UDim2.new(1,0,0,35);b.Text=name;b.TextSize=15;b.Parent=panel
  b.Activated:Connect(function() remote:FireServer(action) end)
  return b
@@ -31,5 +35,9 @@ while gui.Parent do
  quest.Text=string.format("Training quest: %d/5 golems",n("QuestKills"))
  claim.Text=if player:GetAttribute("QuestClaimed") then "Quest completed" else "Claim quest: 50 gold + crystal"
  evolve.Text=if n("FlameEvolution")>=2 then "Flame II unlocked" else "Evolve: 20 mastery + crystal"
+ claim.Active=n("QuestKills")>=5 and not player:GetAttribute("QuestClaimed");claim.AutoButtonColor=claim.Active
+ evolve.Active=n("FlameEvolution")==1 and n("FlameMastery")>=20 and n("SolarCrystals")>=1;evolve.AutoButtonColor=evolve.Active
+ claim.BackgroundColor3=if claim.Active then Color3.fromRGB(70,150,90) else Color3.fromRGB(100,100,100)
+ evolve.BackgroundColor3=if evolve.Active then Color3.fromRGB(230,150,65) else Color3.fromRGB(100,100,100)
  task.wait(0.2)
 end
