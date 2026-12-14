@@ -5,6 +5,7 @@ local Inventory=require(script.Parent.InventoryService)
 local Powers=require(script.Parent.PowerOwnershipService)
 local Progress={}
 local kills:{[Player]:number}={}
+local requests:{[Player]:number}={}
 local claimed:{[Player]:boolean}={}
 function Progress.sync(player:Player)
  local p=Session.get(player)
@@ -23,6 +24,7 @@ function Progress.sync(player:Player)
  player:SetAttribute("FlameEvolution",if power then power.Evolution else 1)
  player:SetAttribute("QuestKills",kills[player] or 0)
  player:SetAttribute("QuestClaimed",claimed[player]==true)
+ player:SetAttribute("SolarCrystals",p.Inventory.solar_crystal or 0)
 end
 function Progress.hit(player:Player)
  local p=Session.get(player)
@@ -46,6 +48,8 @@ function Progress.start()
  local remote=Instance.new("RemoteEvent")
  remote.Name="ProgressionAction"
  remote.OnServerEvent:Connect(function(player,action)
+  if type(action)~="string" or os.clock()-(requests[player] or -math.huge)<0.3 then return end
+  requests[player]=os.clock()
   local p=Session.get(player)
   if not p then return end
   if action=="ClaimQuest" and (kills[player] or 0)>=5 and not claimed[player] then
@@ -60,10 +64,15 @@ function Progress.start()
   Progress.sync(player)
  end)
  remote.Parent=game:GetService("ReplicatedStorage"):WaitForChild("AscensionRemotes")
- Players.PlayerRemoving:Connect(function(player) kills[player]=nil;claimed[player]=nil end)
+ Players.PlayerRemoving:Connect(function(player) kills[player]=nil;claimed[player]=nil;requests[player]=nil end)
  task.spawn(function()
   while true do
-   for _,player in Players:GetPlayers() do Progress.sync(player) end
+   for _,player in Players:GetPlayers() do
+    Progress.sync(player)
+    local char=player.Character
+    local hum=char and char:FindFirstChildOfClass("Humanoid")
+    if char and hum and hum.Health>0 and os.clock()-(char:GetAttribute("LastCombat") or 0)>6 then hum.Health=math.min(hum.MaxHealth,hum.Health+4) end
+   end
    task.wait(1)
   end
  end)
