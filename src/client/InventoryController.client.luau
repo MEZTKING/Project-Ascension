@@ -1,4 +1,5 @@
 --!strict
+local Theme=require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("UITheme"))
 -- Minimal read-only inventory prototype. Press B or tap Inventory.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -17,28 +18,28 @@ toggle.Size = UDim2.fromOffset(120,40)
 toggle.Position = UDim2.fromOffset(12,80)
 toggle.Text = "Inventory [B]"
 toggle.TextSize = 18
-toggle.Parent = gui
+toggle.Parent=gui;Theme.button(toggle)
 local panel = Instance.new("Frame")
 panel.AnchorPoint = Vector2.new(0.5,0.5)
 panel.Position = UDim2.fromScale(0.5,0.5)
 panel.Size = UDim2.fromScale(0.7,0.65)
 panel.BackgroundColor3 = Color3.fromRGB(24,27,34)
 panel.Visible = false
-panel.Parent = gui
+panel.Parent=gui;Theme.surface(panel)
 local status = Instance.new("TextLabel")
 status.Size = UDim2.new(1,0,0,40)
 status.BackgroundTransparency = 1
 status.TextColor3 = Color3.new(1,1,1)
 status.Text = "Inventory"
 status.TextSize = 22
-status.Parent = panel
+status.Parent = panel;status.Font=Enum.Font.GothamBold
 local scroll = Instance.new("ScrollingFrame")
 scroll.Position = UDim2.fromOffset(0,40)
 scroll.Size = UDim2.new(1,0,1,-40)
 scroll.BackgroundTransparency = 1
 scroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
 scroll.CanvasSize = UDim2.fromOffset(0,0)
-scroll.Parent = panel
+scroll.Parent=panel;l.Font=Enum.Font.Gotham;l.TextColor3=Color3.fromRGB(235,226,207)
 local layout = Instance.new("UIListLayout")
 layout.Parent = scroll
 local busy = false
@@ -64,7 +65,7 @@ local function refresh()
   row.TextColor3 = Color3.new(1,1,1)
   row.TextSize = 18
   row.Text = (if definition then definition.Name else id) .. "  x" .. tostring(response.Items[id])
-  row.Parent = scroll
+  row.Parent = scroll;Theme.surface(row);row.Font=Enum.Font.Gotham;row.TextColor3=Color3.fromRGB(235,226,207)
  end
  status.Text = if #ids == 0 then "Inventory — empty" else "Inventory — "..tostring(#ids).." item types"
 end
