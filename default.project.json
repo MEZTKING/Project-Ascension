@@ -1,0 +1,23 @@
+{
+  "name": "Project-Ascension",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Shared": {
+        "$path": "src/shared"
+      }
+    },
+    "ServerScriptService": {
+      "AscensionServer": {
+        "$path": "src/server"
+      }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "AscensionClient": {
+          "$path": "src/client"
+        }
+      }
+    }
+  }
+}
