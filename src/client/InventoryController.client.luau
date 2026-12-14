@@ -39,9 +39,30 @@ scroll.Size = UDim2.new(1,0,1,-40)
 scroll.BackgroundTransparency = 1
 scroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
 scroll.CanvasSize = UDim2.fromOffset(0,0)
-scroll.Parent=panel;l.Font=Enum.Font.Gotham;l.TextColor3=Color3.fromRGB(235,226,207)
+scroll.Parent=panel
+local search = Instance.new("TextBox")
+search.Size = UDim2.new(1,-24,0,40)
+search.Position = UDim2.fromOffset(12,44)
+search.PlaceholderText = "Search inventory..."
+search.Text = ""
+search.ClearTextOnFocus = false
+search.TextColor3 = Color3.fromRGB(235,226,207)
+search.Font = Enum.Font.Gotham
+search.TextSize = 16
+Theme.surface(search)
+search.Parent = panel
+scroll.Position = UDim2.fromOffset(12,94)
+scroll.Size = UDim2.new(1,-24,1,-106)
 local layout = Instance.new("UIListLayout")
+layout.Padding = UDim.new(0,6)
 layout.Parent = scroll
+local function filter()
+ local query = string.lower(search.Text)
+ for _, child in scroll:GetChildren() do
+  if child:IsA("TextLabel") then child.Visible = string.find(string.lower(child.Text),query,1,true) ~= nil end
+ end
+end
+search:GetPropertyChangedSignal("Text"):Connect(filter)
 local busy = false
 local function refresh()
  if busy then return end
@@ -49,7 +70,7 @@ local function refresh()
  status.Text = "Loading..."
  local ok, response = pcall(function() return remote:InvokeServer() end)
  busy = false
- if not ok or type(response) ~= "table" or not response.Ok then
+ if not ok or type(response) ~= "table" or not response.Ok or type(response.Items) ~= "table" then
   status.Text = "Inventory unavailable; reopen to retry"
   return
  end
@@ -67,6 +88,7 @@ local function refresh()
   row.Text = (if definition then definition.Name else id) .. "  x" .. tostring(response.Items[id])
   row.Parent = scroll;Theme.surface(row);row.Font=Enum.Font.Gotham;row.TextColor3=Color3.fromRGB(235,226,207)
  end
+ filter()
  status.Text = if #ids == 0 then "Inventory — empty" else "Inventory — "..tostring(#ids).." item types"
 end
 local function togglePanel()
