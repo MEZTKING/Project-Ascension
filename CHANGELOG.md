@@ -25,3 +25,6 @@ Beginner golem balance, attack telegraph, safe zone, extra regeneration, village
 
 ## v0.3.2-dev
 Four stats: Vitality +5 max HP/point; Melee, Sword, Power +1% respective damage/point. Three points per level, server validates budget; optional Stats field backwards-compatible with schema v1 and copied/validated. Lightning costs 100 gold, separate mastery, owned power switching, blue cast effects, shared power-slot cooldowns. Build menu added. Lightning evolution, stat refunds, defense stat, production persistence and Studio testing pending. All tuning provisional.
+
+## v0.3.5-dev
+Client-side procedural attack poses, elemental palette, lightning bolts, expanding area effects, sword arcs and trails, impact sparks, dash streaks, sword guard/grip and reinforcement light. No external animation assets. Studio verification pending.
