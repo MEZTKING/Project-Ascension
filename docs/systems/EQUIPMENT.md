@@ -1,0 +1,2 @@
+# Equipment prototype v0.4.0
+One cloak accessory and one ring trinket equipped at a time. Gold-only rolls cost 50 earned Gold. Rarity probabilities 60/25/12/3 percent; stat uniformly selected from Vitality/Melee/Sword/Power. Fixed tier bonuses 2/4/6/8. Maximum 100 owned gear records, stable append-only indices, no trading. Bonuses feed health and damage. Optional profile fields preserve old profiles. No Robux purchase or paid currency integration. No discard, reroll, unique ring passives or visual gear models yet. Prices and odds provisional. Studio runtime pending.
