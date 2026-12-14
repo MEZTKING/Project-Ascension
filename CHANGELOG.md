@@ -28,3 +28,6 @@ Four stats: Vitality +5 max HP/point; Melee, Sword, Power +1% respective damage/
 
 ## v0.3.5-dev
 Client-side procedural attack poses, elemental palette, lightning bolts, expanding area effects, sword arcs and trails, impact sparks, dash streaks, sword guard/grip and reinforcement light. No external animation assets. Studio verification pending.
+
+## v0.3.6-dev
+Particle bursts, ultimate windup rings, local camera shake, reduced-effects toggle, triple spirit projectiles for Kitsune, Plasma arcs and enemy hit flash. Previous v0.3.4 and v0.3.5 CI runs 49294036809 and 49294411458 passed. New runtime visuals unverified; audio and authored animations pending.
