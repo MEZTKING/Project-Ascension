@@ -3,6 +3,7 @@ local Players=game:GetService("Players")
 local Session=require(script.Parent.SessionService)
 local Inventory=require(script.Parent.InventoryService)
 local Powers=require(script.Parent.PowerOwnershipService)
+local Rules=require(game:GetService("ReplicatedStorage").Shared.PowerRules)
 local Progress={}
 local kills:{[Player]:number}={}
 local requests:{[Player]:number}={}
@@ -24,6 +25,9 @@ function Progress.sync(player:Player)
  end
  player:SetAttribute("StatPoints",math.max(0,(p.Level-1)*3-spent))
  player:SetAttribute("EquippedPower",p.EquippedPower or "flame")
+ player:SetAttribute("PowerStage",if p.EquippedPower and p.Powers[p.EquippedPower] then p.Powers[p.EquippedPower].Evolution else 1)
+ player:SetAttribute("LightningEvolution",if p.Powers.lightning then p.Powers.lightning.Evolution else 0)
+ player:SetAttribute("PlasmaOwned",p.Powers.plasma~=nil)
  player:SetAttribute("LightningOwned",p.Powers.lightning~=nil)
  player:SetAttribute("LightningMastery",if p.Powers.lightning then p.Powers.lightning.Mastery else 0)
  local power=p.Powers.flame
@@ -80,9 +84,10 @@ function Progress.start()
     local spent=0;for _,v in pairs(stats) do spent+=v end
     if spent<(p.Level-1)*3 then stats[key]=(stats[key] or 0)+1 end
    end
-  elseif action=="EvolveFlame" then
-   local power=p.Powers.flame
-   if power and power.Evolution==1 and power.Mastery>=20 and Inventory.remove(p,"solar_crystal",1) then power.Evolution=2 end
+  elseif action=="EvolveFlame" then Rules.evolve(p,"flame")
+  elseif action=="EvolveLightning" then Rules.evolve(p,"lightning")
+  elseif action=="FusePlasma" then Rules.fuse(p)
+  elseif action=="EquipPlasma" then Powers.equip(p,"plasma")
   end
   Progress.sync(player)
  end)
