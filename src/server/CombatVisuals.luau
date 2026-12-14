@@ -24,11 +24,11 @@ function Visuals.equip(char:Model,slot:string)
  weld.Part1=blade
  weld.Parent=blade
 end
-function Visuals.cast(root:BasePart,slot:string,key:string)
+function Visuals.cast(root:BasePart,slot:string,key:string,powerId:string?)
  local p=Instance.new("Part")
  p.Anchored=true;p.CanCollide=false;p.CanQuery=false;p.CanTouch=false
  p.Material=Enum.Material.Neon
- p.Color=if slot=="Power" then Color3.fromRGB(255,95,20) elseif slot=="Sword" then Color3.fromRGB(110,200,255) else Color3.fromRGB(255,220,150)
+ p.Color=if slot=="Power" then (if powerId=="lightning" then Color3.fromRGB(90,180,255) else Color3.fromRGB(255,95,20)) elseif slot=="Sword" then Color3.fromRGB(110,200,255) else Color3.fromRGB(255,220,150)
  p.Shape=if slot=="Power" then Enum.PartType.Ball else Enum.PartType.Block
  p.Size=if slot=="Sword" then Vector3.new(5,0.3,1) else Vector3.new(2,2,2)
  p.CFrame=root.CFrame*CFrame.new(0,0,-3)
