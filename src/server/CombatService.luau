@@ -7,6 +7,8 @@ local TweenService = game:GetService("TweenService")
 local Definitions = require(ReplicatedStorage.Shared.CombatDefinitions)
 local Session = require(script.Parent.SessionService)
 local Inventory = require(script.Parent.InventoryService)
+local Progress = require(script.Parent.ProgressionService)
+local Visuals = require(script.Parent.CombatVisuals)
 local Combat = {}
 type State = {Cooldowns:{[string]:number}, Last:number, Dash:number, Reinforced:boolean, Combo:number, ComboUntil:number}
 local states: {[Player]:State} = {}
@@ -46,8 +48,12 @@ function Combat.start(enemies: Folder)
   local now = os.clock()
   if now-s.Last<0.08 then return end
   s.Last=now
+  if slot=="Equip" then
+   if key=="Melee" or key=="Sword" or key=="Power" then Visuals.equip(char,key) end
+   return
+  end
   if slot=="Utility" then
-   if key=="J" then s.Reinforced=not s.Reinforced; char:SetAttribute("Reinforced",s.Reinforced); remote:FireClient(player,"Reinforcement",s.Reinforced)
+   if key=="J" then s.Reinforced=not s.Reinforced; char:SetAttribute("Reinforced",s.Reinforced); Visuals.aura(char,s.Reinforced); remote:FireClient(player,"Reinforcement",s.Reinforced)
    elseif key=="Q" and now-s.Dash>=1.5 then
     s.Dash=now
     local direction = hum.MoveDirection
@@ -82,6 +88,7 @@ function Combat.start(enemies: Folder)
   if (s.Cooldowns[cooldownKey] or 0)>now then return end
   s.Cooldowns[cooldownKey]=now+ability.Cooldown
   remote:FireClient(player,"Cooldown",slot,key,ability.Cooldown)
+  Visuals.cast(root,slot,key)
   local targets = {}
   for _, model in enemies:GetChildren() do
    if not model:IsA("Model") then continue end
@@ -104,12 +111,22 @@ function Combat.start(enemies: Folder)
   for i=1,count do
    local target=targets[i]
    local damage=ability.Damage*(if s.Reinforced then 1.02 else 1)
+   if slot=="Power" and profile.Powers.flame and profile.Powers.flame.Evolution>=2 then damage*=1.15 end
    local before = target.Humanoid.Health
    local position = target.Root.Position
    target.Humanoid:TakeDamage(damage)
    effect(position,if slot=="Power" then Color3.fromRGB(255,100,30) else Color3.fromRGB(120,210,255))
    local dealt=math.max(0,before-target.Humanoid.Health)
    if dealt>0 then
+    if slot=="Power" then Progress.hit(player) end
+    if ability.Knockback and target.Humanoid.Health>0 then
+     local delta=target.Root.Position-root.Position
+     local flat=Vector3.new(delta.X,0,delta.Z)
+     if flat.Magnitude>0.1 then
+      local dest=target.Root.Position+flat.Unit*math.min(8,ability.Knockback/4)
+      if math.abs(dest.X)<70 and math.abs(dest.Z)<70 then target.Model:PivotTo(target.Model:GetPivot()+(dest-target.Root.Position)) end
+     end
+    end
     target.Model:SetAttribute("AggroUserId",player.UserId)
     target.Model:SetAttribute("StunUntil",math.max(target.Model:GetAttribute("StunUntil") or 0,now+(ability.Stun or 0)))
     if now>s.ComboUntil then s.Combo=0 end
@@ -121,8 +138,7 @@ function Combat.start(enemies: Folder)
     target.Model:SetAttribute("Rewarded",true)
     local added, reason = Inventory.add(profile,"iron_ore",3)
     if not added then warn("Training loot rejected", player.UserId, reason) end
-    profile.Gold+=10
-    profile.Experience+=20
+    Progress.kill(player)
     remote:FireClient(player,"Loot",if added then 3 else 0,profile.Gold,profile.Experience)
     print("[Training] Kill reward",player.UserId,if added then 3 else 0,"iron ore")
    end
