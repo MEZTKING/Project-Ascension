@@ -3,12 +3,14 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
+local ContextActionService = game:GetService("ContextActionService")
 local player = Players.LocalPlayer
 local items = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("ItemDatabase") :: ModuleScript)
 local remote = ReplicatedStorage:WaitForChild("AscensionRemotes"):WaitForChild("GetInventory") :: RemoteFunction
 local gui = Instance.new("ScreenGui")
 gui.Name = "AscensionInventory"
 gui.ResetOnSpawn = false
+ gui.DisplayOrder = 20
 gui.Parent = player:WaitForChild("PlayerGui")
 local toggle = Instance.new("TextButton")
 toggle.Size = UDim2.fromOffset(120,40)
@@ -33,7 +35,7 @@ scroll.Position = UDim2.fromOffset(0,40)
 scroll.Size = UDim2.new(1,0,1,-40)
 scroll.BackgroundTransparency = 1
 scroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
-scroll.CanvasSize = UDim2.new()
+scroll.CanvasSize = UDim2.fromOffset(0,0)
 scroll.Parent = panel
 local layout = Instance.new("UIListLayout")
 layout.Parent = scroll
@@ -65,9 +67,14 @@ local function refresh()
 end
 local function togglePanel()
  panel.Visible = not panel.Visible
+ print("[Inventory] Panel visible:", panel.Visible)
+ toggle.Text = if panel.Visible then "Close [I]" else "Inventory [I]"
  if panel.Visible then task.spawn(refresh) end
 end
 toggle.Activated:Connect(togglePanel)
-UserInputService.InputBegan:Connect(function(input, processed)
- if not processed and input.KeyCode == Enum.KeyCode.I then togglePanel() end
-end)
+ContextActionService:BindActionAtPriority("AscensionInventoryToggle", function(_, state)
+ if UserInputService:GetFocusedTextBox() then return Enum.ContextActionResult.Pass end
+ if state == Enum.UserInputState.Begin then togglePanel() end
+ return Enum.ContextActionResult.Sink
+end, false, Enum.ContextActionPriority.High.Value, Enum.KeyCode.I)
+print("[Inventory] Controller ready")
