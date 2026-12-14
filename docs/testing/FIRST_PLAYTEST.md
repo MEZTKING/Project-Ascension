@@ -15,3 +15,6 @@ Follow-up screenshots confirm inventory opens, ore stacks from 3 to 6, gold reac
 
 ## Follow-up verification
 User reports dash working and all tested controls/features now working after inventory and dash hotfixes. Manual gameplay smoke test accepted. Exact dash distance, reinforcement damage/defense, automated specs, multiplayer and persistence remain unverified. Next milestone: combat feel and enemy AI.
+
+## v0.2.1-dev follow-up
+User reports the combat update works in Studio. General smoke test accepted; individual AI, stun, combo timeout and reinforcement numerical checks have not been independently recorded. Preserve this baseline for subsequent development.
