@@ -6,7 +6,7 @@ export type Profile = {
  SchemaVersion: number, Level: number, Experience: number, Gold: number,
  Inventory: {[string]: number}, Collection: {[string]: boolean},
  Powers: {[string]: PowerRecord}, Stats: {[string]:number}?,
- Gear: {{Slot:string,Tier:number,Stat:string,Value:number}}?, EquippedGear: {[string]:number}?,
+ Gear: {{Slot:string,Tier:number,Stat:string,Value:number,Locked:boolean?}}?, EquippedGear: {[string]:number}?,
  EquippedPower: string?,
 }
 function Schema.new(): Profile
