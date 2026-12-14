@@ -4,6 +4,8 @@ local Session=require(script.Parent.SessionService)
 local Inventory=require(script.Parent.InventoryService)
 local Powers=require(script.Parent.PowerOwnershipService)
 local Rules=require(game:GetService("ReplicatedStorage").Shared.PowerRules)
+local Gear=require(game:GetService("ReplicatedStorage").Shared.EquipmentRules)
+local rng=Random.new()
 local Progress={}
 local kills:{[Player]:number}={}
 local requests:{[Player]:number}={}
@@ -16,6 +18,9 @@ function Progress.sync(player:Player)
   Powers.unlockBase(p,"flame")
  end
  if not p.EquippedPower then Powers.equip(p,"flame") end
+ local labels={}
+ for i,item in p.Gear or {} do labels[i]=Gear.label(item)..(if (p.EquippedGear or {})[item.Slot]==i then " [Equipped]" else "") end
+ player:SetAttribute("GearList",table.concat(labels,"\n"))
  local stats=p.Stats or {}
  p.Stats=stats
  local spent=0
@@ -76,6 +81,8 @@ function Progress.start()
     claimed[player]=true
     p.Gold+=50
    end
+  elseif action=="RollAccessory" or action=="RollTrinket" then Gear.roll(p,if action=="RollAccessory" then "Accessory" else "Trinket",rng:NextInteger(1,100),rng:NextInteger(1,4))
+  elseif string.sub(action,1,5)=="Gear:" then local index=tonumber(string.sub(action,6));if index then Gear.equip(p,index) end
   elseif action=="BuyLightning" and not p.Powers.lightning and p.Gold>=100 then
    if Inventory.add(p,"lightning",1) and Powers.unlockBase(p,"lightning") then p.Gold-=100 end
   elseif action=="EquipLightning" then Powers.equip(p,"lightning")
@@ -107,7 +114,7 @@ function Progress.start()
     local char=player.Character
     local hum=char and char:FindFirstChildOfClass("Humanoid")
     local profile=Session.get(player)
-    if hum and profile then hum.MaxHealth=100+5*((profile.Stats or {}).Vitality or 0) end
+    if hum and profile then hum.MaxHealth=100+5*(((profile.Stats or {}).Vitality or 0)+Gear.bonus(profile,"Vitality")) end
     if char and hum and hum.Health>0 and os.clock()-(char:GetAttribute("LastCombat") or 0)>6 then hum.Health=math.min(hum.MaxHealth,hum.Health+4) end
    end
    task.wait(1)
