@@ -1,0 +1,2 @@
+# Inventory UI prototype
+Press I or tap Inventory. The client requests a read-only server snapshot on open. Requests are limited to one per second per player. No item mutation endpoint exists. Empty profiles show an empty inventory. Reopen to refresh; no live updates, search, filters, icons, equipment actions or virtualization yet. Rendering thousands of rows is not production-ready. Test in Studio with two clients and seed items through server-only test code. Never add a public grant remote.
