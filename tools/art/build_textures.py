@@ -32,7 +32,25 @@ def texture(m,n):
             row.extend(max(0,min(255,round(c+shade+noise))) for c in m['base'])
         rows.append(bytes(row))
     return rows
+def maps(rows,n,roughness,metalness):
+    heights=[[sum(row[x*3:x*3+3])/765 for x in range(n)] for row in rows]
+    normal=[]; rough=[]; metal=[]
+    for y in range(n):
+        nr=bytearray(); rr=bytearray()
+        for x in range(n):
+            dx=(heights[y][(x+1)%n]-heights[y][(x-1)%n])*2
+            dy=(heights[(y+1)%n][x]-heights[(y-1)%n][x])*2
+            length=math.sqrt(dx*dx+dy*dy+1)
+            nr.extend(round(127.5*(1+v/length)) for v in (-dx,dy,1))
+            q=max(0,min(255,round(255*roughness+(heights[y][x]-.5)*18)))
+            rr.extend((q,q,q))
+        normal.append(bytes(nr));rough.append(bytes(rr))
+        metal.append(bytes([round(metalness*255)])*(n*3))
+    return normal,rough,metal
 for material in manifest['materials']:
     n=manifest['resolution']
-    png(out/(material['key']+'_albedo.png'),n,texture(material,n))
+    rows=texture(material,n)
+    png(out/(material['key']+'_albedo.png'),n,rows)
+    for suffix,data in zip(('normal','roughness','metalness'),maps(rows,n,material.get('roughness',.8),material.get('metalness',0))):
+        png(out/(material['key']+'_'+suffix+'.png'),n,data)
 print('Generated',len(manifest['materials']),'tileable albedo textures')
