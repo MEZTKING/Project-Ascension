@@ -97,7 +97,7 @@ function Combat.start(enemies: Folder)
   remote:FireClient(player,"Cooldown",slot,key,ability.Cooldown)
   if char:GetAttribute("VisualSlot")~=slot then Visuals.equip(char,slot);char:SetAttribute("VisualSlot",slot) end
   char:SetAttribute("LastCombat",now)
-  Visuals.cast(root,slot,key)
+  Visuals.cast(root,slot,key,powerId)
   local targets = {}
   for _, model in enemies:GetChildren() do
    if not model:IsA("Model") then continue end
@@ -125,7 +125,7 @@ function Combat.start(enemies: Folder)
    local before = target.Humanoid.Health
    local position = target.Root.Position
    target.Humanoid:TakeDamage(damage)
-   effect(position,if slot=="Power" then Color3.fromRGB(255,100,30) else Color3.fromRGB(120,210,255))
+   effect(position,if slot=="Power" and powerId~="lightning" then Color3.fromRGB(255,100,30) else Color3.fromRGB(120,210,255))
    local dealt=math.max(0,before-target.Humanoid.Health)
    if dealt>0 then
     if slot=="Power" then Progress.hit(player) end
