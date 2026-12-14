@@ -1,4 +1,12 @@
-# Studio checks for v0.4.9-dev
+# Studio checks for v0.4.10-dev
+
+In a separate TideworkQA local place, iPhone 6 Plus simulation initially exhausted editable mesh memory and fell back to the old scenery. Deduplicating coordinates and creating fixed-size copies resolved the observed failure. Check Output for both Blender meshes ready and Tidework ready. StudioSmoke alone validates server checks only.
+
+Rebuilt disconnected beach sections as a continuous ring after aerial review. The opt-in server smoke now casts 4,224 rays across the shelf and checks collidable support. Both server specs and smoke passed. Client inspection counted 179 non-colliding, non-queryable decorative MeshParts and measured sea movement. Positioning the character near the golems and tapping Power, X and V earned six mastery. Desktop and physical-device performance remain unverified.
+
+Staged phone simulator captures with the HUD hidden show the [shore](screens/Corner.jpg), [tea house](screens/Tea.jpg), [dyer](screens/Shop.jpg) and [village](screens/Village10.jpg).
+
+## Studio checks for v0.4.9-dev
 
 Using VerdantTest.rbxlx with temporary profiles, both specs and StudioSmoke passed. The first mesh pass double-counted mesh center offsets, leaving roots floating. Centering vertices explicitly fixed this in subsequent Studio views. Client inspection counted ten Pine, four Cherry and six Tile MeshParts, all noncolliding and nonqueryable. With VillageArt disabled, 140 native crown parts stayed visible. The disabled-loader test does not simulate memory exhaustion.
 

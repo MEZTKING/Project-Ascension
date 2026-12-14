@@ -22,6 +22,20 @@ local root = character:WaitForChild("HumanoidRootPart",5)
 assert(root and root:IsA("BasePart") and (root.Position-Vector3.new(0,4,25)).Magnitude<12,"Expected safe spawn")
 local village = workspace.AscensionTraining.Village
 assert(village:FindFirstChild("Sea") and village:FindFirstChild("PilgrimWay") and village:FindFirstChild("SpiritCore"))
+-- Check that the modeled shoreline has walkable server support, including corners.
+local params = RaycastParams.new()
+params.RespectCanCollide = true
+for i=0,383 do
+ local a = i*math.pi/192
+ local direction = Vector3.new(math.cos(a),0,math.sin(a))
+ local major = math.max(math.abs(direction.X),math.abs(direction.Z))
+ local lateral = math.min(math.abs(direction.X),math.abs(direction.Z))/major
+ local radius = 102+9*math.cos(lateral*2.7)+1.4*math.sin(11*a)+.85*math.cos(21*a)-5.8*lateral^12
+ for distance=5,25,2 do
+  local origin = direction*((radius-distance)/major)+Vector3.yAxis*10
+  assert(workspace:Raycast(origin,-Vector3.yAxis*18,params), "Shore gap at "..tostring(origin))
+ end
+end
 local enemies = workspace.AscensionTraining.Enemies:GetChildren()
 assert(#enemies==5,"Expected five golems")
 for _,model in enemies do

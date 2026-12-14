@@ -1,5 +1,18 @@
 # Project Ascension art pipeline
 
+## Verdant Village v0.4.10
+
+Tidework.svg is original vector artwork authored as paths for broken sea reflections, grass, slate, cedar, mulberry paper and dyed curtains. It approximates painted strokes. It was not painted by hand with a stylus. The earlier tree and roof atlas remains separate. Blender now packs both atlases and ten UV meshes. The large ocean and meadow are positioned separately from the other assets in the source file. Studio uses each mesh's local origin.
+
+From the repo root, using the dependencies listed below, rasterize the SVG before running the Blender and packing commands. Finish with the validation command.
+```powershell
+python -c "import resvg_py,pathlib;pathlib.Path('art/village/Tidework.png').write_bytes(resvg_py.svg_to_bytes(svg_path='art/village/Tidework.svg'))"
+# Run the three build commands in the next section.
+python tools/art/validate_village.py
+```
+Keep the coast profile in tools/art/coast.py aligned with StarterEnvironment and StudioSmoke. The sea translates gently on the client. The server supports the dry sand. Water remains decorative. The two shops are exterior models without interiors or NPCs. Release testing still needs hardware memory and frame-time measurements. Run the new build in a fresh place, since rebuilding the disk file does not update an open Studio session.
+
+
 ## Verdant Village v0.4.9
 Dawnleaf is an original Japanese-inspired village emblem drawn in SVG. Two climbing leaf sprays frame a rising sun and the open ring echoes the shrine halo. Use the indigo cloth at entrances and vermilion for the shrine. Keep the gold crest legible at phone scale.
 

@@ -5,6 +5,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Check Blender export and coastline seams
+        run: python3 tools/art/validate_village.py
       - name: Build Luau CLI
         run: |
           git clone --depth 1 https://github.com/luau-lang/luau.git /tmp/luau

@@ -1,4 +1,9 @@
 # Changelog
+## v0.4.10-dev
+- Built a continuous sand and foam shoreline, animated sea, meadow, layered coastal rocks, tea house and dyer's storefront in Blender. Added editable Tidework vector brush artwork.
+- Reduced editable mesh memory pressure by sharing coordinates and freezing topology. Mobile simulation passed after the initial memory failure.
+- Added Blender export and coastline seam checks to GitHub validation and walkable sand checks to StudioSmoke.
+
 ## v0.4.9-dev
 - Added Blender source, GLB and a painted-style atlas for two branching trees and curved roof courses. A local client loader retains native fallback scenery.
 - Introduced the original Dawnleaf crest on indigo and vermilion banners, shrine seal and gate plaque. Refined the shrine with bells, votives, petals and a brass halo.
