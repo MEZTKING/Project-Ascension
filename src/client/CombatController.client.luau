@@ -46,7 +46,7 @@ CAS:BindActionAtPriority("AscensionDash",function(_,state)
  if state==Enum.UserInputState.Begin then remote:FireServer("Utility","Q") end
  return Enum.ContextActionResult.Sink
 end,false,Enum.ContextActionPriority.High.Value,Enum.KeyCode.Q)
-local slots=label("1 Melee | 2 Sword | 3 Power")
+local slots=label("1 Melee | 2 Sword | 3 Power | G Form")
 local slot="Melee"
 local buttons: {[string]:TextButton}={}
 local cooldowns: {[string]:number}={}
@@ -91,6 +91,7 @@ UIS.InputBegan:Connect(function(input,processed)
  if k==Enum.KeyCode.One then slot="Melee"; remote:FireServer("Equip",slot)
  elseif k==Enum.KeyCode.Two then slot="Sword"; remote:FireServer("Equip",slot)
  elseif k==Enum.KeyCode.Three then slot="Power"; remote:FireServer("Equip",slot)
+ elseif k==Enum.KeyCode.G then remote:FireServer("Utility","G")
  elseif k==Enum.KeyCode.J then remote:FireServer("Utility",k.Name)
  elseif input.UserInputType==Enum.UserInputType.MouseButton1 then attack("M1")
  elseif k==Enum.KeyCode.Z or k==Enum.KeyCode.X or k==Enum.KeyCode.C or k==Enum.KeyCode.V then attack(k.Name)
