@@ -15,6 +15,17 @@ function Progress.sync(player:Player)
   Powers.unlockBase(p,"flame")
  end
  if not p.EquippedPower then Powers.equip(p,"flame") end
+ local stats=p.Stats or {}
+ p.Stats=stats
+ local spent=0
+ for _,key in {"Vitality","Melee","Sword","Power"} do
+  spent+=stats[key] or 0
+  player:SetAttribute("Stat"..key,stats[key] or 0)
+ end
+ player:SetAttribute("StatPoints",math.max(0,(p.Level-1)*3-spent))
+ player:SetAttribute("EquippedPower",p.EquippedPower or "flame")
+ player:SetAttribute("LightningOwned",p.Powers.lightning~=nil)
+ player:SetAttribute("LightningMastery",if p.Powers.lightning then p.Powers.lightning.Mastery else 0)
  local power=p.Powers.flame
  player:SetAttribute("Level",p.Level)
  player:SetAttribute("XP",p.Experience)
@@ -29,7 +40,8 @@ end
 function Progress.hit(player:Player)
  local p=Session.get(player)
  if not p then return end
- if p.Powers.flame then p.Powers.flame.Mastery+=1 end
+ local power=p.EquippedPower and p.Powers[p.EquippedPower]
+ if power then power.Mastery+=1 end
  Progress.sync(player)
 end
 function Progress.kill(player:Player)
@@ -57,6 +69,17 @@ function Progress.start()
     claimed[player]=true
     p.Gold+=50
    end
+  elseif action=="BuyLightning" and not p.Powers.lightning and p.Gold>=100 then
+   if Inventory.add(p,"lightning",1) and Powers.unlockBase(p,"lightning") then p.Gold-=100 end
+  elseif action=="EquipLightning" then Powers.equip(p,"lightning")
+  elseif action=="EquipFlame" then Powers.equip(p,"flame")
+  elseif string.sub(action,1,5)=="Stat:" then
+   local key=string.sub(action,6)
+   if key=="Vitality" or key=="Melee" or key=="Sword" or key=="Power" then
+    local stats=p.Stats or {};p.Stats=stats
+    local spent=0;for _,v in pairs(stats) do spent+=v end
+    if spent<(p.Level-1)*3 then stats[key]=(stats[key] or 0)+1 end
+   end
   elseif action=="EvolveFlame" then
    local power=p.Powers.flame
    if power and power.Evolution==1 and power.Mastery>=20 and Inventory.remove(p,"solar_crystal",1) then power.Evolution=2 end
@@ -71,6 +94,8 @@ function Progress.start()
     Progress.sync(player)
     local char=player.Character
     local hum=char and char:FindFirstChildOfClass("Humanoid")
+    local profile=Session.get(player)
+    if hum and profile then hum.MaxHealth=100+5*((profile.Stats or {}).Vitality or 0) end
     if char and hum and hum.Health>0 and os.clock()-(char:GetAttribute("LastCombat") or 0)>6 then hum.Health=math.min(hum.MaxHealth,hum.Health+4) end
    end
    task.wait(1)
