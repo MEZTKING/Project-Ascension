@@ -1,2 +1,2 @@
 --!strict
-return table.freeze({Name="Project Ascension",Version="0.3.3-dev"})
+return table.freeze({Name="Project Ascension",Version="0.3.4-dev"})
