@@ -1,4 +1,5 @@
 # Changelog
+- Training hotfix: bake arena and spawn into Rojo place; initialize training world before session services. Studio verification pending.
 ## v0.2.0-dev — First training build (unverified)
 - Generated arena and respawning training golems.
 - Three temporary combat loadouts, basic attacks, independent ability cooldowns, server-side PvE targeting and damage, dash, reinforcement toggle, hit effects and kill rewards.
