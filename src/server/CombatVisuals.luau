@@ -19,6 +19,15 @@ function Visuals.equip(char:Model,slot:string)
  blade.Massless=true
  blade.CFrame=hand.CFrame*CFrame.new(0,-2,0)
  blade.Parent=char
+ local function detail(name:string,size:Vector3,offset:Vector3,color:Color3)
+  local p=Instance.new("Part");p.Name=name;p.Size=size;p.Color=color;p.Material=Enum.Material.Metal;p.CanCollide=false;p.CanTouch=false;p.CanQuery=false;p.Massless=true;p.CFrame=blade.CFrame*CFrame.new(offset);p.Parent=blade
+  local w=Instance.new("WeldConstraint");w.Part0=blade;w.Part1=p;w.Parent=p
+ end
+ detail("Guard",Vector3.new(1.3,0.2,0.65),Vector3.new(0,1.8,0),Color3.fromRGB(190,145,55))
+ detail("Grip",Vector3.new(0.35,0.9,0.35),Vector3.new(0,2.3,0),Color3.fromRGB(35,35,45))
+ local a=Instance.new("Attachment");a.Position=Vector3.new(0,-2,0);a.Parent=blade
+ local b=Instance.new("Attachment");b.Position=Vector3.new(0,1.5,0);b.Parent=blade
+ local trail=Instance.new("Trail");trail.Attachment0=a;trail.Attachment1=b;trail.Lifetime=0.12;trail.Color=ColorSequence.new(Color3.fromRGB(150,220,255));trail.Transparency=NumberSequence.new(0.3,1);trail.Parent=blade
  local weld=Instance.new("WeldConstraint")
  weld.Part0=hand
  weld.Part1=blade
@@ -48,5 +57,10 @@ function Visuals.aura(char:Model,on:boolean)
  h.OutlineColor=Color3.fromRGB(160,150,255)
  h.DepthMode=Enum.HighlightDepthMode.Occluded
  h.Parent=char
+ local root=char:FindFirstChild("HumanoidRootPart")
+ if root and root:IsA("BasePart") then
+  local light=Instance.new("PointLight");light.Color=Color3.fromRGB(150,120,255);light.Range=8;light.Brightness=0.6;light.Parent=root
+  h.Destroying:Connect(function() light:Destroy() end)
+ end
 end
 return Visuals
