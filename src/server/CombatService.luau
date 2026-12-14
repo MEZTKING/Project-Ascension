@@ -50,7 +50,26 @@ function Combat.start(enemies: Folder)
     s.Dash=now
     local direction = hum.MoveDirection
     if direction.Magnitude<0.1 then direction=root.CFrame.LookVector end
-    root.AssemblyLinearVelocity=Vector3.new(direction.X*65,root.AssemblyLinearVelocity.Y,direction.Z*65)
+    local horizontal = Vector3.new(direction.X,0,direction.Z)
+    if horizontal.Magnitude < 0.01 then return end
+    horizontal = horizontal.Unit
+    local attachment = Instance.new("Attachment")
+    attachment.Name = "AscensionDashAttachment"
+    attachment.Parent = root
+    local velocity = Instance.new("LinearVelocity")
+    velocity.Name = "AscensionDashVelocity"
+    velocity.Attachment0 = attachment
+    velocity.RelativeTo = Enum.ActuatorRelativeTo.World
+    velocity.VelocityConstraintMode = Enum.VelocityConstraintMode.Plane
+    velocity.PrimaryTangentAxis = Vector3.xAxis
+    velocity.SecondaryTangentAxis = Vector3.zAxis
+    velocity.PlaneVelocity = Vector2.new(horizontal.X*70,horizontal.Z*70)
+    velocity.MaxForce = math.max(10000,root.AssemblyMass*4000)
+    velocity.Parent = root
+    Debris:AddItem(velocity,0.22)
+    Debris:AddItem(attachment,0.25)
+    remote:FireClient(player,"Dash",1.5)
+    print("[Combat] Dash accepted",player.UserId)
    end
    return
   end
