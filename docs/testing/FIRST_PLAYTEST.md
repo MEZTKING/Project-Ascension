@@ -12,3 +12,6 @@ Status: instructions authored; no Studio execution available in chat. Do not pub
 User screenshots confirm arena, spawning, golems, server/client startup, inventory button, combat HUD, loadout switching, damage feedback and cooldown countdown. Initial unpublished DataStore startup error resolved by deferred acquisition. No red errors visible in supplied successful screenshots. Loot, respawn, inventory contents, dash, reinforcement and automated specs remain unverified. This is partial manual verification, not a full pass.
 
 Follow-up screenshots confirm inventory opens, ore stacks from 3 to 6, gold reaches 20 and XP 40 after two kills. I shortcut reported nonfunctional; changed to B for retest.
+
+## Follow-up verification
+User reports dash working and all tested controls/features now working after inventory and dash hotfixes. Manual gameplay smoke test accepted. Exact dash distance, reinforcement damage/defense, automated specs, multiplayer and persistence remain unverified. Next milestone: combat feel and enemy AI.
