@@ -38,6 +38,21 @@ local function bolt(a:Vector3,b:Vector3,color:Color3)
   fade(p,0.18,{});last=nextPos
  end
 end
+local shake=0
+local reduced=false
+local gui=Instance.new("ScreenGui");gui.Name="CombatSettings";gui.ResetOnSpawn=false;gui.Parent=Players.LocalPlayer:WaitForChild("PlayerGui")
+local toggle=Instance.new("TextButton");toggle.Size=UDim2.fromOffset(145,30);toggle.Position=UDim2.new(1,-155,0,10);toggle.Text="Reduced effects: OFF";toggle.Parent=gui
+toggle.Activated:Connect(function() reduced=not reduced;toggle.Text="Reduced effects: "..(if reduced then "ON" else "OFF");shake=0 end)
+Run:BindToRenderStep("AscensionImpact",Enum.RenderPriority.Camera.Value+1,function(dt)
+ shake=math.max(0,shake-dt*3)
+ local camera=workspace.CurrentCamera
+ if camera and not reduced and shake>0 then camera.CFrame*=CFrame.new(rng:NextNumber(-1,1)*shake*0.25,rng:NextNumber(-1,1)*shake*0.25,0) end
+end)
+local function particles(pos:Vector3,color:Color3,count:number)
+ if reduced then return end
+ local anchor=part(CFrame.new(pos),Vector3.one*0.1,color,Enum.PartType.Ball);anchor.Transparency=1
+ local emitter=Instance.new("ParticleEmitter");emitter.Enabled=false;emitter.Color=ColorSequence.new(color);emitter.LightEmission=0.8;emitter.Lifetime=NumberRange.new(0.2,0.55);emitter.Speed=NumberRange.new(5,16);emitter.SpreadAngle=Vector2.new(180,180);emitter.Size=NumberSequence.new(0.6,0);emitter.Parent=anchor;emitter:Emit(count)
+end
 local poses:{[Model]:{Start:number,Slot:string,Key:string}}={}
 Run.PreSimulation:Connect(function()
  for char,data in pairs(poses) do
@@ -70,6 +85,10 @@ remote.OnClientEvent:Connect(function(kind,a,b,c,d,e,f)
   if typeof(char)=="Instance" and char:IsA("Model") then poses[char]={Start=os.clock(),Slot=group,Key=key} end
   local pos=cf.Position+cf.LookVector*3
   local finish=cf.Position+cf.LookVector*math.min(range,35)
+  if key=="V" and not reduced then
+   ring(cf.Position-Vector3.new(0,2,0),color,12);particles(pos,color,24)
+   if char==Players.LocalPlayer.Character then shake=0.65 end
+  end
   if group=="Sword" then
    for i=1,7 do
     local angle=(i-4)*0.35
@@ -77,6 +96,14 @@ remote.OnClientEvent:Connect(function(kind,a,b,c,d,e,f)
     fade(p,0.25,{Size=Vector3.new(0.1,0.2,7)})
    end
   elseif group=="Melee" then sparks(pos,color,6)
+  elseif group=="Kitsune" then
+   for i=1,3 do
+    local p=part(CFrame.new(pos+cf.RightVector*(i-2)*2),Vector3.one*1.4,color,Enum.PartType.Ball)
+    fade(p,0.35,{Position=finish+cf.RightVector*(i-2)*3,Size=Vector3.one*3})
+   end
+   if area then ring(cf.Position,color,range) end
+  elseif group=="Plasma" and not area then
+   bolt(pos,finish,color);particles(pos,color,12)
   elseif area then
    ring(cf.Position-Vector3.new(0,2,0),color,math.min(range,22))
    local p=part(CFrame.new(cf.Position),Vector3.new(2,2,2),color,Enum.PartType.Ball);p.Transparency=0.4
@@ -91,7 +118,9 @@ remote.OnClientEvent:Connect(function(kind,a,b,c,d,e,f)
   local root=Players.LocalPlayer.Character and Players.LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
   if root and root:IsA("BasePart") and (root.Position-a).Magnitude>150 then return end
   local color=palette[b] or Color3.new(1,1,1)
-  sparks(a,color,if c=="V" then 12 else 5)
+  sparks(a,color,if reduced then 2 elseif c=="V" then 12 else 5)
+  particles(a,color,if c=="V" then 22 else 8)
+  if root and root:IsA("BasePart") and (root.Position-a).Magnitude<18 and not reduced then shake=math.max(shake,if c=="V" then 0.6 else 0.18) end
   local p=part(CFrame.new(a),Vector3.one,color,Enum.PartType.Ball);p.Transparency=0.2
   fade(p,0.25,{Size=Vector3.one*(if c=="V" then 10 else 4)})
  elseif kind=="VFXDash" and typeof(a)=="CFrame" then
