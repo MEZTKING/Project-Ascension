@@ -46,12 +46,14 @@ function Combat.start(enemies: Folder)
   if not profile or not root or not root:IsA("BasePart") or not hum or hum.Health<=0 then return end
   local s = state(player)
   local now = os.clock()
-  if now-s.Last<0.08 then return end
-  s.Last=now
   if slot=="Equip" then
-   if key=="Melee" or key=="Sword" or key=="Power" then Visuals.equip(char,key) end
+   if key=="Melee" or key=="Sword" or key=="Power" then
+    if char:GetAttribute("VisualSlot")~=key then Visuals.equip(char,key);char:SetAttribute("VisualSlot",key) end
+   end
    return
   end
+  if now-s.Last<0.08 then return end
+  s.Last=now
   if slot=="Utility" then
    if key=="J" then s.Reinforced=not s.Reinforced; char:SetAttribute("Reinforced",s.Reinforced); Visuals.aura(char,s.Reinforced); remote:FireClient(player,"Reinforcement",s.Reinforced)
    elseif key=="Q" and now-s.Dash>=1.5 then
@@ -81,6 +83,8 @@ function Combat.start(enemies: Folder)
    end
    return
   end
+  if slot=="Equip" then return end
+  if (root.Position-Vector3.new(0,4,25)).Magnitude<=12 then return end
   local group = (Definitions :: any)[slot]
   local ability = group and group[key]
   if not ability then return end
@@ -88,6 +92,8 @@ function Combat.start(enemies: Folder)
   if (s.Cooldowns[cooldownKey] or 0)>now then return end
   s.Cooldowns[cooldownKey]=now+ability.Cooldown
   remote:FireClient(player,"Cooldown",slot,key,ability.Cooldown)
+  if char:GetAttribute("VisualSlot")~=slot then Visuals.equip(char,slot);char:SetAttribute("VisualSlot",slot) end
+  char:SetAttribute("LastCombat",now)
   Visuals.cast(root,slot,key)
   local targets = {}
   for _, model in enemies:GetChildren() do
