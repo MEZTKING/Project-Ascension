@@ -1,11 +1,11 @@
 # Changelog
+## v0.2.0-dev — First training build (unverified)
+- Generated arena and respawning training golems.
+- Three temporary combat loadouts, basic attacks, independent ability cooldowns, server-side PvE targeting and damage, dash, reinforcement toggle, hit effects and kill rewards.
+- Combat HUD and inventory integration. Studio playtest pending.
 ## v0.1.0 — Foundation (in progress)
-- Add item definitions, inventory operations, power ownership, isolated player sessions and test assertions.
-- Add opt-in Studio development DataStore persistence, profile validation, session leases, fenced writes, autosave and shutdown handling.
-- Add read-only inventory remote and minimal keyboard/touch inventory UI.
-- Production persistence, full UI and Studio verification pending.
-
-## v0.0.1 — Initialization (in progress)
-- Establish game design baseline, roadmap and architecture.
-- Record confirmed and pending decisions.
-- No gameplay implementation or Studio testing yet.
+- Item definitions, inventory operations, power ownership, isolated player sessions and test assertions.
+- Opt-in Studio development DataStore persistence, validation, leases, fenced writes, autosave and shutdown handling.
+- Read-only inventory remote and minimal keyboard/touch inventory UI.
+## v0.0.1 — Initialization
+- Design baseline, roadmap, architecture and Rojo scaffold.
