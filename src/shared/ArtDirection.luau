@@ -1,5 +1,7 @@
 --!strict
 local A={}
+local Registry=require(script.Parent.ArtAssetRegistry) :: any
+local Materials=game:GetService("MaterialService")
 A.Materials={
  Grass={Color=Color3.fromRGB(105,143,82),Material=Enum.Material.Grass},
  Stone={Color=Color3.fromRGB(133,140,132),Material=Enum.Material.Slate},
@@ -17,6 +19,15 @@ function A.apply(p:BasePart,key:string)
  local m=(A.Materials :: any)[key]
  assert(m,"Unknown art material: "..key)
  p.Color=m.Color;p.Material=m.Material;p:SetAttribute("ArtMaterial",key)
+ local asset=Registry[key]
+ if asset then
+  local name="Ascension_"..key
+  local variant=Materials:FindFirstChild(name)
+  if not variant then
+   local v=Instance.new("MaterialVariant");v.Name=name;v.BaseMaterial=m.Material;v.ColorMap=asset.albedo;v.NormalMap=asset.normal;v.RoughnessMap=asset.roughness;v.MetalnessMap=asset.metalness;v.StudsPerTile=asset.studsPerTile;v.Parent=Materials
+  end
+  p.Color=Color3.new(1,1,1);p.MaterialVariant=name
+ end
  p.TopSurface=Enum.SurfaceType.Smooth;p.BottomSurface=Enum.SurfaceType.Smooth
 end
 return A
