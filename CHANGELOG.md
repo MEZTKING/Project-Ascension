@@ -19,3 +19,6 @@
 - Read-only inventory remote and minimal keyboard/touch inventory UI.
 ## v0.0.1 — Initialization
 - Design baseline, roadmap, architecture and Rojo scaffold.
+
+## v0.3.1-dev
+Beginner golem balance, attack telegraph, safe zone, extra regeneration, village props, HUD placement, request throttling and equipment switching fix. Runtime retest pending.
