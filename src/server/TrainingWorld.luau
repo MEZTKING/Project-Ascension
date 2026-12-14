@@ -1,12 +1,13 @@
 --!strict
 local Workspace = game:GetService("Workspace")
 local Players = game:GetService("Players")
+local Art=require(game:GetService("ReplicatedStorage").Shared.ArtDirection)
 local World = {}
 local Debris=game:GetService("Debris")
 function World.start(): Folder
  local folder = Workspace:WaitForChild("AscensionTraining") :: Folder
  local arena=folder:FindFirstChild("Arena")
- if arena and arena:IsA("BasePart") then arena.Material=Enum.Material.Grass; arena.Color=Color3.fromRGB(89,125,70); arena.TopSurface=Enum.SurfaceType.Smooth end
+ if arena and arena:IsA("BasePart") then Art.apply(arena,"Grass") end
  local enemies = Instance.new("Folder")
  enemies.Name = "Enemies"
  enemies.Parent = folder
@@ -18,19 +19,25 @@ function World.start(): Folder
   root.Size = Vector3.new(3,5,3)
   root.Position = position
   root.Anchored = true
-  root.Color = Color3.fromRGB(125,100,85)
+  Art.apply(root,"Golem")
   root.Parent = model
   local head = Instance.new("Part")
   head.Name = "Head"
   head.Size = Vector3.new(2,2,2)
   head.Position = position + Vector3.new(0,3.5,0)
   head.Anchored = true
-  head.Color = root.Color
+  Art.apply(head,"Golem")
   head.Parent = model
   local arms:{Part}={}
   for _,x in {-2.1,2.1} do
-   local arm=Instance.new("Part");arm.Size=Vector3.new(1.2,3.5,1.4);arm.Position=position+Vector3.new(x,0,0);arm.Anchored=true;arm.CanCollide=false;arm.Color=root.Color;arm.Parent=model;table.insert(arms,arm)
+   local arm=Instance.new("Part");arm.Size=Vector3.new(1.2,3.5,1.4);arm.Position=position+Vector3.new(x,0,0);arm.Anchored=true;arm.CanCollide=false;Art.apply(arm,"Golem");arm.Parent=model;table.insert(arms,arm)
   end
+  local function detail(name:string,offset:Vector3,size:Vector3,key:string)
+   local p=Instance.new("Part");p.Name=name;p.Size=size;p.Position=position+offset;p.Anchored=true;p.CanCollide=false;p.CanQuery=false;p.CanTouch=false;Art.apply(p,key);p.Parent=model
+  end
+  detail("Core",Vector3.new(0,0.5,-1.56),Vector3.new(1.1,1.1,0.2),"Spirit")
+  for _,x in {-0.45,0.45} do detail("Eye",Vector3.new(x,3.6,-1.03),Vector3.new(0.35,0.2,0.12),"Spirit") end
+  for _,x in {-0.9,0.9} do detail("Foot",Vector3.new(x,-2.3,-0.2),Vector3.new(1.3,0.9,2),"Stone") end
   local hum = Instance.new("Humanoid")
   hum.RequiresNeck = false
   hum.BreakJointsOnDeath = false
