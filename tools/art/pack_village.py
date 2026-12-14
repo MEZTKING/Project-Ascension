@@ -16,8 +16,9 @@ rgba=atlas.quantize(256,dither=Image.Dither.NONE).convert('RGBA').tobytes()
 import resvg_py, io
 crest=Image.open(io.BytesIO(resvg_py.svg_to_bytes(svg_path=str(src/'Dawnleaf.svg')))).convert('RGBA')
 assert crest.size==(256,256)
+tide=Image.open(src/'Tidework.png').convert('RGBA').resize((512,512), Image.Resampling.LANCZOS)
 counts={}
-for name,data in [('Geometry',geo),('Paint',rgba),('Dawnleaf',crest.tobytes())]:
+for name,data in [('Tidework',tide.tobytes()),('Geometry',geo),('Paint',rgba),('Dawnleaf',crest.tobytes())]:
     packed=base64.b64encode(zstandard.ZstdCompressor(level=12).compress(data)).decode()
     for old in dst.glob(name+'*.luau'):
         old.unlink()

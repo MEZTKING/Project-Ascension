@@ -6,3 +6,4 @@
 sourcemap.json
 .env
 backups/
+__pycache__/

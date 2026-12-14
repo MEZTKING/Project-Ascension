@@ -108,6 +108,15 @@ for section in range(3):
             for u,v in [(i,j),(i+1,j),(i+1,j+1),(i,j+1)]:
                 uvs.append((.515+.47*u/24,.015+.47*v/6))
 finish("Tile",44)
+import sys
+sys.path.insert(0,str(Path(__file__).parent))
+from coast import make_coast
+material=material.copy()
+material.name="Tidework"
+paint=bpy.data.images.load(str(out/"Tidework.png"))
+paint.pack()
+next(n for n in material.node_tree.nodes if n.type=="TEX_IMAGE").image=paint
+make_coast(verts,faces,uvs,finish)
 bpy.ops.wm.save_as_mainfile(filepath=str(out/"Verdant.blend"))
 bpy.ops.export_scene.gltf(filepath=str(out/"Verdant.glb"),export_format='GLB')
 (out/"geometry.json").write_text(json.dumps(assets,separators=(',',':')))

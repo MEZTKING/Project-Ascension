@@ -23,7 +23,7 @@ function Environment.start()
  spawnPad.Duration=0
  local rng=Random.new(327)
  -- Keep the combat floor level and put the rocky shore beyond the leash.
- local sea=part("Sea",Vector3.new(1800,1,1800),Vector3.new(0,-8,0),Color3.fromRGB(43,137,156),Enum.Material.SmoothPlastic,false)
+ local sea=part("Sea",Vector3.new(1800,1,1800),Vector3.new(0,-9,0),Color3.fromRGB(40,126,151),Enum.Material.SmoothPlastic,false)
  sea.CastShadow=false
  sea.Reflectance=.13
  styled("Bedrock",Vector3.new(159,12,159),Vector3.new(0,-6,0),"Stone",true)
@@ -41,9 +41,12 @@ function Environment.start()
    shore("Turf",Vector3.new(20,1,24),.4,radius-8,"Grass")
    local beach=shore("Beach",Vector3.new(22,4,22),-7,radius+6,"Path")
    beach.Material=Enum.Material.Sand
+   beach.CanCollide=false
+   beach.CanQuery=false
    beach.Color=Color3.fromRGB(223,196,143)
    local foam=shore("Surf",Vector3.new(18,.12,2),-7.48,radius+17,"Plaster")
    foam.CanCollide=false
+   foam.CanQuery=false
    foam.Transparency=.38
    -- Staggered basalt spires, leaving open stretches of horizon.
    if i==-4 or i==1 or (i==4 and edge%2==1) then
@@ -56,11 +59,28 @@ function Environment.start()
       local width=46-layer*13
       local peak=styled("Basalt",Vector3.new(width,height*.45,width*.86),Vector3.zero,"Stone",false)
       peak.CFrame=CFrame.new(pos+Vector3.new(layer*2,height*(.18+layer*.31),0))*CFrame.Angles(.08,i+j*.54,-.12)
-      peak.Color=Color3.fromRGB(84+layer*10,121+layer*8,137+layer*6)
+      if layer==0 then
+      peak:SetAttribute("KarstRoot",CFrame.new(pos)*CFrame.Angles(0,i+j*.54,0))
+      peak:SetAttribute("KarstSize",Vector3.new(51,height+9,53))
+     end
+     peak.Color=Color3.fromRGB(84+layer*10,121+layer*8,137+layer*6)
      end
     end
    end
   end
+ end
+ -- Support the full painted sand shelf even where the old rectangular beach ends.
+ for i=0,95 do
+  local a=(i+.5)*math.pi/48
+  local x,z=math.cos(a),math.sin(a)
+  local major=math.max(math.abs(x),math.abs(z))
+  local lateral=math.min(math.abs(x),math.abs(z))/major
+  local coast=102+9*math.cos(lateral*2.7)+1.4*math.sin(11*a)+.85*math.cos(21*a)-5.8*lateral^12
+  local normal=Vector3.new(x,0,z)
+  local center=normal*((coast-16)/major)-Vector3.yAxis*5.53
+  local shelf=styled("SandShelf",Vector3.new(12,1,25/major),center,"Path",true)
+  shelf.CFrame=CFrame.lookAt(center,center+normal)
+  shelf.Transparency=1
  end
  local function disk(name:string,pos:Vector3,width:number,depth:number,thickness:number,key:string)
   local p=styled(name,Vector3.new(thickness,width,depth),pos,key,false)
@@ -89,7 +109,7 @@ function Environment.start()
  end
  for _,side in {-1,1} do
   styled("Lane",Vector3.new(14,.12,4),Vector3.new(side*15,1.04,24),"Path",false)
-  styled("DoorPath",Vector3.new(4,.12,5),Vector3.new(side*24,1.04,24.5),"Path",false)
+  styled("DoorPath",Vector3.new(4,.12,6),Vector3.new(side*24,1.04,25),"Path",false)
   for i=0,3 do
    styled("GardenStep",Vector3.new(2.9,.13,1.7),Vector3.new(side*13,1.04,27.3+i*1.95),"Path",false)
   end
@@ -156,7 +176,17 @@ function Environment.start()
   for i=0,6 do
    facade("Gable",Vector3.new(12-i*1.7,.5,.36),0,10.15+i*.45,-5.95,"Timber")
   end
-  facade("Porch",Vector3.new(7,.45,2),0,1.3,-7,"Stone")
+  styled("Porch",Vector3.new(12.5,.85,2.4),Vector3.new(x,1.45,27.8),"Stone",true)
+  styled("Doorstep",Vector3.new(5,.36,.88),Vector3.new(x,1.23,26.18),"Stone",true)
+  for _,offset in {-4.65,4.65} do
+   local hanger=Vector3.new(x+offset,8.85,27.75)
+   styled("LanternHook",Vector3.new(.14,.86,.14),hanger,"Brass",false)
+   local lantern=part("PaperLamp",Vector3.one*1.22,hanger-Vector3.yAxis*1.03,Color3.fromRGB(213,105,50),Enum.Material.Neon,false)
+   lantern.Shape=Enum.PartType.Ball
+   for _,dy in {-.57,.57} do
+    disk("LampCap",lantern.Position+Vector3.yAxis*dy,.72,.72,.14,"Timber")
+   end
+  end
   local cloth=facade("Awning",Vector3.new(5,.22,2.8),0,7.6,-7.2,"Roof")
   cloth.CFrame*=CFrame.Angles(-.18,0,0)
   for i=-2,2 do

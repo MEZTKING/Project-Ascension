@@ -17,8 +17,9 @@ local function unpackAsset(name: string): buffer
 end
 
 local function build(name: string, model: any, image: EditableImage)
- local mesh = assert(assets:CreateEditableMesh(),"Mesh memory budget")
+ local mesh = assert(assets:CreateEditableMesh(),"Mesh memory budget at "..name)
  local verts, uv = {}, {}
+ local positions,coordinates = {},{}
  local low,high=Vector3.one*math.huge,-Vector3.one*math.huge
  for _,p in model.vertices do
   local point=Vector3.new(p[1],p[2],p[3])
@@ -28,15 +29,24 @@ local function build(name: string, model: any, image: EditableImage)
  -- Center in mesh space once, preserving the Blender origin at placement.
  local center=(low+high)*.5
  for i,p in model.vertices do
-  verts[i]=mesh:AddVertex(Vector3.new(p[1],p[2],p[3])-center)
+  local point=Vector3.new(p[1],p[2],p[3])-center
+  positions[point]=positions[point] or mesh:AddVertex(point)
+  verts[i]=positions[point]
  end
- for i,t in model.uv do uv[i]=mesh:AddUV(Vector2.new(t[1],t[2])) end
+ for i,t in model.uv do
+  local coord=Vector2.new(t[1],t[2])
+  coordinates[coord]=coordinates[coord] or mesh:AddUV(coord)
+  uv[i]=coordinates[coord]
+ end
  for i,f in model.triangles do
   local face=mesh:AddTriangle(verts[f[1]],verts[f[2]],verts[f[3]])
   mesh:SetFaceUVs(face,{uv[f[4]],uv[f[5]],uv[f[6]]})
   if i%600==0 then task.wait() end
  end
- local part=assets:CreateMeshPartAsync(Content.fromObject(mesh),{CollisionFidelity=Enum.CollisionFidelity.Box})
+ -- Freeze topology before building the next mesh to lower mobile memory use.
+ local fixed=assert(assets:CreateEditableMeshAsync(Content.fromObject(mesh),{FixedSize=true}),"Compact "..name)
+ mesh:Destroy()
+ local part=assets:CreateMeshPartAsync(Content.fromObject(fixed),{CollisionFidelity=Enum.CollisionFidelity.Box})
  part.Name=name
  part.TextureContent=Content.fromObject(image)
  part.Anchored=true
@@ -46,6 +56,58 @@ local function build(name: string, model: any, image: EditableImage)
  part.DoubleSided=true
  part.Color=Color3.new(1,1,1)
  return {part=part,center=center}
+end
+
+local function coast(geometry: any)
+ local size=Vector2.new(512,512)
+ local paint=assert(assets:CreateEditableImage({Size=size}),"Tidework memory budget")
+ paint:WritePixelsBuffer(Vector2.zero,size,unpackAsset("Tidework"))
+ local kit={}
+ for _,name in {"Sea","Meadow","Karst","Bluff","Strand","TeaHouse","Weaver"} do
+  kit[name]=build(name,geometry[name],paint)
+ end
+ local function mount(parent: Instance,name: string,pivot: CFrame,scale: Vector3)
+  local entry=kit[name]
+  local part=entry.part:Clone()
+  part.Size*=scale
+  part.CFrame=pivot*CFrame.new(entry.center*scale)
+  part.CastShadow=name~="Sea" and name~="Meadow"
+  part.Parent=parent
+  return part
+ end
+ local oldFacade={Window=true,WindowCross=true,WindowFrame=true,Door=true,Valance=true}
+ local function install(source: Instance)
+  if not source:IsA("BasePart") then return end
+  local name=source.Name
+  if name=="Sea" then
+   local water=mount(source,"Sea",CFrame.new(0,-7.42,0),Vector3.one)
+   water.Color=Color3.fromRGB(211,233,238)
+   local tween=game:GetService("TweenService"):Create(water,TweenInfo.new(4.5,Enum.EasingStyle.Sine,Enum.EasingDirection.InOut,-1,true),
+    {Position=water.Position+Vector3.new(1.7,.14,.6)})
+   tween:Play()
+   mount(source,"Meadow",CFrame.new(0,1,0),Vector3.one)
+   mount(source,"Strand",CFrame.identity,Vector3.one)
+  elseif name=="Basalt" then
+   local cf=source:GetAttribute("KarstRoot")
+   if cf then mount(source,"Karst",cf,source:GetAttribute("KarstSize")) end
+   source.LocalTransparencyModifier=1
+  elseif name=="Beach" or name=="Surf" then
+   source.LocalTransparencyModifier=1
+  elseif name=="Cliff" then
+   mount(source,"Bluff",source.CFrame*CFrame.new(0,-5,0),Vector3.new(34,11.78,39))
+  elseif name=="Outcrop" then
+   mount(source,"Bluff",source.CFrame*CFrame.new(0,-source.Size.Y*.5,0),source.Size*1.14)
+   source.LocalTransparencyModifier=1
+  elseif name=="House" then
+   local style=if source.Position.X<0 then "TeaHouse" else "Weaver"
+   mount(source,style,source.CFrame*CFrame.new(0,0,-6),Vector3.one)
+  elseif oldFacade[name] or name=="Lichen" then
+   source.LocalTransparencyModifier=1
+  end
+ end
+ village.ChildAdded:Connect(install)
+ for _,source in village:GetChildren() do install(source) end
+ print("[Village] Tidework ready")
 end
 
 local function start()
@@ -112,6 +174,8 @@ local function start()
  village.ChildAdded:Connect(place)
  for _,source in village:GetChildren() do place(source) end
  print("[Village] Blender meshes ready")
+ local loaded,reason=pcall(coast,geometry)
+ if not loaded then warn("[Village] Tidework fallback",reason) end
 end
 local ok,why=pcall(start)
 if not ok then warn("[Village] Native scenery fallback",why) end
