@@ -18,6 +18,45 @@
           "$path": "src/client"
         }
       }
+    },
+    "Workspace": {
+      "$className": "Workspace",
+      "AscensionTraining": {
+        "$className": "Folder",
+        "Arena": {
+          "$className": "Part",
+          "$properties": {
+            "Anchored": true,
+            "Size": [
+              160,
+              2,
+              160
+            ],
+            "Position": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "Spawn": {
+          "$className": "SpawnLocation",
+          "$properties": {
+            "Anchored": true,
+            "Neutral": true,
+            "Size": [
+              8,
+              1,
+              8
+            ],
+            "Position": [
+              0,
+              2,
+              25
+            ]
+          }
+        }
+      }
     }
   }
 }
