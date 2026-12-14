@@ -3,7 +3,6 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Debris = game:GetService("Debris")
-local TweenService = game:GetService("TweenService")
 local Definitions = require(ReplicatedStorage.Shared.CombatDefinitions)
 local Session = require(script.Parent.SessionService)
 local Inventory = require(script.Parent.InventoryService)
@@ -16,21 +15,6 @@ local function state(player: Player): State
  local s = states[player]
  if not s then s={Cooldowns={},Last=-math.huge,Dash=-math.huge,Reinforced=false,Combo=0,ComboUntil=0}; states[player]=s end
  return s
-end
-local function effect(position: Vector3, color: Color3)
- local p = Instance.new("Part")
- p.Shape = Enum.PartType.Ball
- p.Size = Vector3.new(3,3,3)
- p.Position = position
- p.Anchored = true
- p.CanCollide = false
- p.CanQuery = false
- p.CanTouch = false
- p.Material = Enum.Material.Neon
- p.Color = color
- p.Parent = workspace
- TweenService:Create(p,TweenInfo.new(0.25),{Size=Vector3.new(6,6,6),Transparency=1}):Play()
- Debris:AddItem(p,0.3)
 end
 function Combat.start(enemies: Folder)
  local folder = ReplicatedStorage:WaitForChild("AscensionRemotes")
@@ -78,6 +62,7 @@ function Combat.start(enemies: Folder)
     velocity.Parent = root
     Debris:AddItem(velocity,0.22)
     Debris:AddItem(attachment,0.25)
+    remote:FireAllClients("VFXDash",CFrame.lookAt(root.Position,root.Position+horizontal))
     remote:FireClient(player,"Dash",1.5)
     print("[Combat] Dash accepted",player.UserId)
    end
@@ -106,7 +91,7 @@ function Combat.start(enemies: Folder)
   remote:FireClient(player,"Cooldown",slot,key,ability.Cooldown)
   if char:GetAttribute("VisualSlot")~=slot then Visuals.equip(char,slot);char:SetAttribute("VisualSlot",slot) end
   char:SetAttribute("LastCombat",now)
-  Visuals.cast(root,slot,key,powerId)
+  remote:FireAllClients("VFXCast",char,root.CFrame,groupName,key,ability.Range,ability.Area==true)
   local targets = {}
   for _, model in enemies:GetChildren() do
    if not model:IsA("Model") then continue end
@@ -134,7 +119,7 @@ function Combat.start(enemies: Folder)
    local before = target.Humanoid.Health
    local position = target.Root.Position
    target.Humanoid:TakeDamage(damage)
-   effect(position,if slot=="Power" and powerId~="lightning" then Color3.fromRGB(255,100,30) else Color3.fromRGB(120,210,255))
+   remote:FireAllClients("VFXImpact",position,groupName,key)
    local dealt=math.max(0,before-target.Humanoid.Health)
    if dealt>0 then
     if slot=="Power" then Progress.hit(player) end
