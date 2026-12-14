@@ -43,3 +43,6 @@ Lock, unequip and salvage gear; salvage returns 5/10/15/20 Gold by tier, rejects
 
 ## v0.4.2-dev
 Central art palette, detailed village architecture, layered foliage, shrine and golem details, lighting setup, deterministic texture draft generator and CI generation. Custom uploaded textures and visual QA pending.
+
+## v0.4.3-dev
+Eight draft materials with albedo, normal, roughness and metalness maps (32 PNGs). Normal maps derive from luminance and are provisional. CI validates dimensions, registry status and hashes, publishes generated maps as workflow artifacts. After owner uploads approved maps, fill assetIds and set status approved in manifest, run build_registry.py and commit. ArtDirection applies MaterialVariant only for registered materials; fallback otherwise. v0.4.2 CI passed run 49304744349. New build and visual QA pending.
