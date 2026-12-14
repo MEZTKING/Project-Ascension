@@ -1,4 +1,5 @@
 --!strict
+local Theme=require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("UITheme"))
 local player=game:GetService("Players").LocalPlayer
 local remote=game:GetService("ReplicatedStorage"):WaitForChild("AscensionRemotes"):WaitForChild("ProgressionAction") :: RemoteEvent
 local gui=Instance.new("ScreenGui")
@@ -7,20 +8,20 @@ gui.Parent=player:WaitForChild("PlayerGui")
 local panel=Instance.new("Frame")
 panel.AnchorPoint=Vector2.new(0,1)
 panel.Position=UDim2.new(0,12,1,-20);panel.Size=UDim2.fromOffset(290,190)
-panel.BackgroundColor3=Color3.fromRGB(22,25,32);panel.Parent=gui
+panel.BackgroundColor3=Color3.fromRGB(22,25,32);panel.Parent=gui;Theme.surface(panel)
 local layout=Instance.new("UIListLayout");layout.SortOrder=Enum.SortOrder.LayoutOrder;layout.Parent=panel
 local order=0
 local function line():TextLabel
  local l=Instance.new("TextLabel")
  order+=1;l.LayoutOrder=order
- l.Size=UDim2.new(1,0,0,26);l.BackgroundTransparency=1;l.TextColor3=Color3.new(1,1,1);l.TextSize=16;l.Parent=panel
+ l.Size=UDim2.new(1,0,0,26);l.BackgroundTransparency=1;l.TextColor3=Color3.new(1,1,1);l.TextSize=16;l.Parent=panel;l.Font=Enum.Font.Gotham;l.TextColor3=Color3.fromRGB(235,226,207)
  return l
 end
 local level=line();local hp=line();local mastery=line();local quest=line()
 local function button(name:string,action:string):TextButton
  local b=Instance.new("TextButton")
  order+=1;b.LayoutOrder=order
- b.Size=UDim2.new(1,0,0,35);b.Text=name;b.TextSize=15;b.Parent=panel
+ b.Size=UDim2.new(1,0,0,35);b.Text=name;b.TextSize=15;b.Parent=panel;Theme.button(b)
  b.Activated:Connect(function() remote:FireServer(action) end)
  return b
 end
