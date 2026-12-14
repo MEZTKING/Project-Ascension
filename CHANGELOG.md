@@ -46,3 +46,6 @@ Central art palette, detailed village architecture, layered foliage, shrine and 
 
 ## v0.4.3-dev
 Eight draft materials with albedo, normal, roughness and metalness maps (32 PNGs). Normal maps derive from luminance and are provisional. CI validates dimensions, registry status and hashes, publishes generated maps as workflow artifacts. After owner uploads approved maps, fill assetIds and set status approved in manifest, run build_registry.py and commit. ArtDirection applies MaterialVariant only for registered materials; fallback otherwise. v0.4.2 CI passed run 49304744349. New build and visual QA pending.
+
+## v0.4.4-dev
+Detailed procedural sword with tapered point, fuller, grip bands and pommel; steel material draft added. Shared dark fantasy UI theme applied to equipment panel with rarity colors. v0.4.3 CI passed run 49306099440. Custom mesh uploads and visual review pending.
