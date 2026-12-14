@@ -31,4 +31,19 @@ end
 function E.label(item:any):string
  return tiers[item.Tier].." "..(if item.Slot=="Accessory" then "Cloak" else "Ring").." | +"..item.Value.." "..item.Stat
 end
+function E.manage(p:any,index:number,action:string):boolean
+ if index%1~=0 or not p.Gear or not p.Gear[index] then return false end
+ local item=p.Gear[index]
+ p.EquippedGear=p.EquippedGear or {}
+ if action=="Lock" then item.Locked=not item.Locked;return true end
+ if action=="Unequip" then
+  if p.EquippedGear[item.Slot]~=index then return false end
+  p.EquippedGear[item.Slot]=nil;return true
+ end
+ if action~="Salvage" or item.Locked or p.EquippedGear[item.Slot]==index then return false end
+ table.remove(p.Gear,index)
+ for slot,i in pairs(p.EquippedGear) do if i>index then p.EquippedGear[slot]=i-1 end end
+ p.Gold+=item.Tier*5
+ return true
+end
 return E
