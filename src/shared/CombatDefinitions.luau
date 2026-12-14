@@ -12,6 +12,13 @@ local definitions = {
   Z={Name="Phantom Slash",Damage=20,Range=15,Cooldown=5,Stun=0.8},
   X={Name="Abyssal Cleave",Damage=35,Range=12,Cooldown=8,Knockback=35},
  },
+ Kitsune = {
+  M1={Name="Spirit Claw",Damage=10,Range=12,Cooldown=0.5},
+  Z={Name="Foxfire Barrage",Damage=26,Range=35,Cooldown=4,Stun=0.7},
+  X={Name="Phantom Pursuit",Damage=29,Range=25,Cooldown=6,Stun=0.8},
+  C={Name="Spirit Step",Damage=30,Range=22,Cooldown=8,Area=true},
+  V={Name="Nine-Tailed Cataclysm",Damage=50,Range=24,Cooldown=12,Area=true,Knockback=30},
+ },
  Plasma = {
   M1={Name="Ion Pulse",Damage=9,Range=23,Cooldown=0.6},
   Z={Name="Plasma Lance",Damage=27,Range=38,Cooldown=4,Stun=0.6},
