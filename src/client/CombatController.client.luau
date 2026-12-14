@@ -9,8 +9,8 @@ gui.Name="AscensionCombat"
 gui.ResetOnSpawn=false
 gui.Parent=Players.LocalPlayer:WaitForChild("PlayerGui")
 local panel=Instance.new("Frame")
-panel.Size=UDim2.fromOffset(300,220)
-panel.Position=UDim2.new(1,-310,1,-230)
+panel.Size=UDim2.fromOffset(300,260)
+panel.Position=UDim2.new(1,-310,1,-270)
 panel.BackgroundColor3=Color3.fromRGB(22,25,32)
 panel.Parent=gui
 local layout=Instance.new("UIListLayout")
@@ -26,6 +26,7 @@ local function label(text: string): TextLabel
 end
 local title=label("")
 local info=label("Face a golem to attack")
+local loot=label("Loot: none yet")
 local reinforcement=label("J: Reinforcement OFF | Q: Dash")
 local slots=label("1 Melee | 2 Sword | 3 Power")
 local slot="Melee"
@@ -70,7 +71,7 @@ end)
 remote.OnClientEvent:Connect(function(kind,a,b,c)
  if kind=="Cooldown" then cooldowns[a..":"..b]=os.clock()+c
  elseif kind=="Hit" then info.Text="Hit: "..tostring(a).." damage"
- elseif kind=="Loot" then info.Text=string.format("+%d ore | Gold %d | XP %d",a,b,c)
+ elseif kind=="Loot" then loot.Text=string.format("+%d ore | Gold %d | XP %d",a,b,c)
  elseif kind=="Reinforcement" then reinforcement.Text="J: Reinforcement "..(if a then "ON" else "OFF").." | Q: Dash"
  end
  refresh()
