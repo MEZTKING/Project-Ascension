@@ -4,13 +4,16 @@ local DataStoreService = game:GetService("DataStoreService")
 local HttpService = game:GetService("HttpService")
 local Schema = require(script.Parent.PlayerSchema)
 local Validator = require(script.Parent.ProfileValidator)
-local store = DataStoreService:GetDataStore("Ascension_Development_v1")
+-- Resolve the datastore only inside a protected persistence operation.
 local LEASE = 180
 local Store = {}
 export type Handle = {Key:string, Token:string, Profile:Schema.Profile, Expires:number}
 local function update(key: string, transform: (any)->any): (boolean, any)
  for attempt=1,3 do
-  local ok, value = pcall(function() return store:UpdateAsync(key, transform) end)
+  local ok, value = pcall(function()
+   local store = DataStoreService:GetDataStore("Ascension_Development_v1")
+   return store:UpdateAsync(key, transform)
+  end)
   if ok then return true, value end
   if attempt < 3 then task.wait(2 ^ (attempt-1)) end
  end
