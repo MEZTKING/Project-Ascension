@@ -1,10 +1,10 @@
 # Known issues and blockers
-- Gameplay combat not implemented.
-- Persistence prototype is Studio-only and opt-in; default profiles reset on disconnect. Production persistence not enabled.
-- Inventory and validator tests authored but not executed. DataStore integration, throttling, lease and shutdown tests pending.
+- First training build is unverified in Roblox Studio. No production release.
+- Stationary enemies, no enemy attacks, actual stun/knockback, burn, animation assets, PvP, energy or mastery progression yet. Reinforcement defense not implemented.
+- Test loadouts bypass ownership intentionally. Movement not exploit-hardened.
+- Persistence prototype Studio-only and opt-in; default profiles reset on disconnect.
+- Inventory and validator tests authored but not executed; DataStore integration, throttling, lease and shutdown tests pending.
 - No schema migration beyond rejecting unsupported versions; no trade transaction recovery.
-- Local Roblox Studio and Rojo setup not verified.
+- Inventory UI read-only, refresh-on-open and not virtualized.
 - Stat model and several design proposals await confirmation.
-- Endgame equality requires playtesting; example values are not balanced.
 - Google Drive backup not configured.
-- Inventory UI is read-only, refresh-on-open and not virtualized; large inventory performance untested.
