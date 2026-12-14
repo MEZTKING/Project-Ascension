@@ -1,0 +1,3 @@
+# Player data
+Draft schema v1: level, experience, gold, inventory, collection, owned powers and equipped power. Each player receives an independent in-memory profile on join; it is discarded on leave. This is intentionally a development-only session layer, NOT saving.
+Next persistence work: DataStore UpdateAsync with session ownership, lease expiry and renewal, fencing stale writers, schema validation/migrations, bounded retries, autosave, shutdown handling, and fail-closed loading. Never overwrite a failed load with defaults. Test with separate development store and multi-server sessions before enabling live saves.
