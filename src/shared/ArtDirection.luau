@@ -11,6 +11,7 @@ A.Materials={
  Roof={Color=Color3.fromRGB(52,79,79),Material=Enum.Material.Slate},
  Leaf={Color=Color3.fromRGB(66,119,76),Material=Enum.Material.Grass},
  LeafLight={Color=Color3.fromRGB(107,151,82),Material=Enum.Material.Grass},
+ Steel={Color=Color3.fromRGB(180,195,220),Material=Enum.Material.Metal},
  Brass={Color=Color3.fromRGB(190,151,83),Material=Enum.Material.Metal},
  Spirit={Color=Color3.fromRGB(94,235,203),Material=Enum.Material.Neon},
  Golem={Color=Color3.fromRGB(112,123,117),Material=Enum.Material.Slate},
