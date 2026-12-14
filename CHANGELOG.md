@@ -34,3 +34,6 @@ Particle bursts, ultimate windup rings, local camera shake, reduced-effects togg
 
 ## v0.3.7-dev
 G toggles cosmetic final forms for Kitsune, Plasma, Solar Emperor and Thunder God. Server validates ownership/stage via equipped profile, 1.5s toggle cooldown, clears on power switch. Welded neon ornaments and activation burst; no stat bonuses or external assets. Studio verification pending.
+
+## v0.4.0-dev
+Gold-only equipment rolling, two slots, persistent gear records, stat bonuses, equipment UI, deterministic unit tests and CI integration. Costs and odds provisional. Runtime verification pending.
