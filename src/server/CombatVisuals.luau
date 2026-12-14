@@ -1,6 +1,7 @@
 --!strict
 local Debris=game:GetService("Debris")
 local Tween=game:GetService("TweenService")
+local Art=require(game:GetService("ReplicatedStorage").Shared.ArtDirection)
 local Visuals={}
 function Visuals.equip(char:Model,slot:string)
  local old=char:FindFirstChild("AscensionSword")
@@ -10,21 +11,28 @@ function Visuals.equip(char:Model,slot:string)
  if not hand or not hand:IsA("BasePart") then return end
  local blade=Instance.new("Part")
  blade.Name="AscensionSword"
- blade.Size=Vector3.new(0.25,4,0.5)
+ blade.Size=Vector3.new(0.18,3.6,0.62)
  blade.Material=Enum.Material.Metal
  blade.Color=Color3.fromRGB(180,195,220)
  blade.CanCollide=false
  blade.CanTouch=false
  blade.CanQuery=false
  blade.Massless=true
- blade.CFrame=hand.CFrame*CFrame.new(0,-2,0)
+ blade.CFrame=hand.CFrame*CFrame.new(0,-2.35,0)
  blade.Parent=char
- local function detail(name:string,size:Vector3,offset:Vector3,color:Color3)
-  local p=Instance.new("Part");p.Name=name;p.Size=size;p.Color=color;p.Material=Enum.Material.Metal;p.CanCollide=false;p.CanTouch=false;p.CanQuery=false;p.Massless=true;p.CFrame=blade.CFrame*CFrame.new(offset);p.Parent=blade
+ local function detail(name:string,size:Vector3,offset:Vector3,color:Color3,angle:number?,wedge:boolean?)
+  local p=if wedge then Instance.new("WedgePart") else Instance.new("Part");p.Name=name;p.Size=size;p.Color=color;p.Material=Enum.Material.Metal;p.CanCollide=false;p.CanTouch=false;p.CanQuery=false;p.Massless=true;p.CFrame=blade.CFrame*CFrame.new(offset)*CFrame.Angles(0,0,angle or 0);p.Parent=blade
   local w=Instance.new("WeldConstraint");w.Part0=blade;w.Part1=p;w.Parent=p
  end
  detail("Guard",Vector3.new(1.3,0.2,0.65),Vector3.new(0,1.8,0),Color3.fromRGB(190,145,55))
  detail("Grip",Vector3.new(0.35,0.9,0.35),Vector3.new(0,2.3,0),Color3.fromRGB(35,35,45))
+ detail("Pommel",Vector3.new(.45,.22,.45),Vector3.new(0,2.85,0),Color3.fromRGB(190,151,83))
+ detail("Point",Vector3.new(.18,.65,.62),Vector3.new(0,-2.1,0),Color3.fromRGB(205,215,225),math.pi,true)
+ for _,x in {-.105,.105} do
+  detail("Fuller",Vector3.new(.035,2.9,.13),Vector3.new(x,0,0),Color3.fromRGB(65,90,105))
+ end
+ for i=0,4 do detail("GripBand",Vector3.new(.37,.055,.37),Vector3.new(0,1.95+i*.17,0),Color3.fromRGB(190,151,83)) end
+ Art.apply(blade,"Steel")
  local a=Instance.new("Attachment");a.Position=Vector3.new(0,-2,0);a.Parent=blade
  local b=Instance.new("Attachment");b.Position=Vector3.new(0,1.5,0);b.Parent=blade
  local trail=Instance.new("Trail");trail.Attachment0=a;trail.Attachment1=b;trail.Lifetime=0.12;trail.Color=ColorSequence.new(Color3.fromRGB(150,220,255));trail.Transparency=NumberSequence.new(0.3,1);trail.Parent=blade
