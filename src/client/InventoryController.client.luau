@@ -1,0 +1,73 @@
+--!strict
+-- Minimal read-only inventory prototype. Press I or tap Inventory.
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
+local player = Players.LocalPlayer
+local items = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("ItemDatabase") :: ModuleScript)
+local remote = ReplicatedStorage:WaitForChild("AscensionRemotes"):WaitForChild("GetInventory") :: RemoteFunction
+local gui = Instance.new("ScreenGui")
+gui.Name = "AscensionInventory"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+local toggle = Instance.new("TextButton")
+toggle.Size = UDim2.fromOffset(120,40)
+toggle.Position = UDim2.fromOffset(12,80)
+toggle.Text = "Inventory [I]"
+toggle.Parent = gui
+local panel = Instance.new("Frame")
+panel.AnchorPoint = Vector2.new(0.5,0.5)
+panel.Position = UDim2.fromScale(0.5,0.5)
+panel.Size = UDim2.fromScale(0.7,0.65)
+panel.BackgroundColor3 = Color3.fromRGB(24,27,34)
+panel.Visible = false
+panel.Parent = gui
+local status = Instance.new("TextLabel")
+status.Size = UDim2.new(1,0,0,40)
+status.BackgroundTransparency = 1
+status.TextColor3 = Color3.new(1,1,1)
+status.Text = "Inventory"
+status.Parent = panel
+local scroll = Instance.new("ScrollingFrame")
+scroll.Position = UDim2.fromOffset(0,40)
+scroll.Size = UDim2.new(1,0,1,-40)
+scroll.BackgroundTransparency = 1
+scroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
+scroll.CanvasSize = UDim2.new()
+scroll.Parent = panel
+local layout = Instance.new("UIListLayout")
+layout.Parent = scroll
+local busy = false
+local function refresh()
+ if busy then return end
+ busy = true
+ status.Text = "Loading..."
+ local ok, response = pcall(function() return remote:InvokeServer() end)
+ busy = false
+ if not ok or type(response) ~= "table" or not response.Ok then
+  status.Text = "Inventory unavailable; reopen to retry"
+  return
+ end
+ for _, child in scroll:GetChildren() do if child:IsA("TextLabel") then child:Destroy() end end
+ local ids = {}
+ for id in pairs(response.Items) do table.insert(ids,id) end
+ table.sort(ids)
+ for _, id in ids do
+  local definition = items[id]
+  local row = Instance.new("TextLabel")
+  row.Size = UDim2.new(1,-12,0,32)
+  row.BackgroundTransparency = 1
+  row.TextColor3 = Color3.new(1,1,1)
+  row.Text = (if definition then definition.Name else id) .. "  x" .. tostring(response.Items[id])
+  row.Parent = scroll
+ end
+ status.Text = if #ids == 0 then "Inventory — empty" else "Inventory — "..tostring(#ids).." item types"
+end
+local function togglePanel()
+ panel.Visible = not panel.Visible
+ if panel.Visible then task.spawn(refresh) end
+end
+toggle.Activated:Connect(togglePanel)
+UserInputService.InputBegan:Connect(function(input, processed)
+ if not processed and input.KeyCode == Enum.KeyCode.I then togglePanel() end
+end)
