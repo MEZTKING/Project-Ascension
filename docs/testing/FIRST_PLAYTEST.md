@@ -7,3 +7,6 @@
 6. In server command bar run require(game.ServerScriptService.AscensionServer.tests.InventorySpec)() and require(game.ServerScriptService.AscensionServer.tests.ProfileValidatorSpec)().
 7. Report Output errors and unexpected behavior. Use Test > Start with two clients for isolation checks.
 Status: instructions authored; no Studio execution available in chat. Do not publish this prototype publicly.
+
+## Observed playtest — 2026-12-14
+User screenshots confirm arena, spawning, golems, server/client startup, inventory button, combat HUD, loadout switching, damage feedback and cooldown countdown. Initial unpublished DataStore startup error resolved by deferred acquisition. No red errors visible in supplied successful screenshots. Loot, respawn, inventory contents, dash, reinforcement and automated specs remain unverified. This is partial manual verification, not a full pass.
