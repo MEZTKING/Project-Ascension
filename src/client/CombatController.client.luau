@@ -1,6 +1,7 @@
 --!strict
 local Players=game:GetService("Players")
 local UIS=game:GetService("UserInputService")
+local CAS=game:GetService("ContextActionService")
 local ReplicatedStorage=game:GetService("ReplicatedStorage")
 local Definitions=require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CombatDefinitions") :: ModuleScript)
 local remote=ReplicatedStorage:WaitForChild("AscensionRemotes"):WaitForChild("CombatAction") :: RemoteEvent
@@ -28,6 +29,18 @@ local title=label("")
 local info=label("Face a golem to attack")
 local loot=label("Loot: none yet")
 local reinforcement=label("J: Reinforcement OFF | Q: Dash")
+local dashUntil=0
+local dashButton=Instance.new("TextButton")
+dashButton.Size=UDim2.fromOffset(100,40)
+dashButton.Position=UDim2.new(1,-420,1,-55)
+dashButton.Text="Dash [Q]"
+dashButton.Parent=gui
+dashButton.Activated:Connect(function() remote:FireServer("Utility","Q") end)
+CAS:BindActionAtPriority("AscensionDash",function(_,state)
+ if UIS:GetFocusedTextBox() then return Enum.ContextActionResult.Pass end
+ if state==Enum.UserInputState.Begin then remote:FireServer("Utility","Q") end
+ return Enum.ContextActionResult.Sink
+end,false,Enum.ContextActionPriority.High.Value,Enum.KeyCode.Q)
 local slots=label("1 Melee | 2 Sword | 3 Power")
 local slot="Melee"
 local buttons: {[string]:TextButton}={}
@@ -45,6 +58,8 @@ for _,key in {"M1","Z","X","C","V"} do
  b.Activated:Connect(function() attack(key) end)
 end
 local function refresh()
+ local remaining=math.max(0,dashUntil-os.clock())
+ dashButton.Text=if remaining>0 then string.format("Dash %.1fs",remaining) else "Dash [Q]"
  title.Text="TRAINING | "..slot
  local group=(Definitions :: any)[slot]
  for key,b in pairs(buttons) do
@@ -62,14 +77,15 @@ UIS.InputBegan:Connect(function(input,processed)
  if k==Enum.KeyCode.One then slot="Melee"
  elseif k==Enum.KeyCode.Two then slot="Sword"
  elseif k==Enum.KeyCode.Three then slot="Power"
- elseif k==Enum.KeyCode.Q or k==Enum.KeyCode.J then remote:FireServer("Utility",k.Name)
+ elseif k==Enum.KeyCode.J then remote:FireServer("Utility",k.Name)
  elseif input.UserInputType==Enum.UserInputType.MouseButton1 then attack("M1")
  elseif k==Enum.KeyCode.Z or k==Enum.KeyCode.X or k==Enum.KeyCode.C or k==Enum.KeyCode.V then attack(k.Name)
  end
  refresh()
 end)
 remote.OnClientEvent:Connect(function(kind,a,b,c)
- if kind=="Cooldown" then cooldowns[a..":"..b]=os.clock()+c
+ if kind=="Dash" then dashUntil=os.clock()+a
+ elseif kind=="Cooldown" then cooldowns[a..":"..b]=os.clock()+c
  elseif kind=="Hit" then info.Text="Hit: "..tostring(a).." damage"
  elseif kind=="Loot" then loot.Text=string.format("+%d ore | Gold %d | XP %d",a,b,c)
  elseif kind=="Reinforcement" then reinforcement.Text="J: Reinforcement "..(if a then "ON" else "OFF").." | Q: Dash"
