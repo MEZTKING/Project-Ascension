@@ -1,4 +1,5 @@
 --!strict
+local Theme=require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("UITheme"))
 local Players=game:GetService("Players")
 local UIS=game:GetService("UserInputService")
 local Debris=game:GetService("Debris")
@@ -15,17 +16,18 @@ local panel=Instance.new("Frame")
 panel.Size=UDim2.fromOffset(320,300)
 panel.Position=UDim2.new(1,-330,1,-310)
 panel.BackgroundColor3=Color3.fromRGB(22,25,32)
-panel.Parent=gui
+panel.Parent=gui;Theme.surface(panel)
 local layout=Instance.new("UIListLayout")
-layout.Parent=panel
+layout.SortOrder=Enum.SortOrder.LayoutOrder;layout.Parent=panel
+local order=0
 local function label(text: string): TextLabel
- local l=Instance.new("TextLabel")
+ local l=Instance.new("TextLabel");order+=1;l.LayoutOrder=order
  l.Size=UDim2.new(1,0,0,28)
  l.BackgroundTransparency=1
  l.TextColor3=Color3.new(1,1,1)
  l.TextSize=16
  l.Text=text
- l.Parent=panel
+ l.Parent=panel;l.Font=Enum.Font.Gotham;l.TextColor3=Color3.fromRGB(235,226,207)
  return l
 end
 local title=label("")
@@ -39,7 +41,7 @@ local dashButton=Instance.new("TextButton")
 dashButton.Size=UDim2.fromOffset(100,40)
 dashButton.Position=UDim2.new(1,-420,1,-55)
 dashButton.Text="Dash [Q]"
-dashButton.Parent=gui
+dashButton.Parent=gui;Theme.button(dashButton)
 dashButton.Activated:Connect(function() remote:FireServer("Utility","Q") end)
 CAS:BindActionAtPriority("AscensionDash",function(_,state)
  if UIS:GetFocusedTextBox() then return Enum.ContextActionResult.Pass end
@@ -54,12 +56,12 @@ local function attack(key: string)
  remote:FireServer(slot,key)
 end
 for _,key in {"M1","Z","X","C","V"} do
- local b=Instance.new("TextButton")
+ local b=Instance.new("TextButton");order+=1;b.LayoutOrder=order
  b.Size=UDim2.new(1,0,0,20)
  b.TextSize=15
  b.TextColor3=Color3.new(1,1,1)
  b.BackgroundColor3=Color3.fromRGB(45,50,62)
- b.Parent=panel
+ b.Parent=panel;Theme.button(b)
  buttons[key]=b
  b.Activated:Connect(function() attack(key) end)
 end
@@ -81,6 +83,7 @@ local function refresh()
   b.Visible=a~=nil
   if a then
    local left=math.max(0,(cooldowns[slot..":"..key] or 0)-os.clock())
+   b.BackgroundColor3=if left>0 then Color3.fromRGB(35,39,45) else Color3.fromRGB(43,57,62)
    b.Text=key.."  "..a.Name..(if left>0 then string.format(" (%.1fs)",left) else "")
   end
  end
