@@ -1,0 +1,12 @@
+local E=require("../src/shared/EquipmentRules")
+local p={Gold=150}
+assert(not E.roll(p,"Helmet",100,1))
+assert(E.roll(p,"Accessory",100,1))
+assert(E.roll(p,"Trinket",1,1))
+assert(E.roll(p,"Accessory",61,2))
+assert(not E.roll(p,"Trinket",100,1))
+assert(E.equip(p,1) and E.equip(p,2))
+assert(E.bonus(p,"Vitality")==10)
+assert(E.equip(p,3) and E.bonus(p,"Vitality")==2 and E.bonus(p,"Melee")==4)
+assert(not E.equip(p,999))
+print("Equipment tests passed")
