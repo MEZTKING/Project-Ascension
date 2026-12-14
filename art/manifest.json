@@ -114,6 +114,20 @@
       "studsPerTile": 4,
       "assetIds": {},
       "status": "draft"
+    },
+    {
+      "key": "Steel",
+      "base": [
+        180,
+        195,
+        220
+      ],
+      "pattern": "plaster",
+      "roughness": 0.3,
+      "metalness": 1,
+      "studsPerTile": 4,
+      "assetIds": {},
+      "status": "draft"
     }
   ]
 }
