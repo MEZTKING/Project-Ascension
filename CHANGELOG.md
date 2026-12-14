@@ -40,3 +40,6 @@ Gold-only equipment rolling, two slots, persistent gear records, stat bonuses, e
 
 ## v0.4.1-dev
 Lock, unequip and salvage gear; salvage returns 5/10/15/20 Gold by tier, rejects locked/equipped items, adjusts equipped indices. Revision checks reject stale UI requests. Confirmation on salvage. Previous v0.4.0 CI passed (49301690233). New tests pending.
+
+## v0.4.2-dev
+Central art palette, detailed village architecture, layered foliage, shrine and golem details, lighting setup, deterministic texture draft generator and CI generation. Custom uploaded textures and visual QA pending.
