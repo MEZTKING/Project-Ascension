@@ -18,6 +18,15 @@ jobs:
         run: /tmp/luau/build/luau tests/equipment_rules.luau
       - name: Generate texture drafts
         run: python3 tools/art/build_textures.py
+      - name: Validate texture maps and registry
+        run: |
+          python3 tools/art/validate_assets.py
+          python3 tools/art/build_registry.py
+          git diff --exit-code -- src/shared/ArtAssetRegistry.luau
+      - uses: actions/upload-artifact@v4
+        with:
+          name: texture-drafts
+          path: art/generated/
       - name: Install Rojo
         run: cargo install rojo --version 7.5.1 --locked
       - name: Build place
