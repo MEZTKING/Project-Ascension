@@ -72,7 +72,7 @@ local function refresh()
  local stage=tonumber(Players.LocalPlayer:GetAttribute("PowerStage")) or 1
  local name=slot
  if slot=="Power" then
-  name=if id=="plasma" then "Plasma" elseif id=="lightning" then (if stage>=5 then "ThunderGod" elseif stage==4 then "Thunderstorm" else "Lightning") else (if stage>=5 then "Solar" elseif stage==4 then "Inferno" else "Power")
+  name=if id=="kitsune" then "Kitsune" elseif id=="plasma" then "Plasma" elseif id=="lightning" then (if stage>=5 then "ThunderGod" elseif stage==4 then "Thunderstorm" else "Lightning") else (if stage>=5 then "Solar" elseif stage==4 then "Inferno" else "Power")
   title.Text="TRAINING | "..require(ReplicatedStorage.Shared.PowerRules).name(id,stage)
  end
  local group=(Definitions :: any)[name]
