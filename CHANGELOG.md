@@ -1,4 +1,5 @@
 # Changelog
+- Training loot diagnostics: persistent reward HUD line, server reward log, check inventory grant result, hide dead golems and respawn after 10 seconds. Retest pending.
 - Fix unpublished Studio startup: defer DataStore acquisition until an actual persistence operation, inside pcall. Reported by first playtest; retest pending.
 - Training hotfix: bake arena and spawn into Rojo place; initialize training world before session services. Studio verification pending.
 ## v0.2.0-dev — First training build (unverified)
