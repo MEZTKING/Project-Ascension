@@ -1,6 +1,8 @@
 --!strict
 local Players=game:GetService("Players")
 local UIS=game:GetService("UserInputService")
+local Debris=game:GetService("Debris")
+local TweenService=game:GetService("TweenService")
 local CAS=game:GetService("ContextActionService")
 local ReplicatedStorage=game:GetService("ReplicatedStorage")
 local Definitions=require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CombatDefinitions") :: ModuleScript)
@@ -10,8 +12,8 @@ gui.Name="AscensionCombat"
 gui.ResetOnSpawn=false
 gui.Parent=Players.LocalPlayer:WaitForChild("PlayerGui")
 local panel=Instance.new("Frame")
-panel.Size=UDim2.fromOffset(300,260)
-panel.Position=UDim2.new(1,-310,1,-270)
+panel.Size=UDim2.fromOffset(320,300)
+panel.Position=UDim2.new(1,-330,1,-310)
 panel.BackgroundColor3=Color3.fromRGB(22,25,32)
 panel.Parent=gui
 local layout=Instance.new("UIListLayout")
@@ -21,12 +23,15 @@ local function label(text: string): TextLabel
  l.Size=UDim2.new(1,0,0,28)
  l.BackgroundTransparency=1
  l.TextColor3=Color3.new(1,1,1)
+ l.TextSize=16
  l.Text=text
  l.Parent=panel
  return l
 end
 local title=label("")
 local info=label("Face a golem to attack")
+local combo=label("Combo: 0")
+local comboUntil=0
 local loot=label("Loot: none yet")
 local reinforcement=label("J: Reinforcement OFF | Q: Dash")
 local dashUntil=0
@@ -51,6 +56,7 @@ end
 for _,key in {"M1","Z","X","C","V"} do
  local b=Instance.new("TextButton")
  b.Size=UDim2.new(1,0,0,20)
+ b.TextSize=15
  b.TextColor3=Color3.new(1,1,1)
  b.BackgroundColor3=Color3.fromRGB(45,50,62)
  b.Parent=panel
@@ -58,6 +64,7 @@ for _,key in {"M1","Z","X","C","V"} do
  b.Activated:Connect(function() attack(key) end)
 end
 local function refresh()
+ if os.clock()>comboUntil then combo.Text="Combo: 0" end
  local remaining=math.max(0,dashUntil-os.clock())
  dashButton.Text=if remaining>0 then string.format("Dash %.1fs",remaining) else "Dash [Q]"
  title.Text="TRAINING | "..slot
@@ -86,7 +93,35 @@ end)
 remote.OnClientEvent:Connect(function(kind,a,b,c)
  if kind=="Dash" then dashUntil=os.clock()+a
  elseif kind=="Cooldown" then cooldowns[a..":"..b]=os.clock()+c
- elseif kind=="Hit" then info.Text="Hit: "..tostring(a).." damage"
+ elseif kind=="Hit" then
+  info.Text=string.format("Hit: %.1f damage",a)
+  combo.Text="Combo: "..tostring(b)
+  comboUntil=os.clock()+2.5
+  if typeof(c)=="Vector3" then
+   local anchor=Instance.new("Part")
+   anchor.Anchored=true
+   anchor.CanCollide=false
+   anchor.CanQuery=false
+   anchor.CanTouch=false
+   anchor.Transparency=1
+   anchor.Position=c+Vector3.new(0,4,0)
+   anchor.Parent=workspace
+   local billboard=Instance.new("BillboardGui")
+   billboard.Size=UDim2.fromOffset(100,50)
+   billboard.AlwaysOnTop=true
+   billboard.Parent=anchor
+   local number=Instance.new("TextLabel")
+   number.Size=UDim2.fromScale(1,1)
+   number.BackgroundTransparency=1
+   number.TextColor3=Color3.fromRGB(255,190,80)
+   number.TextStrokeTransparency=0.3
+   number.TextSize=24
+   number.Text=string.format("%.1f",a)
+   number.Parent=billboard
+   TweenService:Create(anchor,TweenInfo.new(0.7),{Position=anchor.Position+Vector3.new(0,3,0)}):Play()
+   TweenService:Create(number,TweenInfo.new(0.7),{TextTransparency=1,TextStrokeTransparency=1}):Play()
+   Debris:AddItem(anchor,0.8)
+  end
  elseif kind=="Loot" then loot.Text=string.format("+%d ore | Gold %d | XP %d",a,b,c)
  elseif kind=="Reinforcement" then reinforcement.Text="J: Reinforcement "..(if a then "ON" else "OFF").." | Q: Dash"
  end
