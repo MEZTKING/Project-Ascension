@@ -3,15 +3,16 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Debris = game:GetService("Debris")
+local TweenService = game:GetService("TweenService")
 local Definitions = require(ReplicatedStorage.Shared.CombatDefinitions)
 local Session = require(script.Parent.SessionService)
 local Inventory = require(script.Parent.InventoryService)
 local Combat = {}
-type State = {Cooldowns:{[string]:number}, Last:number, Dash:number, Reinforced:boolean}
+type State = {Cooldowns:{[string]:number}, Last:number, Dash:number, Reinforced:boolean, Combo:number, ComboUntil:number}
 local states: {[Player]:State} = {}
 local function state(player: Player): State
  local s = states[player]
- if not s then s={Cooldowns={},Last=-math.huge,Dash=-math.huge,Reinforced=false}; states[player]=s end
+ if not s then s={Cooldowns={},Last=-math.huge,Dash=-math.huge,Reinforced=false,Combo=0,ComboUntil=0}; states[player]=s end
  return s
 end
 local function effect(position: Vector3, color: Color3)
@@ -26,7 +27,8 @@ local function effect(position: Vector3, color: Color3)
  p.Material = Enum.Material.Neon
  p.Color = color
  p.Parent = workspace
- Debris:AddItem(p,0.2)
+ TweenService:Create(p,TweenInfo.new(0.25),{Size=Vector3.new(6,6,6),Transparency=1}):Play()
+ Debris:AddItem(p,0.3)
 end
 function Combat.start(enemies: Folder)
  local folder = ReplicatedStorage:WaitForChild("AscensionRemotes")
@@ -45,7 +47,7 @@ function Combat.start(enemies: Folder)
   if now-s.Last<0.08 then return end
   s.Last=now
   if slot=="Utility" then
-   if key=="J" then s.Reinforced=not s.Reinforced; remote:FireClient(player,"Reinforcement",s.Reinforced)
+   if key=="J" then s.Reinforced=not s.Reinforced; char:SetAttribute("Reinforced",s.Reinforced); remote:FireClient(player,"Reinforcement",s.Reinforced)
    elseif key=="Q" and now-s.Dash>=1.5 then
     s.Dash=now
     local direction = hum.MoveDirection
@@ -101,12 +103,20 @@ function Combat.start(enemies: Folder)
   local count=if ability.Area then math.min(#targets,5) else math.min(#targets,1)
   for i=1,count do
    local target=targets[i]
-   local damage=math.floor(ability.Damage*(if s.Reinforced then 1.02 else 1))
+   local damage=ability.Damage*(if s.Reinforced then 1.02 else 1)
    local before = target.Humanoid.Health
    local position = target.Root.Position
    target.Humanoid:TakeDamage(damage)
    effect(position,if slot=="Power" then Color3.fromRGB(255,100,30) else Color3.fromRGB(120,210,255))
-   remote:FireClient(player,"Hit",damage)
+   local dealt=math.max(0,before-target.Humanoid.Health)
+   if dealt>0 then
+    target.Model:SetAttribute("AggroUserId",player.UserId)
+    target.Model:SetAttribute("StunUntil",math.max(target.Model:GetAttribute("StunUntil") or 0,now+(ability.Stun or 0)))
+    if now>s.ComboUntil then s.Combo=0 end
+    s.Combo+=1
+    s.ComboUntil=now+2.5
+    remote:FireClient(player,"Hit",dealt,s.Combo,position)
+   end
    if before>0 and target.Humanoid.Health<=0 and not target.Model:GetAttribute("Rewarded") then
     target.Model:SetAttribute("Rewarded",true)
     local added, reason = Inventory.add(profile,"iron_ore",3)
@@ -118,6 +128,17 @@ function Combat.start(enemies: Folder)
    end
   end
  end)
+ local function bind(player: Player)
+  player.CharacterAdded:Connect(function(char)
+   local s=state(player)
+   s.Reinforced=false
+   s.Combo=0
+   char:SetAttribute("Reinforced",false)
+   remote:FireClient(player,"Reinforcement",false)
+  end)
+ end
+ Players.PlayerAdded:Connect(bind)
+ for _,player in Players:GetPlayers() do bind(player) end
  Players.PlayerRemoving:Connect(function(player) states[player]=nil end)
 end
 return Combat
