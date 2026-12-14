@@ -1,0 +1,14 @@
+# Project Ascension art pipeline
+## Direction
+Stylized anime fantasy, warm timber and ivory plaster, muted teal roofs, moss greens, slate stone and restrained brass. Reserve high saturation and emission for magic and combat. No photorealistic asset mixing. Original assets only.
+## Production stages
+1. Concept sheet and palette approval.
+2. Model in Blender with clean silhouettes, UVs and consistent stud scale.
+3. Paint tileable albedo; author normal and roughness maps where useful. Avoid baked directional lighting.
+4. Export mesh and PNG maps; use 512px for shared materials, 1024px for hero assets subject to device profiling.
+5. Upload through Roblox Studio Asset Manager under the experience owner; record approved asset IDs, source, license and version in manifest.
+6. Apply MaterialVariant for tiled surfaces or SurfaceAppearance for UV meshes. Do not invent asset IDs.
+7. Review daylight, night, combat readability, mobile performance and screenshots before acceptance.
+## Current implementation
+ArtDirection.luau centralizes material colors and built-in Roblox materials. Starter village geometry has timber framing, roof slopes, window frames, layered foliage and shrine details. tools/art/build_textures.py generates deterministic original 512px albedo drafts into art/generated. These are procedural drafts, not hand-painted final textures, and are not yet uploaded or applied in Roblox. Custom meshes, normal/roughness maps, full asset registry and visual review remain pending.
+Run python tools/art/build_textures.py from repository root. Generated maps are reproducible; review them before upload.
