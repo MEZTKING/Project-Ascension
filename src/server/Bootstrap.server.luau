@@ -1,6 +1,7 @@
 --!strict
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("ProjectConfig") :: ModuleScript)
+require(script.Parent.StarterEnvironment).start()
 local enemies = require(script.Parent.TrainingWorld).start()
 require(script.Parent.SessionService).start()
 require(script.Parent.InventoryReadService).start()
