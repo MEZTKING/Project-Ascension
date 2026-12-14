@@ -3,6 +3,7 @@
 local items = {
  flame = {Name="Flame", Category="Power", Tradeable=true, StackLimit=999999},
  lightning = {Name="Lightning", Category="Power", Tradeable=true, StackLimit=999999},
+ spirit_fragment = {Name="Spirit Fragment", Category="Material", Tradeable=true, StackLimit=999999},
  iron_ore = {Name="Iron Ore", Category="Material", Tradeable=true, StackLimit=999999},
  solar_crystal = {Name="Solar Crystal", Category="Material", Tradeable=true, StackLimit=999999},
  thunder_crystal = {Name="Thunder Crystal", Category="Material", Tradeable=true, StackLimit=999999},
