@@ -1,6 +1,6 @@
 --!strict
 local Rules={}
-local names={flame={"Flame","Flame II","Flame III","Inferno","Solar Emperor"},lightning={"Lightning","Lightning II","Lightning III","Thunderstorm","Thunder God"},plasma={"Plasma"}}
+local names={flame={"Flame","Flame II","Flame III","Inferno","Solar Emperor"},lightning={"Lightning","Lightning II","Lightning III","Thunderstorm","Thunder God"},plasma={"Plasma"},kitsune={"Kitsune"}}
 local thresholds={20,50,100,150}
 function Rules.name(id:string,stage:number):string
  local list=names[id]
@@ -25,6 +25,13 @@ function Rules.fuse(p:any):boolean
  if p.Powers.flame.Evolution~=5 or p.Powers.lightning.Evolution~=5 or p.Gold<200 then return false end
  p.Gold-=200
  p.Powers.plasma={Mastery=0,Evolution=1}
+ return true
+end
+function Rules.unlockKitsune(p:any):boolean
+ if p.Powers.kitsune or p.Level<5 or (p.Inventory.spirit_fragment or 0)<9 then return false end
+ local count=p.Inventory.spirit_fragment-9
+ p.Inventory.spirit_fragment=if count==0 then nil else count
+ p.Powers.kitsune={Mastery=0,Evolution=1}
  return true
 end
 return Rules
