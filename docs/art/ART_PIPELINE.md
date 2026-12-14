@@ -1,4 +1,7 @@
 # Project Ascension art pipeline
+
+## Verdant Village v0.4.8
+Use the timber gate, brass diamonds, muted teal ceramic roofs and ivory walls as the local visual vocabulary. Native Sand gives muted ground relief, Sandstone breaks up path slabs, and Limestone replaces heavy slate grain. Shutters, joints, gable boards, glowing lantern frames and stone inlay use geometry. Pine crowns use scaled sphere meshes and two color layers. The manifest still contains drafts. No external texture IDs or Blender meshes were added. Review the [Studio capture](../testing/screens/VillageArt.jpg) before further detail work.
 ## Direction
 Stylized anime fantasy, warm timber and ivory plaster, muted teal roofs, moss greens, slate stone and restrained brass. Reserve high saturation and emission for magic and combat. No photorealistic asset mixing. Original assets only.
 ## Production stages

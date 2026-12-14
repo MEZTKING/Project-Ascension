@@ -1,4 +1,9 @@
 # Changelog
+## v0.4.8-dev
+- Replaced the neon spawn disc with an inlaid courtyard and route through a timber gate. Added galleries, shutters, awnings, lantern frames, shrine eaves, windswept pines and planted rock formations.
+- Reworked surface scale and shading using native materials and modeled detail. Custom texture uploads and final environment review remain open.
+- Added a Windows QA window restore tool and verified mobile rendering with the same game session before and after restoring Studio.
+
 ## v0.4.7-dev
 - Added layered shoreline, sea stacks, tiled routes, lanterns and foliage. Recessed the spawn pad and limited sign visibility. Extended Studio smoke checks for safe spawn and landmarks.
 - Direct compact combat controls for loadouts, attacks, cooldowns, reinforcement, form and dash. Studio phone simulation confirmed power mastery, reinforcement and dash. Locked form activation, physical touch and portrait remain unverified.

@@ -1,4 +1,14 @@
-# Studio checks for v0.4.7-dev
+# Studio checks for v0.4.8-dev
+
+## Mobile rendering and environment
+
+On Windows open the local AscensionQA.rbxlx and run `./tools/Restore-StudioQA.ps1` before MCP captures. The minimized QA window reproduced the black world with visible HUD. Restoring it brought the scene back without restarting Play. This is a Studio capture workaround. No client graphics override is needed.
+
+iPhone 6 Plus simulation passed both server specs and StudioSmoke. X and V from the Power controls near golems produced six mastery. A village-only ray from (0,4,25) to (0,4,54) was clear. After minor trim and path adjustments, repeated smoke and visual inspection. Village direct children increased from 645 to 1187 after trimming the first detail pass of 1352. Real device frame time, graphics tiers, portrait and multiplayer still need testing.
+
+[Phone HUD](screens/Phone.jpg) · [Village, HUD hidden and camera staged](screens/VillageArt.jpg)
+
+## Earlier v0.4.7 checks
 
 ## Mobile and island iteration
 

@@ -3,18 +3,18 @@ local A={}
 local Registry=require(script.Parent.ArtAssetRegistry) :: any
 local Materials=game:GetService("MaterialService")
 A.Materials={
- Grass={Color=Color3.fromRGB(105,143,82),Material=Enum.Material.Grass},
- Stone={Color=Color3.fromRGB(133,140,132),Material=Enum.Material.Slate},
- Path={Color=Color3.fromRGB(177,163,135),Material=Enum.Material.Cobblestone},
+ Grass={Color=Color3.fromRGB(128,161,96),Material=Enum.Material.Sand},
+ Stone={Color=Color3.fromRGB(133,140,132),Material=Enum.Material.Limestone},
+ Path={Color=Color3.fromRGB(203,181,143),Material=Enum.Material.Sandstone},
  Timber={Color=Color3.fromRGB(92,61,42),Material=Enum.Material.Wood},
  Plaster={Color=Color3.fromRGB(230,211,172),Material=Enum.Material.SmoothPlastic},
- Roof={Color=Color3.fromRGB(52,79,79),Material=Enum.Material.Slate},
- Leaf={Color=Color3.fromRGB(66,119,76),Material=Enum.Material.Grass},
- LeafLight={Color=Color3.fromRGB(107,151,82),Material=Enum.Material.Grass},
+ Roof={Color=Color3.fromRGB(36,76,80),Material=Enum.Material.Limestone},
+ Leaf={Color=Color3.fromRGB(43,103,84),Material=Enum.Material.SmoothPlastic},
+ LeafLight={Color=Color3.fromRGB(122,170,87),Material=Enum.Material.SmoothPlastic},
  Steel={Color=Color3.fromRGB(180,195,220),Material=Enum.Material.Metal},
  Brass={Color=Color3.fromRGB(190,151,83),Material=Enum.Material.Metal},
  Spirit={Color=Color3.fromRGB(94,235,203),Material=Enum.Material.Neon},
- Golem={Color=Color3.fromRGB(112,123,117),Material=Enum.Material.Slate},
+ Golem={Color=Color3.fromRGB(112,123,117),Material=Enum.Material.Limestone},
 }
 function A.apply(p:BasePart,key:string)
  local m=(A.Materials :: any)[key]
