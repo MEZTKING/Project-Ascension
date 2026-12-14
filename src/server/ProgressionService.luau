@@ -27,6 +27,8 @@ function Progress.sync(player:Player)
  player:SetAttribute("EquippedPower",p.EquippedPower or "flame")
  player:SetAttribute("PowerStage",if p.EquippedPower and p.Powers[p.EquippedPower] then p.Powers[p.EquippedPower].Evolution else 1)
  player:SetAttribute("LightningEvolution",if p.Powers.lightning then p.Powers.lightning.Evolution else 0)
+ player:SetAttribute("KitsuneOwned",p.Powers.kitsune~=nil)
+ player:SetAttribute("SpiritFragments",p.Inventory.spirit_fragment or 0)
  player:SetAttribute("PlasmaOwned",p.Powers.plasma~=nil)
  player:SetAttribute("LightningOwned",p.Powers.lightning~=nil)
  player:SetAttribute("LightningMastery",if p.Powers.lightning then p.Powers.lightning.Mastery else 0)
@@ -51,6 +53,7 @@ end
 function Progress.kill(player:Player)
  local p=Session.get(player)
  if not p then return end
+ if p.Level>=5 then Inventory.add(p,"spirit_fragment",1) end
  p.Gold+=10
  p.Experience+=20
  while p.Level<100 and p.Experience>=p.Level*100 do
@@ -87,6 +90,10 @@ function Progress.start()
   elseif action=="EvolveFlame" then Rules.evolve(p,"flame")
   elseif action=="EvolveLightning" then Rules.evolve(p,"lightning")
   elseif action=="FusePlasma" then Rules.fuse(p)
+  elseif action=="UnlockKitsune" then
+   local root=player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+   if root and root:IsA("BasePart") and (root.Position-Vector3.new(0,4,60)).Magnitude<=10 then Rules.unlockKitsune(p) end
+  elseif action=="EquipKitsune" then Powers.equip(p,"kitsune")
   elseif action=="EquipPlasma" then Powers.equip(p,"plasma")
   end
   Progress.sync(player)
