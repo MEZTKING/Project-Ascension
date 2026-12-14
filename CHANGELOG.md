@@ -49,3 +49,6 @@ Eight draft materials with albedo, normal, roughness and metalness maps (32 PNGs
 
 ## v0.4.4-dev
 Detailed procedural sword with tapered point, fuller, grip bands and pommel; steel material draft added. Shared dark fantasy UI theme applied to equipment panel with rarity colors. v0.4.3 CI passed run 49306099440. Custom mesh uploads and visual review pending.
+
+## v0.4.5-dev
+Shared UI theme applied to combat, inventory, progression and build menus. Combat layout ordered and cooldowns visually dimmed. Eight original vector icon drafts exported to transparent PNG through CairoSVG in CI. Icon uploads and in-game image integration pending. v0.4.4 CI passed run 49313351585. Latest runtime unverified.
