@@ -20,6 +20,21 @@ function Validator.valid(p: any): boolean
   end
   if total>(p.Level-1)*3 then return false end
  end
+ if p.Gear~=nil then
+  if type(p.Gear)~="table" or #p.Gear>100 then return false end
+  local n=0
+  for k,v in pairs(p.Gear) do
+   n+=1
+   if not integer(k,1,#p.Gear) or type(v)~="table" or (v.Slot~="Accessory" and v.Slot~="Trinket") or not integer(v.Tier,1,4) or v.Value~=v.Tier*2 or (v.Stat~="Vitality" and v.Stat~="Melee" and v.Stat~="Sword" and v.Stat~="Power") then return false end
+  end
+  if n~=#p.Gear then return false end
+ end
+ if p.EquippedGear~=nil then
+  if type(p.EquippedGear)~="table" then return false end
+  for slot,index in pairs(p.EquippedGear) do
+   if (slot~="Accessory" and slot~="Trinket") or not integer(index,1,#(p.Gear or {})) or p.Gear[index].Slot~=slot then return false end
+  end
+ end
  local count = 0
  for k,v in pairs(p.Inventory) do
   count += 1
@@ -40,6 +55,9 @@ end
 -- Explicit copy strips unexpected fields and isolates snapshots.
 function Validator.copy(p: Schema.Profile): Schema.Profile
  local result = Schema.new()
+ result.Gear={}
+ for _,item in p.Gear or {} do table.insert(result.Gear,table.clone(item)) end
+ result.EquippedGear=table.clone(p.EquippedGear or {})
  result.Stats = table.clone(p.Stats or {})
  result.Level = p.Level
  result.Experience = p.Experience
