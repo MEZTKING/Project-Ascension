@@ -11,6 +11,15 @@ function Validator.valid(p: any): boolean
  if type(p) ~= "table" or p.SchemaVersion ~= 1 then return false end
  if not integer(p.Level,1,1000000) or not integer(p.Experience,0,1e12) or not integer(p.Gold,0,1e12) then return false end
  if type(p.Inventory) ~= "table" or type(p.Collection) ~= "table" or type(p.Powers) ~= "table" then return false end
+ if p.Stats~=nil then
+  if type(p.Stats)~="table" then return false end
+  local total=0
+  for k,v in pairs(p.Stats) do
+   if not (k=="Vitality" or k=="Melee" or k=="Sword" or k=="Power") or not integer(v,0,300) then return false end
+   total+=v
+  end
+  if total>(p.Level-1)*3 then return false end
+ end
  local count = 0
  for k,v in pairs(p.Inventory) do
   count += 1
@@ -31,6 +40,7 @@ end
 -- Explicit copy strips unexpected fields and isolates snapshots.
 function Validator.copy(p: Schema.Profile): Schema.Profile
  local result = Schema.new()
+ result.Stats = table.clone(p.Stats or {})
  result.Level = p.Level
  result.Experience = p.Experience
  result.Gold = p.Gold
