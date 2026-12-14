@@ -13,10 +13,26 @@ local odds=Instance.new("TextLabel");odds.Size=UDim2.new(1,0,0,44);odds.Position
 local list=Instance.new("ScrollingFrame");list.Position=UDim2.fromOffset(0,114);list.Size=UDim2.new(1,0,1,-114);list.CanvasSize=UDim2.fromOffset(0,0);list.AutomaticCanvasSize=Enum.AutomaticSize.Y;list.Parent=panel
 local layout=Instance.new("UIListLayout");layout.Parent=list
 local function refresh()
- for _,child in list:GetChildren() do if child:IsA("TextButton") then child:Destroy() end end
+ for _,child in list:GetChildren() do if child:IsA("GuiObject") then child:Destroy() end end
  local raw=tostring(player:GetAttribute("GearList") or "")
  if raw=="" then return end
- for i,label in string.split(raw,"\n") do local row=button(list,label,"Gear:"..i);row.LayoutOrder=i end
+ local rev=tostring(player:GetAttribute("GearRevision") or 0)
+ for i,label in string.split(raw,"\n") do
+  local row=Instance.new("Frame");row.Size=UDim2.new(1,-8,0,66);row.LayoutOrder=i;row.Parent=list
+  local equip=button(row,label,"Gear:"..rev..":"..i)
+  for j,op in {"Lock","Unequip","Salvage"} do
+   local action=button(row,op,"Manage:"..op..":"..rev..":"..i);action.Size=UDim2.new(1/3,-2,0,30);action.Position=UDim2.new((j-1)/3,0,0,34)
+   if op=="Salvage" then
+    action.Text="Salvage"
+    action.Active=false
+    action:Destroy()
+    local confirm=Instance.new("TextButton");confirm.Size=UDim2.new(1/3,-2,0,30);confirm.Position=UDim2.new(2/3,0,0,34);confirm.Text="Salvage";confirm.Parent=row
+    local armed=false
+    confirm.Activated:Connect(function() if armed then remote:FireServer("Manage:Salvage:"..rev..":"..i);armed=false;confirm.Text="Salvage" else armed=true;confirm.Text="Confirm?" end end)
+   end
+  end
+ end
 end
 toggle.Activated:Connect(function() panel.Visible=not panel.Visible;if panel.Visible then refresh() end end)
 player:GetAttributeChangedSignal("GearList"):Connect(refresh)
+player:GetAttributeChangedSignal("GearRevision"):Connect(refresh)
