@@ -41,7 +41,7 @@ end
 local shake=0
 local reduced=false
 local gui=Instance.new("ScreenGui");gui.Name="CombatSettings";gui.ResetOnSpawn=false;gui.Parent=Players.LocalPlayer:WaitForChild("PlayerGui")
-local toggle=Instance.new("TextButton");toggle.Size=UDim2.fromOffset(145,30);toggle.Position=UDim2.new(1,-155,0,10);toggle.Text="Reduced effects: OFF";toggle.Parent=gui
+local toggle=Instance.new("TextButton");toggle.Size=UDim2.fromOffset(145,30);toggle.Position=UDim2.new(1,-155,0,10);toggle.Text="Reduced effects: OFF";toggle.Parent=gui;require(RS:WaitForChild("Shared"):WaitForChild("UITheme")).button(toggle)
 toggle.Activated:Connect(function() reduced=not reduced;toggle.Text="Reduced effects: "..(if reduced then "ON" else "OFF");shake=0 end)
 Run:BindToRenderStep("AscensionImpact",Enum.RenderPriority.Camera.Value+1,function(dt)
  shake=math.max(0,shake-dt*3)

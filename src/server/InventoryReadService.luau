@@ -17,7 +17,14 @@ function Read.start()
   last[player] = now
   local profile = Session.get(player)
   if not profile then return {Ok=false, Reason="NotReady"} end
-  return {Ok=true, Items=Inventory.snapshot(profile)}
+  local powers = {}
+  for id, record in profile.Powers do
+   powers[id] = {Evolution=record.Evolution, Mastery=record.Mastery}
+  end
+  return {
+   Ok=true, Items=Inventory.snapshot(profile),
+   Collection=table.clone(profile.Collection), Powers=powers,
+  }
  end
  remote.Parent = folder
  folder.Parent = ReplicatedStorage

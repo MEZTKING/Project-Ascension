@@ -1,5 +1,6 @@
 --!strict
 local Theme=require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("UITheme"))
+local Archive=require(script.Parent:WaitForChild("Archive"))
 local Players=game:GetService("Players")
 local UIS=game:GetService("UserInputService")
 local Debris=game:GetService("Debris")
@@ -17,6 +18,7 @@ panel.Size=UDim2.fromOffset(320,300)
 panel.Position=UDim2.new(1,-330,1,-310)
 panel.BackgroundColor3=Color3.fromRGB(22,25,32)
 panel.Parent=gui;Theme.surface(panel)
+Archive.hud(panel,"Combat",true)
 local layout=Instance.new("UIListLayout")
 layout.SortOrder=Enum.SortOrder.LayoutOrder;layout.Parent=panel
 local order=0
@@ -41,10 +43,16 @@ local dashButton=Instance.new("TextButton")
 dashButton.Size=UDim2.fromOffset(100,40)
 dashButton.Position=UDim2.new(1,-420,1,-55)
 dashButton.Text="Dash [Q]"
+local function positionDash()
+ local size = gui.AbsoluteSize
+ dashButton.Position = if size.X<800 or size.Y<500 then UDim2.new(1,-116,0,102) else UDim2.new(1,-440,1,-55)
+end
+gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(positionDash)
+positionDash()
 dashButton.Parent=gui;Theme.button(dashButton)
 dashButton.Activated:Connect(function() remote:FireServer("Utility","Q") end)
 CAS:BindActionAtPriority("AscensionDash",function(_,state)
- if UIS:GetFocusedTextBox() then return Enum.ContextActionResult.Pass end
+ if Archive.isOpen() or UIS:GetFocusedTextBox() then return Enum.ContextActionResult.Pass end
  if state==Enum.UserInputState.Begin then remote:FireServer("Utility","Q") end
  return Enum.ContextActionResult.Sink
 end,false,Enum.ContextActionPriority.High.Value,Enum.KeyCode.Q)
@@ -89,7 +97,7 @@ local function refresh()
  end
 end
 UIS.InputBegan:Connect(function(input,processed)
- if processed then return end
+ if processed or Archive.isOpen() or UIS:GetFocusedTextBox() then return end
  local k=input.KeyCode
  if k==Enum.KeyCode.One then slot="Melee"; remote:FireServer("Equip",slot)
  elseif k==Enum.KeyCode.Two then slot="Sword"; remote:FireServer("Equip",slot)

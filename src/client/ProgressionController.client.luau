@@ -9,6 +9,7 @@ local panel=Instance.new("Frame")
 panel.AnchorPoint=Vector2.new(0,1)
 panel.Position=UDim2.new(0,12,1,-20);panel.Size=UDim2.fromOffset(290,190)
 panel.BackgroundColor3=Color3.fromRGB(22,25,32);panel.Parent=gui;Theme.surface(panel)
+require(script.Parent:WaitForChild("Archive")).hud(panel,"Progress",false)
 local layout=Instance.new("UIListLayout");layout.SortOrder=Enum.SortOrder.LayoutOrder;layout.Parent=panel
 local order=0
 local function line():TextLabel

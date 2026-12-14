@@ -45,6 +45,7 @@ function World.start(): Folder
   hum.Health = 120
   hum.Parent = model
   model.PrimaryPart = root
+  model:PivotTo(root.CFrame * CFrame.Angles(0, math.pi, 0))
   model.Parent = enemies
   task.spawn(function()
    local nextAttack=0

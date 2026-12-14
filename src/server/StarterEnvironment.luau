@@ -53,7 +53,7 @@ function Environment.start()
  styled("ShrineLintel",Vector3.new(8,0.7,1.2),Vector3.new(0,8,60),"Roof",true)
  local gem=styled("SpiritCore",Vector3.new(1.4,1.4,1.4),Vector3.new(0,5,60),"Spirit",false);gem.CFrame*=CFrame.Angles(0,0,math.rad(45))
  local prompt=Instance.new("BillboardGui");prompt.Size=UDim2.fromOffset(220,60);prompt.StudsOffset=Vector3.new(0,4,0);prompt.AlwaysOnTop=true;prompt.Parent=altar
- local hint=Instance.new("TextLabel");hint.Size=UDim2.fromScale(1,1);hint.BackgroundTransparency=1;hint.Text="Spirit Shrine | Kitsune\nUse Build / Powers nearby";hint.TextColor3=Color3.new(1,1,1);hint.TextScaled=true;hint.Parent=prompt
+ local hint=Instance.new("TextLabel");hint.Size=UDim2.fromScale(1,1);hint.BackgroundTransparency=1;hint.Text="Spirit Shrine | Kitsune\nInventory > Powers nearby";hint.TextColor3=Color3.new(1,1,1);hint.TextScaled=true;hint.Parent=prompt
  local safe=part("SafeZone",Vector3.new(0.15,24,24),Vector3.new(0,1.2,25),Color3.fromRGB(90,200,130),Enum.Material.Neon,false)
  safe.Shape=Enum.PartType.Cylinder;safe.CFrame=CFrame.new(safe.Position)*CFrame.Angles(0,0,math.pi/2);safe.Transparency=0.8
  local sign=part("TrainingSign",Vector3.new(6,3,0.4),Vector3.new(9,4,25),wood,Enum.Material.Wood,false)
