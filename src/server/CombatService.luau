@@ -122,6 +122,9 @@ function Combat.start(enemies: Folder)
    remote:FireAllClients("VFXImpact",position,groupName,key)
    local dealt=math.max(0,before-target.Humanoid.Health)
    if dealt>0 then
+    if target.Humanoid.Health>0 then
+     local flash=Instance.new("Highlight");flash.FillColor=Color3.new(1,1,1);flash.FillTransparency=0.25;flash.OutlineTransparency=1;flash.DepthMode=Enum.HighlightDepthMode.Occluded;flash.Parent=target.Model;Debris:AddItem(flash,0.12)
+    end
     if slot=="Power" then Progress.hit(player) end
     if ability.Knockback and target.Humanoid.Health>0 then
      local delta=target.Root.Position-root.Position
