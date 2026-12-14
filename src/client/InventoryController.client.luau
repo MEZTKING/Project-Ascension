@@ -1,5 +1,5 @@
 --!strict
--- Minimal read-only inventory prototype. Press I or tap Inventory.
+-- Minimal read-only inventory prototype. Press B or tap Inventory.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
@@ -15,7 +15,8 @@ gui.Parent = player:WaitForChild("PlayerGui")
 local toggle = Instance.new("TextButton")
 toggle.Size = UDim2.fromOffset(120,40)
 toggle.Position = UDim2.fromOffset(12,80)
-toggle.Text = "Inventory [I]"
+toggle.Text = "Inventory [B]"
+toggle.TextSize = 18
 toggle.Parent = gui
 local panel = Instance.new("Frame")
 panel.AnchorPoint = Vector2.new(0.5,0.5)
@@ -29,6 +30,7 @@ status.Size = UDim2.new(1,0,0,40)
 status.BackgroundTransparency = 1
 status.TextColor3 = Color3.new(1,1,1)
 status.Text = "Inventory"
+status.TextSize = 22
 status.Parent = panel
 local scroll = Instance.new("ScrollingFrame")
 scroll.Position = UDim2.fromOffset(0,40)
@@ -60,6 +62,7 @@ local function refresh()
   row.Size = UDim2.new(1,-12,0,32)
   row.BackgroundTransparency = 1
   row.TextColor3 = Color3.new(1,1,1)
+  row.TextSize = 18
   row.Text = (if definition then definition.Name else id) .. "  x" .. tostring(response.Items[id])
   row.Parent = scroll
  end
@@ -68,7 +71,7 @@ end
 local function togglePanel()
  panel.Visible = not panel.Visible
  print("[Inventory] Panel visible:", panel.Visible)
- toggle.Text = if panel.Visible then "Close [I]" else "Inventory [I]"
+ toggle.Text = if panel.Visible then "Close [B]" else "Inventory [B]"
  if panel.Visible then task.spawn(refresh) end
 end
 toggle.Activated:Connect(togglePanel)
@@ -76,5 +79,5 @@ ContextActionService:BindActionAtPriority("AscensionInventoryToggle", function(_
  if UserInputService:GetFocusedTextBox() then return Enum.ContextActionResult.Pass end
  if state == Enum.UserInputState.Begin then togglePanel() end
  return Enum.ContextActionResult.Sink
-end, false, Enum.ContextActionPriority.High.Value, Enum.KeyCode.I)
+end, false, Enum.ContextActionPriority.High.Value, Enum.KeyCode.B)
 print("[Inventory] Controller ready")
