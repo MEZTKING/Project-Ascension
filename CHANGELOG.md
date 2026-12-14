@@ -31,3 +31,6 @@ Client-side procedural attack poses, elemental palette, lightning bolts, expandi
 
 ## v0.3.6-dev
 Particle bursts, ultimate windup rings, local camera shake, reduced-effects toggle, triple spirit projectiles for Kitsune, Plasma arcs and enemy hit flash. Previous v0.3.4 and v0.3.5 CI runs 49294036809 and 49294411458 passed. New runtime visuals unverified; audio and authored animations pending.
+
+## v0.3.7-dev
+G toggles cosmetic final forms for Kitsune, Plasma, Solar Emperor and Thunder God. Server validates ownership/stage via equipped profile, 1.5s toggle cooldown, clears on power switch. Welded neon ornaments and activation burst; no stat bonuses or external assets. Studio verification pending.
