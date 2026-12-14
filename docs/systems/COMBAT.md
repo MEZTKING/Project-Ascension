@@ -10,3 +10,6 @@ Golems pursue the last attacker within 45 studs of home, move 7 studs/s and atta
 
 ## v0.3.5 presentation
 Server broadcasts accepted casts, impacts and dash visuals. Client renders temporary non-queryable neon geometry, distance culls at 150 studs, animates shoulder/waist Motor6D transforms during 0.32s attack poses and restores joints. Sword welded guard/grip and trail, aura light, golem facing and windup arm poses. No uploaded animation IDs, audio assets, actual projectile simulation or transformation rigs. Effects are cosmetic; damage remains immediate server range checks. Studio visual and multiplayer performance testing pending.
+
+## v0.3.6-dev
+Particle bursts, ultimate windup rings, local camera shake, reduced-effects toggle, triple spirit projectiles for Kitsune, Plasma arcs and enemy hit flash. Previous v0.3.4 and v0.3.5 CI runs 49294036809 and 49294411458 passed. New runtime visuals unverified; audio and authored animations pending.
