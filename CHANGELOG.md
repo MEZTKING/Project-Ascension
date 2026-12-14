@@ -1,4 +1,6 @@
 # Changelog
+## v0.3.0-dev
+- Starter Flame ownership, mastery on landed power hits, Flame II evolution, level/XP progression, five-golem quest, progression HUD, visible sword, cast effects, reinforcement highlight and bounded prototype knockback. Studio retest pending.
 ## v0.2.1-dev
 - Aggro-based golem pursuit and retaliation, stun pauses, reinforcement damage and defense, combo counter, floating damage and expanding hit effects. Studio retest pending.
 - Dash hotfix: temporary horizontal LinearVelocity, priority Q binding, clickable dash button and server-confirmed cooldown. Studio retest pending.
