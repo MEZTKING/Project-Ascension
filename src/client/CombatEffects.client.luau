@@ -42,7 +42,12 @@ local poses:{[Model]:{Start:number,Slot:string,Key:string}}={}
 Run.PreSimulation:Connect(function()
  for char,data in pairs(poses) do
   local t=(os.clock()-data.Start)/0.32
-  if t>=1 or not char.Parent then poses[char]=nil;continue end
+  if t>=1 or not char.Parent then
+   for _,joint in char:GetDescendants() do
+    if joint:IsA("Motor6D") and (joint.Name=="RightShoulder" or joint.Name=="Right Shoulder" or joint.Name=="LeftShoulder" or joint.Name=="Left Shoulder" or joint.Name=="Waist" or joint.Name=="RootJoint") then joint.Transform=CFrame.identity end
+   end
+   poses[char]=nil;continue
+  end
   local w=math.sin(t*math.pi)
   for _,joint in char:GetDescendants() do
    if not joint:IsA("Motor6D") then continue end
@@ -90,6 +95,8 @@ remote.OnClientEvent:Connect(function(kind,a,b,c,d,e,f)
   local p=part(CFrame.new(a),Vector3.one,color,Enum.PartType.Ball);p.Transparency=0.2
   fade(p,0.25,{Size=Vector3.one*(if c=="V" then 10 else 4)})
  elseif kind=="VFXDash" and typeof(a)=="CFrame" then
+  local root=Players.LocalPlayer.Character and Players.LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+  if root and root:IsA("BasePart") and (root.Position-a.Position).Magnitude>150 then return end
   for i=1,5 do
    local p=part(a*CFrame.new(rng:NextNumber(-2,2),rng:NextNumber(-1,1),i),Vector3.new(0.12,0.12,5),Color3.fromRGB(190,220,255),Enum.PartType.Block)
    fade(p,0.22,{Position=p.Position+a.LookVector*8})
