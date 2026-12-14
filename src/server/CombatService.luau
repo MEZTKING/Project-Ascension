@@ -91,7 +91,8 @@ function Combat.start(enemies: Folder)
   local stage=if powerId and profile.Powers[powerId] then profile.Powers[powerId].Evolution else 1
   local groupName=slot
   if slot=="Power" then
-   if powerId=="plasma" then groupName="Plasma"
+   if powerId=="kitsune" then groupName="Kitsune"
+   elseif powerId=="plasma" then groupName="Plasma"
    elseif powerId=="lightning" then groupName=if stage>=5 then "ThunderGod" elseif stage==4 then "Thunderstorm" else "Lightning"
    elseif powerId=="flame" then groupName=if stage>=5 then "Solar" elseif stage==4 then "Inferno" else "Power"
    else return end
