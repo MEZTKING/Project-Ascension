@@ -37,3 +37,6 @@ G toggles cosmetic final forms for Kitsune, Plasma, Solar Emperor and Thunder Go
 
 ## v0.4.0-dev
 Gold-only equipment rolling, two slots, persistent gear records, stat bonuses, equipment UI, deterministic unit tests and CI integration. Costs and odds provisional. Runtime verification pending.
+
+## v0.4.1-dev
+Lock, unequip and salvage gear; salvage returns 5/10/15/20 Gold by tier, rejects locked/equipped items, adjusts equipped indices. Revision checks reject stale UI requests. Confirmation on salvage. Previous v0.4.0 CI passed (49301690233). New tests pending.
