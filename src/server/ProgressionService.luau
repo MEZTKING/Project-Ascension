@@ -19,7 +19,7 @@ function Progress.sync(player:Player)
  end
  if not p.EquippedPower then Powers.equip(p,"flame") end
  local labels={}
- for i,item in p.Gear or {} do labels[i]=Gear.label(item)..(if (p.EquippedGear or {})[item.Slot]==i then " [Equipped]" else "") end
+ for i,item in p.Gear or {} do labels[i]=Gear.label(item)..(if item.Locked then " [Locked]" else "")..(if (p.EquippedGear or {})[item.Slot]==i then " [Equipped]" else "") end
  player:SetAttribute("GearList",table.concat(labels,"\n"))
  local stats=p.Stats or {}
  p.Stats=stats
@@ -81,8 +81,11 @@ function Progress.start()
     claimed[player]=true
     p.Gold+=50
    end
-  elseif action=="RollAccessory" or action=="RollTrinket" then Gear.roll(p,if action=="RollAccessory" then "Accessory" else "Trinket",rng:NextInteger(1,100),rng:NextInteger(1,4))
-  elseif string.sub(action,1,5)=="Gear:" then local index=tonumber(string.sub(action,6));if index then Gear.equip(p,index) end
+  elseif action=="RollAccessory" or action=="RollTrinket" then if Gear.roll(p,if action=="RollAccessory" then "Accessory" else "Trinket",rng:NextInteger(1,100),rng:NextInteger(1,4)) then player:SetAttribute("GearRevision",(player:GetAttribute("GearRevision") or 0)+1) end
+  elseif string.sub(action,1,7)=="Manage:" then
+   local operation,revision,index=string.match(action,"^Manage:(%a+):(%d+):(%d+)$")
+   if operation and tonumber(revision)==(player:GetAttribute("GearRevision") or 0) and index and Gear.manage(p,tonumber(index) :: number,operation) then player:SetAttribute("GearRevision",(player:GetAttribute("GearRevision") or 0)+1) end
+  elseif string.sub(action,1,5)=="Gear:" then local rev,index=string.match(action,"^Gear:(%d+):(%d+)$");if rev and tonumber(rev)==(player:GetAttribute("GearRevision") or 0) and index and Gear.equip(p,tonumber(index) :: number) then player:SetAttribute("GearRevision",(player:GetAttribute("GearRevision") or 0)+1) end
   elseif action=="BuyLightning" and not p.Powers.lightning and p.Gold>=100 then
    if Inventory.add(p,"lightning",1) and Powers.unlockBase(p,"lightning") then p.Gold-=100 end
   elseif action=="EquipLightning" then Powers.equip(p,"lightning")
