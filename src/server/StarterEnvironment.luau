@@ -20,6 +20,9 @@ function Environment.start()
    local crown=part("Canopy",Vector3.new(10,9,10),Vector3.new(x,12,z),Color3.fromRGB(47,105,56),Enum.Material.Grass,false);crown.Shape=Enum.PartType.Ball
   end
  end
+ local altar=part("SpiritShrine",Vector3.new(8,3,6),Vector3.new(0,2.5,60),Color3.fromRGB(130,100,180),Enum.Material.Slate,true)
+ local prompt=Instance.new("BillboardGui");prompt.Size=UDim2.fromOffset(220,60);prompt.StudsOffset=Vector3.new(0,4,0);prompt.AlwaysOnTop=true;prompt.Parent=altar
+ local hint=Instance.new("TextLabel");hint.Size=UDim2.fromScale(1,1);hint.BackgroundTransparency=1;hint.Text="Spirit Shrine | Kitsune\nUse Build / Powers nearby";hint.TextColor3=Color3.new(1,1,1);hint.TextScaled=true;hint.Parent=prompt
  local safe=part("SafeZone",Vector3.new(0.15,24,24),Vector3.new(0,1.2,25),Color3.fromRGB(90,200,130),Enum.Material.Neon,false)
  safe.Shape=Enum.PartType.Cylinder;safe.CFrame=CFrame.new(safe.Position)*CFrame.Angles(0,0,math.pi/2);safe.Transparency=0.8
  local sign=part("TrainingSign",Vector3.new(6,3,0.4),Vector3.new(9,4,25),wood,Enum.Material.Wood,false)
