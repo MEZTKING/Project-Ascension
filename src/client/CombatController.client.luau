@@ -1,0 +1,79 @@
+--!strict
+local Players=game:GetService("Players")
+local UIS=game:GetService("UserInputService")
+local ReplicatedStorage=game:GetService("ReplicatedStorage")
+local Definitions=require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CombatDefinitions") :: ModuleScript)
+local remote=ReplicatedStorage:WaitForChild("AscensionRemotes"):WaitForChild("CombatAction") :: RemoteEvent
+local gui=Instance.new("ScreenGui")
+gui.Name="AscensionCombat"
+gui.ResetOnSpawn=false
+gui.Parent=Players.LocalPlayer:WaitForChild("PlayerGui")
+local panel=Instance.new("Frame")
+panel.Size=UDim2.fromOffset(300,220)
+panel.Position=UDim2.new(1,-310,1,-230)
+panel.BackgroundColor3=Color3.fromRGB(22,25,32)
+panel.Parent=gui
+local layout=Instance.new("UIListLayout")
+layout.Parent=panel
+local function label(text: string): TextLabel
+ local l=Instance.new("TextLabel")
+ l.Size=UDim2.new(1,0,0,28)
+ l.BackgroundTransparency=1
+ l.TextColor3=Color3.new(1,1,1)
+ l.Text=text
+ l.Parent=panel
+ return l
+end
+local title=label("")
+local info=label("Face a golem to attack")
+local reinforcement=label("J: Reinforcement OFF | Q: Dash")
+local slots=label("1 Melee | 2 Sword | 3 Power")
+local slot="Melee"
+local buttons: {[string]:TextButton}={}
+local cooldowns: {[string]:number}={}
+local function attack(key: string)
+ remote:FireServer(slot,key)
+end
+for _,key in {"M1","Z","X","C","V"} do
+ local b=Instance.new("TextButton")
+ b.Size=UDim2.new(1,0,0,20)
+ b.TextColor3=Color3.new(1,1,1)
+ b.BackgroundColor3=Color3.fromRGB(45,50,62)
+ b.Parent=panel
+ buttons[key]=b
+ b.Activated:Connect(function() attack(key) end)
+end
+local function refresh()
+ title.Text="TRAINING | "..slot
+ local group=(Definitions :: any)[slot]
+ for key,b in pairs(buttons) do
+  local a=group[key]
+  b.Visible=a~=nil
+  if a then
+   local left=math.max(0,(cooldowns[slot..":"..key] or 0)-os.clock())
+   b.Text=key.."  "..a.Name..(if left>0 then string.format(" (%.1fs)",left) else "")
+  end
+ end
+end
+UIS.InputBegan:Connect(function(input,processed)
+ if processed then return end
+ local k=input.KeyCode
+ if k==Enum.KeyCode.One then slot="Melee"
+ elseif k==Enum.KeyCode.Two then slot="Sword"
+ elseif k==Enum.KeyCode.Three then slot="Power"
+ elseif k==Enum.KeyCode.Q or k==Enum.KeyCode.J then remote:FireServer("Utility",k.Name)
+ elseif input.UserInputType==Enum.UserInputType.MouseButton1 then attack("M1")
+ elseif k==Enum.KeyCode.Z or k==Enum.KeyCode.X or k==Enum.KeyCode.C or k==Enum.KeyCode.V then attack(k.Name)
+ end
+ refresh()
+end)
+remote.OnClientEvent:Connect(function(kind,a,b,c)
+ if kind=="Cooldown" then cooldowns[a..":"..b]=os.clock()+c
+ elseif kind=="Hit" then info.Text="Hit: "..tostring(a).." damage"
+ elseif kind=="Loot" then info.Text=string.format("+%d ore | Gold %d | XP %d",a,b,c)
+ elseif kind=="Reinforcement" then reinforcement.Text="J: Reinforcement "..(if a then "ON" else "OFF").." | Q: Dash"
+ end
+ refresh()
+end)
+refresh()
+task.spawn(function() while gui.Parent do task.wait(0.1); refresh() end end)
