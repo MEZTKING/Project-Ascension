@@ -88,7 +88,15 @@ function Combat.start(enemies: Folder)
   if slot~="Melee" and slot~="Sword" and slot~="Power" then return end
   local powerId=profile.EquippedPower
   if slot=="Power" and (not powerId or not profile.Powers[powerId]) then return end
-  local group = (Definitions :: any)[if slot=="Power" and powerId=="lightning" then "Lightning" else slot]
+  local stage=if powerId and profile.Powers[powerId] then profile.Powers[powerId].Evolution else 1
+  local groupName=slot
+  if slot=="Power" then
+   if powerId=="plasma" then groupName="Plasma"
+   elseif powerId=="lightning" then groupName=if stage>=5 then "ThunderGod" elseif stage==4 then "Thunderstorm" else "Lightning"
+   elseif powerId=="flame" then groupName=if stage>=5 then "Solar" elseif stage==4 then "Inferno" else "Power"
+   else return end
+  end
+  local group=(Definitions :: any)[groupName]
   local ability = group and group[key]
   if not ability then return end
   local cooldownKey=slot..":"..key
@@ -121,7 +129,7 @@ function Combat.start(enemies: Folder)
    local target=targets[i]
    local damage=ability.Damage*(if s.Reinforced then 1.02 else 1)
    damage*=1+0.01*((profile.Stats or {})[slot] or 0)
-   if slot=="Power" and powerId=="flame" and profile.Powers.flame and profile.Powers.flame.Evolution>=2 then damage*=1.15 end
+   if slot=="Power" and powerId~="plasma" and stage>=2 and stage<=3 then damage*=if stage==2 then 1.15 else 1.18 end
    local before = target.Humanoid.Health
    local position = target.Root.Position
    target.Humanoid:TakeDamage(damage)
