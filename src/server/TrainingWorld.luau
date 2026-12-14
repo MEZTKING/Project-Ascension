@@ -25,13 +25,18 @@ function World.start(): Folder
   head.Parent = model
   local hum = Instance.new("Humanoid")
   hum.RequiresNeck = false
+  hum.BreakJointsOnDeath = false
   hum.MaxHealth = 200
   hum.Health = 200
   hum.Parent = model
   model.PrimaryPart = root
   model.Parent = enemies
   hum.Died:Connect(function()
-   task.delay(3,function()
+   for _, part in model:GetDescendants() do
+    if part:IsA("BasePart") then part.Transparency=1; part.CanCollide=false; part.CanQuery=false end
+   end
+   hum.DisplayDistanceType=Enum.HumanoidDisplayDistanceType.None
+   task.delay(10,function()
     model:Destroy()
     if enemies.Parent then createDummy(position) end
    end)
