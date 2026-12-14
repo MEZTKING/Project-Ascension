@@ -13,3 +13,8 @@ assert(not R.evolve(q,"flame") and q.Inventory.solar_crystal==1)
 q.Powers.flame.Mastery=20;q.Inventory.solar_crystal=nil
 assert(not R.evolve(q,"flame"))
 print("Power rules tests passed")
+
+local k={Level=4,Powers={},Inventory={spirit_fragment=9}}
+assert(not R.unlockKitsune(k));k.Level=5
+assert(R.unlockKitsune(k) and k.Powers.kitsune and not k.Inventory.spirit_fragment)
+assert(not R.unlockKitsune(k) and not R.evolve(k,"kitsune"))
