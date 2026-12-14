@@ -1,2 +1,4 @@
 # v0.3.0-dev playtest
 Rebuild with git pull and .\\rojo.exe build default.project.json -o Ascension.rbxlx. Open place, F5. Check no red errors. Test 1/2/3 switching, visible sword, M1/Z/X/C/V effects, J highlight, Q dash, B inventory, enemy pursuit and stun. Kill five golems: level 2, 50 gold, 15 ore before quest claim (assuming no other rewards). Claim quest: 100 gold and one solar crystal. Hit enemies with power 20 times, evolve Flame, confirm crystal consumed and Flame II displayed; compare damage before/after. Repeated quest claim or evolution must not grant duplicates. Stop/rejoin resets temporary data. No Studio execution performed by assistant.
+
+User screenshots confirm mastery 45, three kills, XP 60, gold 30, enemy damage and sword visuals. Quest claim/evolution not observed; user authorized proceeding on assumption they work. v0.3.1 adds balance and village prototype; not yet tested.
