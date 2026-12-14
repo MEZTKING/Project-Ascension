@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Dawnleaf • Verdant Village</title>
+  <defs>
+    <g id="sprig" fill="#ffedbd">
+      <path d="M124 204C118 151 68 147 35 108Q39 177 107 188L64 148Q112 181 124 204Z"/>
+      <path d="M120 159C107 124 65 124 51 84Q49 119 80 134L73 124Q98 139 120 159Z"/>
+      <path d="M81 91Q63 76 72 56Q91 74 81 91Z"/>
+    </g>
+  </defs>
+  <path fill="#f3bd69" d="M224 160C266 57 155 -2 82 35C-1 75 13 201 104 221Q156 235 198 195Q153 249 83 226C-1 198 -22 75 74 25C171 -23 267 66 224 160Z"/>
+  <circle cx="128" cy="90" r="36" fill="#ff7747"/>
+  <path fill="#ffdc8c" d="M93 93Q120 64 163 88Q162 116 128 126Q99 119 93 93Z"/>
+  <use href="#sprig"/><use href="#sprig" transform="translate(256 0) scale(-1 1)"/>
+  <path fill="#fff0bd" d="M128 113L136 163L128 192L120 163Z"/>
+  <path fill="#183d44" d="M72 99Q123 93 178 98Q122 99 72 103Z"/>
+  <path fill="#f5c379" d="M73 203Q107 194 147 205Q166 210 191 194Q174 220 132 209Q99 201 73 203Z"/>
+</svg>

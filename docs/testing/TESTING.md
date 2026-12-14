@@ -1,4 +1,12 @@
-# Studio checks for v0.4.8-dev
+# Studio checks for v0.4.9-dev
+
+Using VerdantTest.rbxlx with temporary profiles, both specs and StudioSmoke passed. The first mesh pass double-counted mesh center offsets, leaving roots floating. Centering vertices explicitly fixed this in subsequent Studio views. Client inspection counted ten Pine, four Cherry and six Tile MeshParts, all noncolliding and nonqueryable. With VillageArt disabled, 140 native crown parts stayed visible. The disabled-loader test does not simulate memory exhaustion.
+
+Phone simulation showed the new gate, village and shrine. Fixed upper beam clipping and overly dark grass after review. Using the phone buttons for Power, X and V near the training line earned six mastery. Desktop review covered trees and house roofs before final heraldry. Staged views with the HUD hidden appear below.
+
+[Village](screens/MonVillage.jpg) · [Gate](screens/MonGate.jpg) · [Shrine](screens/MonShrine.jpg)
+
+## Earlier v0.4.8 checks
 
 ## Mobile rendering and environment
 

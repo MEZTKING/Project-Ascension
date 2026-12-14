@@ -1,5 +1,19 @@
 # Project Ascension art pipeline
 
+## Verdant Village v0.4.9
+Dawnleaf is an original Japanese-inspired village emblem drawn in SVG. Two climbing leaf sprays frame a rising sun and the open ring echoes the shrine halo. Use the indigo cloth at entrances and vermilion for the shrine. Keep the gold crest legible at phone scale.
+
+The foliage, blossom, bark and ceramic swatches in art/village/Atlas.png are AI-generated painted-style artwork, not human brush paintings. The Blender geometry and UVs are scripted originals. Verdant.blend embeds the source bitmap. Verdant.glb shows three separated assets for inspection. Each tree uses 2,264 triangles, each roof patch 864. The local client uses scaled copies of three shared meshes, one 512px atlas and a 256px crest. No Roblox asset uploads. Existing material manifests describe a separate draft pipeline.
+
+Rebuild from the repo root with Blender 5.3.1 and Python 3.12 with Pillow 13.0.0, zstandard 0.26.0 and resvg-py 0.5.0. The Blender script regenerates the source scene, GLB and geometry.json. Preserve manual edits separately before regeneration.
+```powershell
+D:\Blender\blender.exe -b --factory-startup --python-exit-code 1 -P (Resolve-Path tools/art/village_blender.py).Path
+python tools/art/pack_village.py
+rojo build -o Ascension.rbxlx
+```
+The packer validates triangle references and emits compressed data under src/client/VillageData. The client centers the vertices before placing each mesh at its Blender origin. Keep collision and targeting on server geometry. Editable asset availability, memory and load cost must be tested in a separate published test experience and on physical phones before production use.
+
+
 ## Verdant Village v0.4.8
 Use the timber gate, brass diamonds, muted teal ceramic roofs and ivory walls as the local visual vocabulary. Native Sand gives muted ground relief, Sandstone breaks up path slabs, and Limestone replaces heavy slate grain. Shutters, joints, gable boards, glowing lantern frames and stone inlay use geometry. Pine crowns use scaled sphere meshes and two color layers. The manifest still contains drafts. No external texture IDs or Blender meshes were added. Review the [Studio capture](../testing/screens/VillageArt.jpg) before further detail work.
 ## Direction

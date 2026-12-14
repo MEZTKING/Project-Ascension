@@ -3,7 +3,7 @@ local A={}
 local Registry=require(script.Parent.ArtAssetRegistry) :: any
 local Materials=game:GetService("MaterialService")
 A.Materials={
- Grass={Color=Color3.fromRGB(128,161,96),Material=Enum.Material.Sand},
+ Grass={Color=Color3.fromRGB(119,151,91),Material=Enum.Material.SmoothPlastic},
  Stone={Color=Color3.fromRGB(133,140,132),Material=Enum.Material.Limestone},
  Path={Color=Color3.fromRGB(203,181,143),Material=Enum.Material.Sandstone},
  Timber={Color=Color3.fromRGB(92,61,42),Material=Enum.Material.Wood},

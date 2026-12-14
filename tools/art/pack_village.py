@@ -13,10 +13,16 @@ for m in json.loads(geo).values():
         assert all(1<=i<=len(m['uv']) for i in tri[3:])
 atlas=Image.open(src/'Atlas.png').convert('RGB').resize((512,512), Image.Resampling.LANCZOS)
 rgba=atlas.quantize(256,dither=Image.Dither.NONE).convert('RGBA').tobytes()
-for name,data in [('Geometry',geo),('Paint',rgba)]:
+import resvg_py, io
+crest=Image.open(io.BytesIO(resvg_py.svg_to_bytes(svg_path=str(src/'Dawnleaf.svg')))).convert('RGBA')
+assert crest.size==(256,256)
+counts={}
+for name,data in [('Geometry',geo),('Paint',rgba),('Dawnleaf',crest.tobytes())]:
     packed=base64.b64encode(zstandard.ZstdCompressor(level=12).compress(data)).decode()
     for old in dst.glob(name+'*.luau'):
         old.unlink()
     for i in range(0,len(packed),120000):
         (dst/f'{name}{i//120000+1}.luau').write_text('return "'+packed[i:i+120000]+'"\n')
+    counts[name]=(len(packed)+119999)//120000
     print(name,len(packed))
+(dst/'ChunkCounts.luau').write_text('return {'+', '.join(f'{key}={value}' for key,value in counts.items())+'}\n')

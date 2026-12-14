@@ -97,7 +97,7 @@ function Environment.start()
    local base=Vector3.new(side*(if z==12 then 12 else 6),1,z)
    styled("Plinth",Vector3.new(1.7,.8,1.7),base+Vector3.yAxis*.4,"Stone",false)
    styled("LanternPost",Vector3.new(.45,3,.45),base+Vector3.yAxis*2,"Timber",false)
-   local lamp=part("Amber",Vector3.new(1.05,1.4,1.05),base+Vector3.yAxis*4,Color3.fromRGB(238,139,61),Enum.Material.Neon,false)
+   local lamp=part("Amber",Vector3.new(1.05,1.4,1.05),base+Vector3.yAxis*4,Color3.fromRGB(206,116,52),Enum.Material.Neon,false)
    styled("LanternRoof",Vector3.new(1.7,.3,1.7),base+Vector3.yAxis*4.7,"Roof",false)
    styled("Finial",Vector3.one*.46,base+Vector3.yAxis*5,"Brass",false)
    for _,dx in {-.54,.54} do
@@ -106,6 +106,7 @@ function Environment.start()
     end
    end
    styled("LanternBase",Vector3.new(1.4,.2,1.4),base+Vector3.yAxis*3.3,"Timber",false)
+   styled("LampRail",Vector3.new(1.13,.08,1.13),lamp.Position,"Timber",false)
    local light=Instance.new("PointLight",lamp)
    light.Color=lamp.Color
    light.Range=10
@@ -230,6 +231,16 @@ function Environment.start()
  for _,spot in {{-61,-54,1.6},{-48,-47,.86},{-32,-64,1.15},{36,-51,1.45},{50,-58,1},{64,-34,1.7},{-55,4,1.45},{49,9,1.2},{-41,54,1.6},{-30,65,1},{35,63,1.7},{53,49,.92},{-13,61,1.35},{15,57,1.05}} do
   pine(spot[1],spot[2],spot[3])
  end
+ -- A few windblown petals gather along the shrine walk.
+ local petalRng=Random.new(154)
+ for i=1,54 do
+  local x=petalRng:NextNumber(-11,11)
+  local z=petalRng:NextNumber(40,56)
+  local y=if math.abs(x)<4.5 then 1.13 else 1.03
+  local petal=part("Petal",Vector3.new(.16,.045,.32),Vector3.new(x,y,z),Color3.fromRGB(255,169,170),Enum.Material.SmoothPlastic,false)
+  petal.CFrame*=CFrame.Angles(0,petalRng:NextNumber(0,6),.1)
+  petal.CastShadow=false
+ end
  -- Cluster detail around landmarks so sight lines stay open across the arena.
  for _,side in {-1,1} do
   for _,site in {{19,12,5},{34,-31,10},{56,-42,14},{20,50,8},{9,67,6},{48,24,9}} do
@@ -262,7 +273,28 @@ function Environment.start()
  local altar=part("SpiritShrine",Vector3.new(8,3,6),Vector3.new(0,2.5,60),Color3.fromRGB(130,100,180),Enum.Material.Slate,true)
  Art.apply(altar,"Stone")
  for _,x in {-3,3} do
-  styled("ShrinePillar",Vector3.new(0.8,6,0.8),Vector3.new(x,5,60),"Timber",true)
+  local pillar=styled("ShrinePillar",Vector3.new(.86,6,.86),Vector3.new(x,5,60),"Timber",true)
+  pillar.Color=Color3.fromRGB(151,57,38)
+  for _,h in {4.25,7.44} do
+   styled("Sleeve",Vector3.new(1.06,.36,1.06),Vector3.new(x,h,60),"Brass",false)
+  end
+  local brace=styled("Bracket",Vector3.new(.38,2.4,.42),Vector3.new(x*.76,7.06,60),"Timber",false)
+  brace.CFrame*=CFrame.Angles(0,0,-math.sign(x)*.79)
+  styled("Rafter",Vector3.new(.72,1.08,6.6),Vector3.new(x,8.74,60),"Timber",false)
+  local base=Vector3.new(x*1.52,1,53.8)
+  styled("OfferingBase",Vector3.new(1.8,.62,1.8),base+Vector3.yAxis*.31,"Stone",false)
+  styled("OfferingPost",Vector3.new(.83,1.68,.83),base+Vector3.yAxis*1.25,"Stone",false)
+  styled("OfferingTray",Vector3.new(1.65,.23,1.65),base+Vector3.yAxis*2.08,"Brass",false)
+  for j=-1,1 do
+   local h=1-math.abs(j)*.42
+   local center=base+Vector3.new(j*.44,2.2,j*.17)
+   styled("Wax",Vector3.new(.29,h,.29),center+Vector3.yAxis*h*.5,"Plaster",false)
+   local flame=part("Wick",Vector3.one*.21,center+Vector3.yAxis*(h+.16),Color3.fromRGB(246,145,54),Enum.Material.Neon,false)
+   flame.Shape=Enum.PartType.Ball
+  end
+ end
+ for row=1,5 do
+  styled("ShrineGable",Vector3.new(10.3-row*1.72,.4,.32),Vector3.new(0,8.16+row*.39,57.58),"Timber",false)
  end
  styled("ShrineLintel",Vector3.new(8,0.7,1.2),Vector3.new(0,8,60),"Roof",true)
  for _,side in {-1,1} do
@@ -270,15 +302,34 @@ function Environment.start()
   roof.CFrame*=CFrame.Angles(0,0,-side*.36)
   local tip=styled("ShrineTip",Vector3.new(2.6,.5,6.4),Vector3.new(side*6.5,8.8,60),"Roof",false)
   tip.CFrame*=CFrame.Angles(0,0,side*.18)
-  styled("Votive",Vector3.new(.2,2,.2),Vector3.new(side*5,7.6,58),"Brass",false)
-  styled("Bell",Vector3.new(.68,.75,.68),Vector3.new(side*5,6.45,58),"Brass",false)
+  styled("Votive",Vector3.new(.2,2,.2),Vector3.new(side*6.28,7.6,58),"Brass",false)
+  styled("Bell",Vector3.new(.68,.75,.68),Vector3.new(side*6.28,6.45,58),"Brass",false)
  end
  styled("Crest",Vector3.new(.65,.7,7),Vector3.new(0,10.87,60),"Brass",false)
  for i=1,3 do
   styled("AltarStep",Vector3.new(8+i,.64,1.25),Vector3.new(0,3.65-i*.75,57.5-i),"Stone",true)
  end
- local gem=styled("SpiritCore",Vector3.new(1.4,1.4,1.4),Vector3.new(0,5,60),"Spirit",false);gem.CFrame*=CFrame.Angles(0,0,math.rad(45))
- local prompt=Instance.new("BillboardGui");prompt.Size=UDim2.fromOffset(220,60);prompt.StudsOffset=Vector3.new(0,4,0);prompt.MaxDistance=19;prompt.AlwaysOnTop=true;prompt.Parent=altar
+ for i=0,15 do
+  local angle=i*math.pi/8
+  local bead=styled("Halo",Vector3.new(.52,.11,.14),Vector3.zero,"Brass",false)
+  bead.CFrame=CFrame.new(0,5.91,60.9)*CFrame.Angles(0,0,angle)*CFrame.new(0,1.52,0)
+ end
+ styled("Reliquary",Vector3.new(3.2,.36,2.65),Vector3.new(0,4.18,60),"Roof",false)
+ styled("GiltRim",Vector3.new(2.85,.13,2.4),Vector3.new(0,4.42,60),"Brass",false)
+ local gem=styled("SpiritCore",Vector3.new(1.4,1.4,1.4),Vector3.new(0,5.91,60),"Spirit",false);gem.CFrame*=CFrame.Angles(0,0,math.rad(45))
+ local seal=styled("ShrineSeal",Vector3.new(1.7,1.7,.25),Vector3.new(0,9.3,57.22),"Roof",false)
+ for _,x in {-1,1} do
+  local flag=styled("Pennant",Vector3.new(1.8,3.8,.12),Vector3.new(x*4.85,6.14,60),"Roof",false)
+  flag.Color=Color3.fromRGB(146,46,35)
+  flag.Material=Enum.Material.SmoothPlastic
+  styled("Flagstaff",Vector3.new(2.4,.15,.18),flag.Position+Vector3.yAxis*1.9,"Brass",false)
+  styled("Hem",Vector3.new(1.82,.11,.14),flag.Position-Vector3.yAxis*1.66,"Brass",false)
+ end
+ local glow=Instance.new("PointLight",gem)
+ glow.Color=gem.Color
+ glow.Range=7
+ glow.Brightness=1.4
+ local prompt=Instance.new("BillboardGui");prompt.Size=UDim2.fromOffset(220,60);prompt.StudsOffset=Vector3.new(0,10,0);prompt.MaxDistance=19;prompt.AlwaysOnTop=true;prompt.Parent=altar
  local hint=Instance.new("TextLabel");hint.Size=UDim2.fromScale(1,1);hint.BackgroundTransparency=1;hint.Text="Spirit Shrine | Kitsune\nInventory > Powers nearby";hint.TextColor3=Color3.new(1,1,1);hint.TextStrokeTransparency=.25;hint.Font=Enum.Font.GothamMedium;hint.TextScaled=true;hint.Parent=prompt
  for _,side in {-1,1} do
   local post=Vector3.new(side*9,1,13)
@@ -290,9 +341,14 @@ function Environment.start()
   local wing=styled("Eave",Vector3.new(5,.68,3.4),post+Vector3.new(side*2,12.45,0),"Roof",false)
   wing.CFrame*=CFrame.Angles(0,0,side*.18)
   local banner=styled("Pennant",Vector3.new(2.4,5,.12),post+Vector3.new(-side*2.1,6.1,0),"Roof",false)
-  banner.Material=Enum.Material.Fabric
+  banner.Material=Enum.Material.SmoothPlastic
+  banner.Color=Color3.fromRGB(29,69,82)
+  for _,h in {-2.32,-2.08,2.24} do
+   styled("Hem",Vector3.new(2.42,.075,.15),banner.Position+Vector3.yAxis*h,"Brass",false)
+  end
   for _,face in {-1,1} do
    local emblem=styled("Sun",Vector3.new(.96,.96,.08),banner.Position+Vector3.zAxis*.08*face,"Brass",false)
+   emblem.Parent=banner
    emblem.CFrame*=CFrame.Angles(0,0,math.pi/4)
   end
  end
@@ -300,9 +356,10 @@ function Environment.start()
  styled("GateLintel",Vector3.new(24,1.2,2),Vector3.new(0,12.2,13),"Timber",false)
  styled("GateRoof",Vector3.new(18,.7,3.4),Vector3.new(0,13,13),"Roof",false)
  styled("Crest",Vector3.new(3,3,.6),Vector3.new(0,11.3,13),"Brass",false)
- local plaque=styled("GatePlaque",Vector3.new(2.6,2.6,.7),Vector3.new(0,11.3,13),"Roof",false)
+ local plaque=styled("GatePlaque",Vector3.new(2.6,2.6,2.14),Vector3.new(0,11.3,13),"Roof",false)
  for _,face in {-1,1} do
-  local jewel=styled("WindRose",Vector3.new(1.15,1.15,.12),plaque.Position+Vector3.zAxis*.38*face,"Brass",false)
+  local jewel=styled("WindRose",Vector3.new(1.15,1.15,.12),plaque.Position+Vector3.zAxis*1.1*face,"Brass",false)
+  jewel.Parent=plaque
   jewel.CFrame*=CFrame.Angles(0,0,math.pi/4)
  end
 end

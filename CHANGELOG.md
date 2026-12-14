@@ -1,4 +1,9 @@
 # Changelog
+## v0.4.9-dev
+- Added Blender source, GLB and a painted-style atlas for two branching trees and curved roof courses. A local client loader retains native fallback scenery.
+- Introduced the original Dawnleaf crest on indigo and vermilion banners, shrine seal and gate plaque. Refined the shrine with bells, votives, petals and a brass halo.
+- See docs/art/ART_PIPELINE.md for provenance, build steps and release limitations.
+
 ## v0.4.8-dev
 - Replaced the neon spawn disc with an inlaid courtyard and route through a timber gate. Added galleries, shutters, awnings, lantern frames, shrine eaves, windswept pines and planted rock formations.
 - Reworked surface scale and shading using native materials and modeled detail. Custom texture uploads and final environment review remain open.
