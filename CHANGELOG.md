@@ -1,4 +1,5 @@
 # Changelog
+- Dash hotfix: temporary horizontal LinearVelocity, priority Q binding, clickable dash button and server-confirmed cooldown. Studio retest pending.
 - Change inventory shortcut to B to avoid default camera I binding; increase inventory text sizes. Keyboard retest pending.
 - Inventory hotfix: explicit zero canvas size, priority input binding, display order and client diagnostics. Retest pending.
 - Training loot diagnostics: persistent reward HUD line, server reward log, check inventory grant result, hide dead golems and respawn after 10 seconds. Retest pending.
