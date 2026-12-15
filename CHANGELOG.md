@@ -1,4 +1,9 @@
 # Changelog
+## v0.4.11-dev
+- Opened both shop entrances and furnished the tea room and dye workshop in Blender. Added Koharu and Ren with proximity conversations, greetings, blinking and progress-aware guidance.
+- Added first-person shop visits, camera and combat HUD restoration on exit, a touch dialogue button and nearby wind sway that follows Reduced effects.
+- Studio smoke checks now cover shop floors, doorway clearance and prompts.
+
 ## v0.4.10-dev
 - Built a continuous sand and foam shoreline, animated sea, meadow, layered coastal rocks, tea house and dyer's storefront in Blender. Added editable Tidework vector brush artwork.
 - Reduced editable mesh memory pressure by sharing coordinates and freezing topology. Mobile simulation passed after the initial memory failure.

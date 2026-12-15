@@ -25,6 +25,20 @@ assert(village:FindFirstChild("Sea") and village:FindFirstChild("PilgrimWay") an
 -- Check that the modeled shoreline has walkable server support, including corners.
 local params = RaycastParams.new()
 params.RespectCanCollide = true
+params.FilterType=Enum.RaycastFilterType.Include
+params.FilterDescendantsInstances={workspace.AscensionTraining}
+for _,x in {-23,23} do
+ local room=village:FindFirstChild(if x<0 then "TeaRoom" else "DyeRoom")
+ assert(room and room:FindFirstChild("VillageTalk",true),"Missing shopkeeper interaction")
+ for _,offset in {-1,0,1} do
+  for _,height in {2.6,4.9,7.3} do
+   local hit=workspace:Raycast(Vector3.new(x+offset,height,25),Vector3.new(0,0,9),params)
+   assert(not hit,"Shop entrance obstructed at "..x)
+  end
+ end
+ local floor=workspace:Raycast(Vector3.new(x,5,32),Vector3.new(0,-4,0),params)
+ assert(floor and floor.Instance.Name=="Foundation","Missing shop floor")
+end
 for i=0,383 do
  local a = i*math.pi/192
  local direction = Vector3.new(math.cos(a),0,math.sin(a))

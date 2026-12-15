@@ -1,5 +1,9 @@
 # Project Ascension art pipeline
 
+## Verdant Village v0.4.11
+The TeaHouse and Weaver Blender objects now include interior screens, floor mats, shelving and work areas in facade-local coordinates. Keep the four-stud entry open and run StudioSmoke after changing jambs or floor height. The server supplies walls, functional surfaces, lanterns and stylized shopkeepers. Additional furnishings depend on client mesh support. Dialogue uses Figma primary button 1:84 with the existing Archive components. Nearby Blender trees sway around their root at up to 30 updates per second. Reduced effects pauses the sway, blinks and bows.
+
+
 ## Verdant Village v0.4.10
 
 Tidework.svg is original vector artwork authored as paths for broken sea reflections, grass, slate, cedar, mulberry paper and dyed curtains. It approximates painted strokes. It was not painted by hand with a stylus. The earlier tree and roof atlas remains separate. Blender now packs both atlases and ten UV meshes. The large ocean and meadow are positioned separately from the other assets in the source file. Studio uses each mesh's local origin.

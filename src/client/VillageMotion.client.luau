@@ -86,6 +86,9 @@ local function dialogue(name:string):string
   return "I dye the cloaks with indigo. A cloak or ring roll costs 50 Gold in Equipment."
  end
  if player:GetAttribute("QuestClaimed") then
+  if (player:GetAttribute("FlameEvolution") or 1)>1 then
+   return "Your flame burns brighter now. Come back for tea after your next spar."
+  end
   return "That crystal holds sunlight. With 20 Flame mastery, you can awaken Flame II."
  end
  local left=5-(player:GetAttribute("QuestKills") or 0)
@@ -104,6 +107,35 @@ game:GetService("ProximityPromptService").PromptTriggered:Connect(function(promp
   bows[npc]={base=npc:GetPivot(),start=lastTalk}
  end
 end)
+-- Keep ambient effects local. Stagger blinks so the shopkeepers never move in sync.
+local function watchRoom(room:Instance)
+ if room.Name~="TeaRoom" and room.Name~="DyeRoom" then return end
+ local npc=room:WaitForChild(if room.Name=="TeaRoom" then "Koharu" else "Ren",10)
+ if not npc then return end
+ local head=npc:WaitForChild("Head",10)
+ if not head or not head:IsA("BasePart") then return end
+ local rng=Random.new(if room.Name=="TeaRoom" then 221 else 107)
+ while room.Parent do
+  task.wait(rng:NextNumber(2.6,5.7))
+  local camera=workspace.CurrentCamera
+  if not camera or (camera.CFrame.Position-head.Position).Magnitude>30 or player:GetAttribute("ReducedEffects") then continue end
+  for _,obj in npc:GetChildren() do
+   if obj:IsA("BasePart") and (obj.Name=="Eye" or obj.Name=="Glint") then
+    local size=obj.Size
+    obj.Size=Vector3.new(size.X,.05,size.Z)
+    if obj.Name=="Glint" then obj.LocalTransparencyModifier=1 end
+    task.delay(.13,function()
+     if obj.Parent then obj.Size=size; obj.LocalTransparencyModifier=0 end
+    end)
+   end
+  end
+ end
+end
+village.ChildAdded:Connect(function(room) if room:IsA("Model") then task.spawn(watchRoom,room) end end)
+for _,room in village:GetChildren() do
+ if room:IsA("Model") then task.spawn(watchRoom,room) end
+end
+
 local elapsed=0
 local paused=false
 game:GetService("RunService").Heartbeat:Connect(function(dt)

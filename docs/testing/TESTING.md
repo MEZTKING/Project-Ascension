@@ -1,4 +1,14 @@
-# Studio checks for v0.4.10-dev
+# Studio checks for v0.4.11-dev
+
+2026-12-15, VillageLifeQA local place. Both server specs, shoreline, doorway, shop prompt and floor assertions passed. Blender and Tidework loaded with 179 MeshParts. Rojo initially rejected two non-UTF-8 scripts. Corrected both before testing.
+
+At X = -23 and +23, start at Z = 23. Walk toward Z = 33. Tested with Humanoid MoveTo on both approaches. The initial camera remained outdoors and the default prompt was missing from the simulated phone capture. With the new indoor view, the talk button and E both produced local replies. Walking back out restored Classic, 12.5 studs of zoom and combat controls. Desktop entry to Ren's workshop also passed. NPCs provide information only. Alternate quest and inventory dialogue branches, gamepad, physical touch, respawn indoors and multiplayer remain unverified.
+
+One sampled canopy moved 0.042 studs in 0.5 seconds and stayed still with ReducedEffects set. Background Studio averaged 15 FPS with and without effects in short simulator samples. Desktop Studio also measured 15 FPS in the background, then 60 FPS over 60 focused frames. No physical phone performance claim.
+
+[Tea room, staged camera](screens/Interior.jpg) · [Koharu](screens/KoharuLater.jpg) · [Ren](screens/Dyer.jpg)
+
+## Earlier v0.4.10 checks
 
 In a separate TideworkQA local place, iPhone 6 Plus simulation initially exhausted editable mesh memory and fell back to the old scenery. Deduplicating coordinates and creating fixed-size copies resolved the observed failure. Check Output for both Blender meshes ready and Tidework ready. StudioSmoke alone validates server checks only.
 
