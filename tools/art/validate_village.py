@@ -57,8 +57,27 @@ for x,y,z in bank["vertices"]:
     assert min(abs(x-center) for center in (-22,0,22))>=4.39, (x,z)
     assert -.6<=y<=1.2 and abs(z)<6
 assert len(models["WaterLily"]["triangles"])<=80
+headland=models["Headland"]
+assert 0<len(headland["triangles"])<1800
+for tri in headland["triangles"]:
+    face=[headland["vertices"][i-1] for i in tri[:3]]
+    assert max(x for x,y,z in face)<102
+    assert min(z for x,y,z in face)>4.2 or max(z for x,y,z in face)<-4.2
+reef=models["Reef"]
+assert len(reef["triangles"])<800
+for x,y,z in reef["vertices"]:
+    assert x>110 or y< -4.7
 strand=models["Strand"]["vertices"]
 assert len(strand)==192*5*4
+# Check the actual dry/wet mesh edge separately from server collision.
+for z in range(-18,19):
+    edge=[]
+    for i in range(0,len(strand),20):
+        x1,_,z1=strand[i+3]
+        x2,_,z2=strand[i+2]
+        if x1>0 and z1<=z<z2:
+            edge.append(x1+(x2-x1)*(z-z1)/(z2-z1))
+    assert len(edge)==1 and edge[0]>104.5, (z,edge)
 for k in range(0,len(strand),20):
     for row in range(5):
         edge=k+4*row

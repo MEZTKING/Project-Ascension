@@ -131,6 +131,8 @@ function Environment.start()
   local major=math.max(math.abs(x),math.abs(z))
   local lateral=math.min(math.abs(x),math.abs(z))/major
   local coast=102+9*math.cos(lateral*2.7)+1.4*math.sin(11*a)+.85*math.cos(21*a)-5.8*lateral^12
+  -- Match the extended dry sand at East Cape in tools/art/coast.py.
+  coast+=3.8*math.max(0,(x-.91)/.09)^2
   local normal=Vector3.new(x,0,z)
   local center=normal*((coast-16)/major)-Vector3.yAxis*5.53
   local shelf=styled("SandShelf",Vector3.new(12,1,25/major),center,"Path",true)

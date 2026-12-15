@@ -85,12 +85,20 @@ for _,z in {-3,0,3} do
   previous=hit.Position.Y
  end
 end
+-- East beach lanes between the talus and the wet sand.
+for _,x in {102.5,103.5,104.5} do
+ for z=-18,18 do
+  local hit=workspace:Raycast(Vector3.new(x,5,z),-Vector3.yAxis*12,params)
+  assert(hit and hit.Instance.Name=="SandShelf","Beach lane blocked at "..x..", "..z)
+ end
+end
 for i=0,383 do
  local a = i*math.pi/192
  local direction = Vector3.new(math.cos(a),0,math.sin(a))
  local major = math.max(math.abs(direction.X),math.abs(direction.Z))
  local lateral = math.min(math.abs(direction.X),math.abs(direction.Z))/major
  local radius = 102+9*math.cos(lateral*2.7)+1.4*math.sin(11*a)+.85*math.cos(21*a)-5.8*lateral^12
+ radius+=3.8*math.max(0,(direction.X-.91)/.09)^2
  for distance=5,25,2 do
   local origin = direction*((radius-distance)/major)+Vector3.yAxis*10
   assert(workspace:Raycast(origin,-Vector3.yAxis*18,params), "Shore gap at "..tostring(origin))

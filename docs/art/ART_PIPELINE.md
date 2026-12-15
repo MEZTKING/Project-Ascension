@@ -1,5 +1,23 @@
 # Project Ascension art pipeline
 
+## East Cape beach and cliffs, v0.5.4-dev
+
+Use Python with Pillow, zstandard and resvg-py. Preserve any manual Blender edits separately before regeneration. From the repository root, rebuild the atlas, Blender source and GLB, validate the geometry, then pack the client chunks using one command.
+
+```powershell
+python tools/art/rebuild_village.py --blender D:\Blender\blender.exe
+```
+
+The wrapper stops on export or validation failure. Render the optional composition study separately.
+
+```powershell
+& D:\Blender\blender.exe -b "$PWD/art/village/Verdant.blend" -t 3 --python-exit-code 1 -P "$PWD/tools/art/preview_headland.py"
+```
+
+The chalk patch occupies X 0–100, Y 256–300 in Tidework.svg. Sand and wet sand occupy X 0–100, Y 372–448. Both are original vector artwork. The 1,300-triangle Headland replaces two visible Bluff copies while retaining the underlying server geometry. The 617-triangle Reef includes foam collars, stones and sea stars. Both models use island coordinates and a shared atlas. Keep the 3.8-stud east shelf taper aligned between coast.py, StarterEnvironment and StudioSmoke. The validator independently checks the exported sand edge, stair opening and 192 shoreline seams.
+
+The Blender composition uses simplified supports and static vegetation. Studio adds lights, surrounding terrain, character movement and seasonal shading. Use [the test procedure](../testing/TESTING.md) to verify changes.
+
 ## Verdant Village v0.4.11
 The TeaHouse and Weaver Blender objects now include interior screens, floor mats, shelving and work areas in facade-local coordinates. Keep the four-stud entry open and run StudioSmoke after changing jambs or floor height. The server supplies walls, functional surfaces, lanterns and stylized shopkeepers. Additional furnishings depend on client mesh support. Dialogue uses Figma primary button 1:84 with the existing Archive components. Nearby Blender trees sway around their root at up to 30 updates per second. Reduced effects pauses the sway, blinks and bows.
 
@@ -8,12 +26,7 @@ The TeaHouse and Weaver Blender objects now include interior screens, floor mats
 
 Tidework.svg is original vector artwork authored as paths for broken sea reflections, grass, slate, cedar, mulberry paper and dyed curtains. It approximates painted strokes. It was not painted by hand with a stylus. The earlier tree and roof atlas remains separate. Blender now packs both atlases and ten UV meshes. The large ocean and meadow are positioned separately from the other assets in the source file. Studio uses each mesh's local origin.
 
-From the repo root, using the dependencies listed below, rasterize the SVG before running the Blender and packing commands. Finish with the validation command.
-```powershell
-python -c "import resvg_py,pathlib;pathlib.Path('art/village/Tidework.png').write_bytes(resvg_py.svg_to_bytes(svg_path='art/village/Tidework.svg'))"
-# Run the three build commands in the next section.
-python tools/art/validate_village.py
-```
+Use the current rebuild command above.
 Keep the coast profile in tools/art/coast.py aligned with StarterEnvironment and StudioSmoke. The sea translates gently on the client. The server supports the dry sand. Water remains decorative. The two shops are exterior models without interiors or NPCs. Release testing still needs hardware memory and frame-time measurements. Run the new build in a fresh place, since rebuilding the disk file does not update an open Studio session.
 
 
@@ -24,8 +37,7 @@ The foliage, blossom, bark and ceramic swatches in art/village/Atlas.png are AI-
 
 Rebuild from the repo root with Blender 5.3.1 and Python 3.12 with Pillow 13.0.0, zstandard 0.26.0 and resvg-py 0.5.0. The Blender script regenerates the source scene, GLB and geometry.json. Preserve manual edits separately before regeneration.
 ```powershell
-D:\Blender\blender.exe -b --factory-startup --python-exit-code 1 -P (Resolve-Path tools/art/village_blender.py).Path
-python tools/art/pack_village.py
+python tools/art/rebuild_village.py --blender D:\Blender\blender.exe
 rojo build -o Ascension.rbxlx
 ```
 The packer validates triangle references and emits compressed data under src/client/VillageData. The client centers the vertices before placing each mesh at its Blender origin. Keep collision and targeting on server geometry. Editable asset availability, memory and load cost must be tested in a separate published test experience and on physical phones before production use.
@@ -63,10 +75,8 @@ Edit the vector brush shapes in art/village/Tidework.svg. These are authored vec
 From the repository root with Pillow, zstandard and resvg-py available, regenerate the atlas and Blender exports, then repack for Studio.
 
 ```powershell
-python -c "import resvg_py,pathlib; p=pathlib.Path('art/village/Tidework.svg');p.with_suffix('.png').write_bytes(resvg_py.svg_to_bytes(svg_path=str(p)))"
-& D:\Blender\blender.exe -b --factory-startup --python-exit-code 1 -P "$PWD/tools/art/village_blender.py"
-python tools/art/pack_village.py
-python tools/art/validate_village.py
+python tools/art/rebuild_village.py --blender D:\Blender\blender.exe
+
 ```
 
 Blender 5.3.1 exported the street kit in tools/art/street.py. The project-local Python modules were needed on the development machine after the default interpreter failed to import resvg_py and zstandard. Blender warns that material.use_nodes is deprecated for 6.0. Check the packed GLB images after upgrades. No asset uploads required for local QA.

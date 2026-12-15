@@ -1,3 +1,13 @@
+# Studio checks for v0.5.4-dev
+
+2026-12-15 · EastCapeQA and HeadlandQA. Temporary profiles, RunSmoke and phone simulation via Studio MCP. Both windows were requested minimized. No mouse or keyboard control. The original instance logged a DXGI device hang during a later edit sync. Switched to a fresh local build. No GPU configuration changes. [Headless Blender study](screens/EastCape.png) uses simplified support blocks. No in-game screenshot, frame-rate or physical mobile claims.
+
+- Initial lane rays failed at X 104.5, Z −18 and −17. After extending the sand and server shelf, both specs, smoke and 111 lane samples passed. Sample X 102.5, 103.5 and 104.5 at integer Z from −18 to 18. All rays must hit SandShelf. The separate geometry check confirms the dry edge reaches past X 104.5.
+- Start at each X and Z 0 with auto-jump disabled. Use Humanoid.MoveTo toward Z −19, 19 and 0. All nine movement events reached their targets within Humanoid tolerance. The trail centre round trip also passed without jumping.
+- Confirm Headland and Reef are noncolliding and nonqueryable. Check two old side bluffs are locally hidden. Four new cherry meshes and two offshore karst meshes appeared. Preview offsets 0, 2880, 3600 and 4320 had the expected clock hours and retained both meshes.
+- In a disposable copy only, replace the result of the Headland and Reef build calls with false and a diagnostic string. Both warnings appeared, the old bluffs were visible and the trail and stairs remained. All three X 104.5 walks passed again. Restore the source, stop Play and clear RunSmoke.
+- A syntax error initially left the prior 24-model validation passing. The new wrapper stops before packing stale geometry. Verified by simulating Blender failure and then running a successful 26-model rebuild.
+
 # Studio checks for v0.5.3-dev
 
 2026-12-15 · EastCapeQA with temporary profiles and phone simulation. Studio MCP ran in the existing QA place. The Assistant plugin version warning persisted. No foreground activation or input automation was requested. The QA window was not minimized at the end of Play. It was minimized without activation and verified afterward.

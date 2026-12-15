@@ -59,7 +59,7 @@ local function build(name: string, model: any, image: EditableImage)
  return {part=part,center=center}
 end
 
-local function coast(geometry: any)
+local function coast(geometry: any,trees: any)
  local size=Vector2.new(512,512)
  local paint=assert(assets:CreateEditableImage({Size=size}),"Tidework memory budget")
  paint:WritePixelsBuffer(Vector2.zero,size,unpackAsset("Tidework"))
@@ -123,7 +123,7 @@ local function coast(geometry: any)
  end)
  if not riverReady then warn("[Village] Native banks retained",reason) end
  require(script.Parent:WaitForChild("LivingStreet")).install(village,mount,riverReady)
- -- Build optional steps last. Leave native collision visible if allocation fails.
+ -- Keep the supported route available if decorative geometry cannot load.
  local capeReady,cape=pcall(build,"TideSteps",geometry.TideSteps,paint)
  if capeReady then kit.TideSteps=cape else warn("[Village] Native cape steps retained",cape) end
  local trailReady,trail=pcall(build,"CapeTrail",geometry.CapeTrail,paint)
@@ -134,7 +134,17 @@ local function coast(geometry: any)
  else
   warn("[Village] Native trail retained",trail)
  end
+ -- Add the headlands after the playable route. All shoreline art is client-only.
+ local dressed=false
+ local function coverBluff(source:Instance)
+  if not dressed or not source:IsA("BasePart") or source.Name~="Cliff" then return end
+  if source:GetAttribute("Cape") and math.abs(source.Position.Z)>5 then
+   local old=source:FindFirstChild("Bluff")
+   if old and old:IsA("MeshPart") then old.LocalTransparencyModifier=1 end
+  end
+ end
  local function dressSteps(source:Instance)
+  coverBluff(source)
   if not source:IsA("BasePart") then return end
   if trailReady and source.Name=="TrailPaving" then source.LocalTransparencyModifier=1 end
   if not capeReady or (source.Name~="CapeStep" and source.Name~="CapeRail") then return end
@@ -144,6 +154,33 @@ local function coast(geometry: any)
  end
  village.ChildAdded:Connect(dressSteps)
  for _,source in village:GetChildren() do dressSteps(source) end
+ for _,name in {"Headland","Reef"} do
+  local ok,entry=pcall(build,name,geometry[name],paint)
+  if ok then
+   kit[name]=entry
+   mount(village,name,CFrame.identity,Vector3.one)
+   if name=="Headland" then
+    dressed=true
+    for _,source in village:GetChildren() do coverBluff(source) end
+   end
+  else
+   warn("[Village] Skipped "..name,entry)
+  end
+ end
+ kit.Cherry=trees.Cherry
+ kit.Pine=trees.Pine
+ local function grove(name:string,x:number,y:number,z:number,scale:number)
+  mount(village,name,CFrame.new(x,y,z),Vector3.one*scale)
+ end
+ grove("Cherry",94,.9,13,1.08)
+ grove("Cherry",91,.9,-17,.94)
+ grove("Pine",81,.9,-12,.87)
+ -- Roots follow the offset crown of the karst mesh.
+ for _,stack in {{170,-56,28,46,32,.86},{201,104,44,61,41,1.2}} do
+  local x,z,w,h,d,scale=table.unpack(stack)
+  mount(village,"Karst",CFrame.new(x,-14,z),Vector3.new(w,h,d))
+  grove("Cherry",x+.11*w,-14+1.032*h,z,scale)
+ end
 end
 
 local function start()
@@ -211,7 +248,7 @@ local function start()
  village.ChildAdded:Connect(place)
  for _,source in village:GetChildren() do place(source) end
  print("[Village] Blender meshes ready")
- local loaded,reason=pcall(coast,geometry)
+ local loaded,reason=pcall(coast,geometry,library)
  if not loaded then warn("[Village] Tidework fallback",reason) end
 end
 local ok,why=pcall(start)

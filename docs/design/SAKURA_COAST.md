@@ -46,6 +46,10 @@ The preview shows the exported paving and selected plants. Studio adds lanterns 
 
 At the landing, face east toward increasing X at Z 0. Four beacons mark the upper and lower landings. Follow the rope rails from X 83 to 98.6 and continue to the sand at X 104. You can climb back without jumping. The shore beyond the sand has no swimming system.
 
+The East Cape overlook has cherry trees above two limestone shelves. A band of wet sand leads into turquoise shallows. Small sea stars mark the tide line. Stay on the sand between X 102.5 and 104.5 to follow the checked stretch from Z −18 to 18. The reef and distant stacks are decorative.
+
+![East Cape Blender composition with simplified terrain supports](../testing/screens/EastCape.png)
+
 [Blender mesh preview](../testing/screens/TideSteps.png) · [Background traversal checks](../testing/TESTING.md)
 
 ## Development boundaries

@@ -116,4 +116,21 @@
  <path fill="#907d65" d="M92 68L78 45L85 39L73 31L86 38L99 34L88 40L80 46L90 57Z"/>
  <path fill="#a59072" d="M32 22L37 21L36 24ZM41 24L44 22L45 25ZM49 42L55 41L52 44ZM24 40L28 38L29 41Z"/>
 </g>
+<!-- East Cape sandstone cliffs, dry beach and wet tideline -->
+<g transform="translate(0 256)">
+ <rect width="100" height="44" fill="#87979e"/>
+ <path fill="#bac3ba" d="M0 0H100V8L73 13L69 25L60 15L38 19L24 35L31 16L12 18L0 29Z"/>
+ <path fill="#e1d7bc" d="M0 0H100V5L56 9L62 6L34 11L30 8L0 14Z"/>
+ <path fill="#596e82" d="M0 28L22 22L5 30L0 40ZM39 44L51 22L68 20L54 25L51 41L86 29L100 26V44Z"/>
+ <path fill="#d4d7c6" d="M7 18L25 13L13 19ZM56 14L73 10L63 15ZM76 26L84 19L96 16Z"/>
+</g>
+<g transform="translate(0 372)">
+ <rect width="100" height="76" fill="#f3d9aa"/>
+ <path fill="#ebc799" d="M0 7Q28 3 62 8T100 7V0H0ZM0 42Q16 38 38 42T81 40L68 45L100 42V53H0Z"/>
+ <path fill="#fff1cb" d="M6 22Q27 14 56 19L34 19L39 21ZM61 34L75 30L91 31L74 32ZM12 36L31 31L20 35Z"/>
+ <path fill="#ba9976" d="M22 30L28 28L25 31ZM31 29L34 30L30 31ZM70 14L73 14L72 16ZM78 13L84 11L82 14Z"/>
+ <path fill="#d1ac83" d="M0 51Q32 47 55 51T100 51V76H0Z"/>
+ <path fill="#83b9aa" d="M0 63L23 59L20 62L59 63L76 59L100 63V76H0Z"/>
+ <path fill="#c7ead3" d="M0 69L31 65L21 69L43 68L64 71L80 66L100 69V76H0Z"/>
+</g>
 </svg>

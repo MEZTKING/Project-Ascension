@@ -1,4 +1,7 @@
 # Changelog
+## v0.5.4-dev — Sakura Coast beach
+- Added pale terraced cliffs, blossoming headlands, two offshore stacks, a reef and a wider East Cape landing. Updated dry sand, wet sand and turquoise shallows around the island.
+- Fixed unsupported beach positions and added 111 Studio lane checks. Added a rebuild command that stops when export or validation fails.
 ## v0.5.3-dev — Lantern trail
 - Connected the east market lane to the beach stairs with sandstone paving, mossy rocks, flowers, sedges and five lanterns.
 - Added a shared centreline, native path fallback, asset clearance checks and Studio floor tests. Started a [development log](docs/DEVELOPMENT_LOG.md).

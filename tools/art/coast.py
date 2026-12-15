@@ -3,7 +3,7 @@ from math import sin, cos, tau
 from random import Random
 
 def make_coast(verts, faces, uvs, finish):
-    regions = dict(sandstone=(0,300/512,100/512,72/512),violet=(.375,.875,.125,.125),mikan=(.25,.875,.0625,.125),peach=(.3125,.875,.0625,.125),indigo=(.88,.76,.105,.065),cedar=(.125,.875,.125,.125),lacquer=(.755,.76,.11,.06),glaze=(0,.875,.125,.125),foam=(0,.47,.25,.03),lagoon=(.25,.47,.25,.03),sea=(0,0,.5,.467),grass=(.5,0,.5,.5),slate=(.20,.5,.30,.37),
+    regions = dict(chalk=(0,256/512,100/512,44/512),sand=(0,372/512,100/512,49/512),wet=(0,421/512,100/512,27/512),sandstone=(0,300/512,100/512,72/512),violet=(.375,.875,.125,.125),mikan=(.25,.875,.0625,.125),peach=(.3125,.875,.0625,.125),indigo=(.88,.76,.105,.065),cedar=(.125,.875,.125,.125),lacquer=(.755,.76,.11,.06),glaze=(0,.875,.125,.125),foam=(0,.47,.25,.03),lagoon=(.25,.47,.25,.03),sea=(0,0,.5,.467),grass=(.5,0,.5,.5),slate=(.20,.5,.30,.37),
                    wood=(.5,.5,.25,.5),paper=(.75,.5,.25,.25),
                    red=(.75,.75,.125,.25),blue=(.875,.75,.125,.25))
     def panel(points, paint, coords=((0,1),(1,1),(1,0),(0,0))):
@@ -38,15 +38,17 @@ def make_coast(verts, faces, uvs, finish):
         coast=102+9*cos(lateral*2.7)+1.4*sin(11*a)+.85*cos(21*a)
         # Round the outer corners while preserving the original playable shelf.
         coast-=5.8*lateral**12
-        dist=coast+[-28,-5,0,1.3,5.7,7.5][j]
+        # Broaden the landing and feather it into the old coast at either end.
+        coast+=3.8*max(0,(x-.91)/.09)**2
+        dist=coast+[-28,-5,0,1.3,6.7+1.35*sin(13*a),12.8+1.9*sin(13*a)][j]
         y=[-4.93,-4.95,-6.69,-6.73,-6.79,-7.7][j]
         return x*dist/major,y,z*dist/major
     for i in range(192):
         for j in range(5):
-            a,b=(i%8)/8,(i%8+1)/8
+            a,b=(i%4)/4,(i%4+1)/4
             panel([beach(i,j),beach(i+1,j),beach(i+1,j+1),beach(i,j+1)],
-                  'paper' if j<2 else 'foam' if j==2 else 'lagoon',
-                  [(a,.75),(b,.75),(b,.21),(a,.21)])
+                  ('sand','wet','foam','lagoon','lagoon')[j],
+                  [(a,0),(b,0),(b,1),(a,1)])
     finish('Strand',1260)
 
     # Sharp asymmetric ledges with a sloping green crown.
@@ -71,7 +73,7 @@ def make_coast(verts, faces, uvs, finish):
         if i%7 in (0,1): continue
         def curl(k,off):
             x,y,z=beach(k,4)
-            return (x*(1+off),y+.12,z*(1+off))
+            return (x*(1+off),y+.05,z*(1+off))
         panel([curl(i,0),curl(i+1,0),curl(i+1,-.002),curl(i,-.008-.004*sin(i))],'foam')
     finish('Wake',1500)
 
@@ -88,6 +90,8 @@ def make_coast(verts, faces, uvs, finish):
         panel(top[::-1],paint)
         panel(bottom,paint)
 
+    from headland import build_headland
+    build_headland(panel,finish)
     from trail import build_trail
     build_trail(panel,finish)
     from cape import build_cape
