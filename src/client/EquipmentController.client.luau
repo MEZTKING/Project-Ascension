@@ -11,17 +11,42 @@ local function button(parent:Instance,label:string,action:string):TextButton
  b.Activated:Connect(function() remote:FireServer(action) end)
  return b
 end
-button(panel,"Roll cloak — 50 Gold","RollAccessory").LayoutOrder = 1
-button(panel,"Roll ring — 50 Gold","RollTrinket").LayoutOrder = 2
+local cloak=button(panel,"Roll cloak — 50 Gold","RollAccessory")
+local ring=button(panel,"Roll ring — 50 Gold","RollTrinket")
+local balance=A.label(panel,"",14,Theme.Archive.Gold)
+balance.Size=UDim2.new(1,-8,0,24)
+balance.LayoutOrder=0
+local newest=A.label(panel,"",14,Theme.Archive.Muted)
+newest.Size=UDim2.new(1,-8,0,22)
+newest.LayoutOrder=1
+newest.TextTruncate=Enum.TextTruncate.AtEnd
+cloak.LayoutOrder=2
+ring.LayoutOrder=3
+local function updateBalance()
+ local gold=player:GetAttribute("Gold") or 0
+ local raw=player:GetAttribute("GearList") or ""
+ local count=if raw=="" then 0 else #string.split(raw,"\n")
+ newest.Visible=count>0
+ newest.Text="Newest   "..(raw:match("[^\n]+$") or "")
+ local message=if count>=100 then "Gear full" elseif gold<50 then ("%d more to roll"):format(50-gold) else ("%d/100 gear"):format(count)
+ balance.Text=("%d Gold   •   %s"):format(gold,message)
+ for _,b in {cloak,ring} do
+  b.Interactable=gold>=50 and count<100
+  b.TextTransparency=if b.Interactable then 0 else .35
+ end
+end
+player:GetAttributeChangedSignal("Gold"):Connect(updateBalance)
+player:GetAttributeChangedSignal("GearList"):Connect(updateBalance)
+updateBalance()
 local odds = A.label(panel,"Common 60%   Rare 25%   Epic 12%   Legendary 3%\nEach stat has a 25% chance",13,Theme.Archive.Muted)
-odds.Size = UDim2.new(1,-8,0,60)
+odds.Size = UDim2.new(1,-8,0,48)
 odds.TextWrapped = true
-odds.LayoutOrder = 3
+odds.LayoutOrder = 4
 local list = Instance.new("Frame")
 list.BackgroundTransparency = 1
 list.Size = UDim2.new(1,-8,0,0)
 list.AutomaticSize = Enum.AutomaticSize.Y
-list.LayoutOrder = 4
+list.LayoutOrder = 5
 list.Parent = panel
 A.list(list)
 local function refresh()

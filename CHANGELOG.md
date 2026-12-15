@@ -1,4 +1,7 @@
 # Changelog
+## v0.4.12-dev
+- Koharu offers training reward collection and a Powers shortcut. Ren opens Equipment without charging Gold.
+- Equipment shows the balance, newest gear and roll shortfall. Full bags and insufficient funds disable rolls. Opening the archive releases the first-person cursor.
 ## v0.4.11-dev
 - Opened both shop entrances and furnished the tea room and dye workshop in Blender. Added Koharu and Ren with proximity conversations, greetings, blinking and progress-aware guidance.
 - Added first-person shop visits, camera and combat HUD restoration on exit, a touch dialogue button and nearby wind sway that follows Reduced effects.

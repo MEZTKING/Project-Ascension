@@ -1,3 +1,14 @@
+# Studio checks for v0.4.12-dev
+
+Local AscensionQA with temporary profiles and iPhone 6 Plus simulation. For reproduction enable RunSmoke and append five calls to Progress.kill(player) to StudioSmoke in a disposable copy. Remove after testing. No live combat or saved data in this fixture.
+
+- Walk to Koharu, tap Talk then Claim reward. Gold rose from 50 to 100. A second ClaimQuest remote left it at 100. View powers opened Powers. Walking out restored Classic and combat and hid Talk.
+- Talk to Ren then View equipment. Balance stayed at 100. Roll cloak then ring. Each cost 50. A third press at zero left gear unchanged.
+- First pass hid the second result below the fold. Retested with newest gear above the buttons. The visible ring matched replicated GearList and both odds lines fit.
+- Both Studio specs and smoke passed. Physics sampled at 60 Hz. No physical phone, desktop cursor, capacity boundary or multiplayer verification this pass.
+
+[Reward](screens/reward.jpg) · [Roll result](screens/newest.jpg)
+
 # Studio checks for v0.4.11-dev
 
 2026-12-15, VillageLifeQA local place. Both server specs, shoreline, doorway, shop prompt and floor assertions passed. Blender and Tidework loaded with 179 MeshParts. Rojo initially rejected two non-UTF-8 scripts. Corrected both before testing.

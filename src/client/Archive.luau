@@ -89,6 +89,7 @@ local content = A.box(root,"Content",C.Content)
 local title = A.label(content,"",32,C.Ink,true)
 local hint = A.label(content,"",15,C.Muted)
 local close = A.button(content,"Close","×")
+close.Modal = true
 close.TextSize = 24
 close.Size = px(42,42)
 local body = Instance.new("Frame")

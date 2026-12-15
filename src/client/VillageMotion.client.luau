@@ -18,15 +18,37 @@ talk.BackgroundColor3=Color3.fromHex("446b69")
 talk.Font=Enum.Font.GothamBold
 talk.Visible=false
 local nearby: ProximityPrompt? = nil
+local remote=game.ReplicatedStorage:WaitForChild("AscensionRemotes"):WaitForChild("ProgressionAction") :: RemoteEvent
+local followUp: string? = nil
+local function label()
+ local prompt=nearby
+ if not prompt then return end
+ local action=followUp or ("Talk to "..prompt.ObjectText:split(" ")[1])
+ talk.Text=action..(if game:GetService("UserInputService").TouchEnabled then "" else " [E]")
+end
+local function reset()
+ followUp=nil
+ label()
+end
+player:GetAttributeChangedSignal("QuestClaimed"):Connect(function()
+ if followUp=="Claim reward" and player:GetAttribute("QuestClaimed") then
+  followUp="View powers"
+  label()
+  local room=village:FindFirstChild("TeaRoom")
+  local npc=room and room:FindFirstChild("Koharu")
+  local head=npc and npc:FindFirstChild("Head")
+  if head then chat:DisplayBubble(head,"Here’s your Solar Crystal and 50 Gold. Keep the crystal for Flame II.") end
+ end
+end)
 local prompts=game:GetService("ProximityPromptService")
 prompts.PromptShown:Connect(function(prompt)
  if prompt.Name=="VillageTalk" and prompt:IsDescendantOf(village) then
   nearby=prompt
-  talk.Text="Talk to "..prompt.ObjectText:split(" ")[1]..(if game:GetService("UserInputService").TouchEnabled then "" else " [E]")
+  reset()
  end
 end)
 prompts.PromptHidden:Connect(function(prompt)
- if nearby==prompt then nearby=nil end
+ if nearby==prompt then nearby=nil reset() end
 end)
 talk.Activated:Connect(function()
  local prompt=nearby
@@ -45,6 +67,7 @@ local function updateRoom()
   indoors=math.abs(math.abs(pos.X)-23)<5.9 and pos.Z>28.3 and pos.Z<41 and pos.Y<10
  end
  talk.Visible=indoors and nearby~=nil and not Archive.isOpen()
+ if not talk.Visible and followUp then reset() end
  if indoors==(previousMode~=nil) then return end
  if indoors then
   local camera=workspace.CurrentCamera
@@ -92,7 +115,7 @@ local function dialogue(name:string):string
   return "That crystal holds sunlight. With 20 Flame mastery, you can awaken Flame II."
  end
  local left=5-(player:GetAttribute("QuestKills") or 0)
- if left<=0 then return "Five down! Claim your Gold and Solar Crystal on the progress panel." end
+ if left<=0 then return "Five down! Your Solar Crystal and 50 Gold are ready." end
  return ("Tea’s steeping. You’ve got %d more golem%s to beat beyond the gate."):format(left,if left==1 then "" else "s")
 end
 game:GetService("ProximityPromptService").PromptTriggered:Connect(function(prompt,who)
@@ -100,9 +123,25 @@ game:GetService("ProximityPromptService").PromptTriggered:Connect(function(promp
  local room=prompt:FindFirstAncestorOfClass("Model")
  local npc=room and room:FindFirstChildOfClass("Model")
  local head=npc and npc:FindFirstChild("Head")
- if Archive.isOpen() or not player:GetAttribute("InsideShop") or not head or not npc or not npc:IsA("Model") or os.clock()-lastTalk<1.6 then return end
+ if Archive.isOpen() or not player:GetAttribute("InsideShop") or not head or not npc or not npc:IsA("Model") or prompt~=nearby or os.clock()-lastTalk<(if followUp then .45 else 1.6) then return end
  lastTalk=os.clock()
+ if followUp=="Claim reward" then
+  remote:FireServer("ClaimQuest")
+  return
+ elseif followUp then
+  Archive.show(if followUp=="View powers" then "Powers" else "Equipment")
+  reset()
+  return
+ end
  chat:DisplayBubble(head,dialogue(npc.Name))
+ if npc.Name=="Ren" then
+  followUp="View equipment"
+ elseif player:GetAttribute("QuestClaimed") then
+  followUp="View powers"
+ elseif (player:GetAttribute("QuestKills") or 0)>=5 then
+  followUp="Claim reward"
+ end
+ label()
  if not player:GetAttribute("ReducedEffects") then
   bows[npc]={base=npc:GetPivot(),start=lastTalk}
  end

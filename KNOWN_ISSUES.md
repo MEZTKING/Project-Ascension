@@ -1,6 +1,6 @@
 # Known issues
 
-- Shop visits use first person. Test indoor respawn, multiplayer, physical touch and gamepad. NPCs currently provide local guidance only. The native fallback omits Blender-only furnishings.
+- Shop visits use first person. Test indoor respawn, multiplayer, physical touch and gamepad. A rejected quest claim (for example a full inventory) leaves Claim reward available without explaining the rejection. The native fallback omits Blender-only furnishings.
 
 - [Studio evidence and remaining checks](docs/testing/TESTING.md). Solo prototype only. No multiplayer, sustained performance, real touch or controller certification.
 - Mobile combat controls need physical touch, small-screen and unlocked form testing. Compact HUD panels cover the center while expanded. Portrait simulation stayed landscape.
