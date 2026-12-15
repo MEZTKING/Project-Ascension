@@ -62,6 +62,18 @@ for _,x in {-22,0,22} do
   end
  end
 end
+local trail=require(game.ReplicatedStorage.Shared.CapeTrail)
+for i=1,#trail-1 do
+ local a,b=trail[i],trail[i+1]
+ local across=(b-a).Unit:Cross(Vector3.yAxis)
+ for _,offset in {-1.8,0,1.8} do
+  for sample=0,8 do
+   local point=a:Lerp(b,sample/8)+across*offset
+   local floor=workspace:Raycast(point+Vector3.yAxis*6,-Vector3.yAxis*7,params)
+   assert(floor and math.abs(floor.Position.Y-1)<.16,"Cape trail obstruction or gap at "..tostring(point))
+  end
+ end
+end
 for _,z in {-3,0,3} do
  local previous=1
  for i=-1,13 do

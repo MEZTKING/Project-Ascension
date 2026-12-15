@@ -80,6 +80,28 @@ function Environment.start()
    end
   end
  end
+ local trail=require(game.ReplicatedStorage.Shared.CapeTrail)
+ for i=1,#trail-1 do
+  local a,b=trail[i],trail[i+1]
+  local slab=styled("TrailPaving",Vector3.new(4.65,.095,(b-a).Magnitude+.45),(a+b)*.5,"Path",false)
+  slab.CFrame=CFrame.lookAt((a+b)*.5+Vector3.yAxis*(.032+i%2*.005),b+Vector3.yAxis*(.032+i%2*.005))
+  slab.CastShadow=false
+ end
+ for _,site in {{34,16},{44,24},{56,10},{65,17},{72,-4}} do
+  local foot=Vector3.new(site[1],1,site[2])
+  styled("Waystone",Vector3.new(1.46,.55,1.46),foot+Vector3.yAxis*.26,"Stone",false)
+  styled("Waypost",Vector3.new(.64,1.95,.64),foot+Vector3.yAxis*1.48,"Timber",false)
+  local lamp=part("Amber",Vector3.new(.95,1.05,.95),foot+Vector3.yAxis*2.83,Color3.fromRGB(255,172,78),Enum.Material.Neon,false)
+  for _,dy in {-.57,.57} do
+   styled("LampCap",Vector3.new(1.28,.14,1.28),lamp.Position+Vector3.yAxis*dy,"Roof",false)
+  end
+  styled("Finial",Vector3.one*.36,lamp.Position+Vector3.yAxis*.8,"Brass",false)
+  local light=Instance.new("PointLight")
+  light.Range=12
+  light.Brightness=.72
+  light.Color=lamp.Color
+  light.Parent=lamp
+ end
  -- Aligned to tools/art/cape.py. Collision stays live without the optional mesh.
  for i=0,12 do
   local surface=1-(i+1)*.45
@@ -167,6 +189,7 @@ function Environment.start()
   end
   for i=1,14 do
    local pos=Vector3.new(side*rng:NextNumber(32,74),1,rng:NextNumber(16,71))
+   if side==1 and pos.Z<29 then pos+=Vector3.zAxis*15 end
    local bush=styled("Hedge",Vector3.new(4,3,4),pos,"Leaf",false)
    bush.Shape=Enum.PartType.Ball
    if i%3==0 then
@@ -303,7 +326,7 @@ function Environment.start()
   pine(spot[1],spot[2],spot[3])
  end
  pine(-33,23,1.08)
- pine(32,26,.94)
+ pine(32,30,.94)
  -- Garden channel and crossing collision stay available without editable meshes.
  local channel=part("Canal",Vector3.new(72,.14,6.6),Vector3.new(0,1.12,48),Color3.fromRGB(54,149,154),Enum.Material.Glass,false)
  channel.Reflectance=.22
@@ -356,6 +379,7 @@ function Environment.start()
  for _,side in {-1,1} do
   for _,site in {{21,10,4},{34,-31,10},{56,-42,14},{37,48,7},{9,67,6},{48,24,9}} do
    local center=Vector3.new(side*site[1],1,site[2])
+   if side==1 and site[1]==48 then center+=Vector3.zAxis*10 end
    local r=site[3]
    local bed=disk("Moss",center,r*2.7,r*1.6,.09,"Leaf")
    bed.Color=Color3.fromRGB(100,147,82)

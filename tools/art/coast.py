@@ -3,7 +3,7 @@ from math import sin, cos, tau
 from random import Random
 
 def make_coast(verts, faces, uvs, finish):
-    regions = dict(violet=(.375,.875,.125,.125),mikan=(.25,.875,.0625,.125),peach=(.3125,.875,.0625,.125),indigo=(.88,.76,.105,.065),cedar=(.125,.875,.125,.125),lacquer=(.755,.76,.11,.06),glaze=(0,.875,.125,.125),foam=(0,.47,.25,.03),lagoon=(.25,.47,.25,.03),sea=(0,0,.5,.467),grass=(.5,0,.5,.5),slate=(0,.5,.5,.5),
+    regions = dict(sandstone=(0,300/512,100/512,72/512),violet=(.375,.875,.125,.125),mikan=(.25,.875,.0625,.125),peach=(.3125,.875,.0625,.125),indigo=(.88,.76,.105,.065),cedar=(.125,.875,.125,.125),lacquer=(.755,.76,.11,.06),glaze=(0,.875,.125,.125),foam=(0,.47,.25,.03),lagoon=(.25,.47,.25,.03),sea=(0,0,.5,.467),grass=(.5,0,.5,.5),slate=(.20,.5,.30,.37),
                    wood=(.5,.5,.25,.5),paper=(.75,.5,.25,.25),
                    red=(.75,.75,.125,.25),blue=(.875,.75,.125,.25))
     def panel(points, paint, coords=((0,1),(1,1),(1,0),(0,0))):
@@ -88,6 +88,8 @@ def make_coast(verts, faces, uvs, finish):
         panel(top[::-1],paint)
         panel(bottom,paint)
 
+    from trail import build_trail
+    build_trail(panel,finish)
     from cape import build_cape
     build_cape(panel,beam,finish)
     from riverbank import build_banks

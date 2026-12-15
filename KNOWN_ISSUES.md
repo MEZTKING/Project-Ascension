@@ -1,5 +1,7 @@
 # Known issues
 
+- Market trail traversal and fallback use background Studio tests. The Blender preview excludes Roblox lighting, native lanterns and moving characters. In-game material and camera checks remain open, including other models that share the revised slate atlas region.
+
 - East Cape traversal passed in background Studio. Minimized captures returned a blank world, so in-place lighting, cliff seams, camera clearance and render performance still need a visible viewport. The Blender preview shows only the stair mesh.
 
 - The shrine banks use decorative geometry above the existing shallow channel. Server collision follows the simpler banks. Low-memory fallback was exercised by forcing an allocation error in Studio. Actual device allocation and multiplayer streaming remain untested.

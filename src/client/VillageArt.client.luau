@@ -125,10 +125,19 @@ local function coast(geometry: any)
  require(script.Parent:WaitForChild("LivingStreet")).install(village,mount,riverReady)
  -- Build optional steps last. Leave native collision visible if allocation fails.
  local capeReady,cape=pcall(build,"TideSteps",geometry.TideSteps,paint)
- if not capeReady then warn("[Village] Native cape steps retained",cape) return end
- kit.TideSteps=cape
+ if capeReady then kit.TideSteps=cape else warn("[Village] Native cape steps retained",cape) end
+ local trailReady,trail=pcall(build,"CapeTrail",geometry.CapeTrail,paint)
+ if trailReady then
+  kit.CapeTrail=trail
+  local path=mount(village,"CapeTrail",CFrame.new(0,1,0),Vector3.one)
+  path.CastShadow=false
+ else
+  warn("[Village] Native trail retained",trail)
+ end
  local function dressSteps(source:Instance)
-  if not source:IsA("BasePart") or (source.Name~="CapeStep" and source.Name~="CapeRail") then return end
+  if not source:IsA("BasePart") then return end
+  if trailReady and source.Name=="TrailPaving" then source.LocalTransparencyModifier=1 end
+  if not capeReady or (source.Name~="CapeStep" and source.Name~="CapeRail") then return end
   local origin=source:GetAttribute("CapeOrigin")
   if origin then mount(source,"TideSteps",origin,Vector3.one) end
   source.LocalTransparencyModifier=1

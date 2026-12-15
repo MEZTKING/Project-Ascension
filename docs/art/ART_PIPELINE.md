@@ -89,3 +89,15 @@ Render the isolated mesh without opening a Blender window. This writes docs/test
 ```powershell
 & D:\Blender\blender.exe -b "$PWD/art/village/Verdant.blend" -t 3 --python-exit-code 1 -P "$PWD/tools/art/preview_cape.py"
 ```
+
+## Market to East Cape, v0.5.3-dev
+
+Edit the eight Vector3 coordinates in src/shared/CapeTrail.luau. Keep integer X and Z and a Y value of 1. The Blender route reader and native paving share those coordinates. Run the existing village export and packing commands after route edits. The sandstone swatch occupies (0, 300) to (100, 372) in the 512-unit Tidework SVG. The slate UVs exclude that swatch. Check both the stair preview and the trail when adjusting it.
+
+The trail uses a single 2,140-triangle mesh. The validator checks the mesh budget, waypoint proximity and clearance of tall verge vertices. Preview the paving and selected vegetation in a headless Blender process.
+
+```powershell
+& D:\Blender\blender.exe -b "$PWD/art/village/Verdant.blend" -t 3 --python-exit-code 1 -P "$PWD/tools/art/preview_trail.py"
+```
+
+This saves docs/testing/screens/CapeTrail.png. The preview places selected plants manually and excludes the native lights. A rendered Studio inspection remains necessary.

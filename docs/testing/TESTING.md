@@ -1,3 +1,12 @@
+# Studio checks for v0.5.3-dev
+
+2026-12-15 · EastCapeQA with temporary profiles and phone simulation. Studio MCP ran in the existing QA place. The Assistant plugin version warning persisted. No foreground activation or input automation was requested. The QA window was not minimized at the end of Play. It was minimized without activation and verified afterward.
+
+1. Enable RunSmoke before Play. Verify both specs and the smoke pass. The trail test samples nine points along each of seven segments at three lateral offsets. Each of the 189 rays must find support within 0.16 studs of Y 1.
+2. On the client, disable auto-jump, start at (23, 4, 24), follow Shared.CapeTrail in order with Humanoid.MoveTo and continue to (104, −5, 0). Reverse the route to (23, 1, 24). Repeat with offsets −1.6 and +1.6 along the local perpendicular at each point, using the same Z offset at the beach. Track MoveToFinished and Jumping. All three final round trips succeeded without a jump.
+3. In a disposable copy, replace the CapeTrail build result in VillageArt with false and a diagnostic string. Expect Native trail retained, no client CapeTrail mesh and visible TrailPaving. The fallback centre round trip passed. Restore the source and verify the normal mesh returns with the paving hidden. Stop Play and clear RunSmoke.
+4. Review the [Blender preview](screens/CapeTrail.png) and [development log](../DEVELOPMENT_LOG.md). Studio visuals, night lighting and mobile frame rates remain unverified for this pass.
+
 # Studio checks for v0.5.2-dev
 
 EastCapeQA was launched with a hidden-window request. The Roblox updater relaunched Studio. The QA window was minimized without activation and tests ran through MCP. The Assistant plugin reported a version change and recommended restarting Studio. Commands still completed. No foreground activation or mouse and keyboard simulation was used. The minimized phone simulator showed HUD over a blank world. Do not use this run as visual or performance evidence.

@@ -1,4 +1,7 @@
 # Changelog
+## v0.5.3-dev — Lantern trail
+- Connected the east market lane to the beach stairs with sandstone paving, mossy rocks, flowers, sedges and five lanterns.
+- Added a shared centreline, native path fallback, asset clearance checks and Studio floor tests. Started a [development log](docs/DEVELOPMENT_LOG.md).
 ## v0.5.2-dev — East Cape
 - Cut a walkable descent through the east cliff with thirteen slate steps, rope rails and four amber beacons. Retained native support if the decorative mesh cannot load.
 - Added mesh validation, server surface checks and a headless Blender preview. See [Studio results](docs/testing/TESTING.md).

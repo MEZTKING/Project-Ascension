@@ -107,4 +107,13 @@
  <path fill="#d8aeff" d="M0 0H64V40L44 32L40 53L32 36L12 48L19 30L0 39Z"/>
  <path fill="#f3d9ff" d="M4 28L8 4L20 13L46 4L39 26L26 22L17 28Z"/>
 </g>
+<!-- Pale sandstone for the cape walk. The broken rim doubles as a rock highlight. -->
+<g transform="translate(0 300)">
+ <rect width="100" height="72" fill="#c6ad86"/>
+ <path fill="#d3bd96" d="M0 6L34 2L83 9L97 5L100 44L78 61L44 59L22 68L2 52Z"/>
+ <path fill="#bba07b" d="M2 32L19 37L24 45L17 40ZM23 69L38 53L64 49L45 54L39 66ZM63 0L73 15L99 19L73 21L66 13Z"/>
+ <path fill="#ead4ad" d="M5 9L29 6L61 12L27 10L18 16L22 11ZM47 30L80 26L71 30L75 33L60 30ZM6 50L26 56L16 57Z"/>
+ <path fill="#907d65" d="M92 68L78 45L85 39L73 31L86 38L99 34L88 40L80 46L90 57Z"/>
+ <path fill="#a59072" d="M32 22L37 21L36 24ZM41 24L44 22L45 25ZM49 42L55 41L52 44ZM24 40L28 38L29 41Z"/>
+</g>
 </svg>

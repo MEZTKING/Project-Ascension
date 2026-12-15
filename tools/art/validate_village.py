@@ -19,6 +19,22 @@ for name,m in models.items():
     for tri in m["triangles"]:
         assert len(tri)==6 and all(1<=i<=len(m["vertices"]) for i in tri[:3]), name
         assert all(1<=i<=len(m["uv"]) for i in tri[3:]), name
+from trail import route
+trail=models["CapeTrail"]
+assert len(trail["triangles"])<2700
+# Each waypoint must meet the bevelled paving, allowing for the mortar joints.
+paving=[(x,z) for x,y,z in trail["vertices"] if .09<=y<=.13]
+nodes=route()
+for x,z in nodes:
+    assert min(math.hypot(a-x,b-z) for a,b in paving)<1.5, (x,z)
+for tri in trail["triangles"]:
+    points=[trail["vertices"][i-1] for i in tri[:3]]
+    if max(p[1] for p in points)<=.13: continue
+    for x,y,z in points:
+        for (u,v),(a,b) in zip(nodes,nodes[1:]):
+            dx,dz=a-u,b-v
+            t=max(0,min(1,((x-u)*dx+(z-v)*dz)/(dx*dx+dz*dz)))
+            assert math.hypot(x-u-t*dx,z-v-t*dz)>1.95, (x,z)
 cape=models["TideSteps"]
 assert len(cape["triangles"])<2200
 # Top face centres of the two slabs on each server step.

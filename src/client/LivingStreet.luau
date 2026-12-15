@@ -37,7 +37,7 @@ function Street.install(village:Instance,mount:Mount,riverReady:boolean)
    local part=place("Shoji",x+side,2,28.19)
    table.insert(doors,{part=part,base=part.CFrame,x=x,side=side,open=0})
   end
-  for _,spot in {{31,32},{33,37},{30,54},{11,54},{27,12},{36,20},{41,55}} do
+  for _,spot in {{31,32},{33,37},{30,54},{11,54},{27,12},{36,if s==1 then 14 else 20},{41,55}} do
    plant("Bamboo",s*spot[1],spot[2])
   end
   for _,spot in {{8,36},{11,40},{15,44},{29,43},{33,53},{9,54},{29,18},{13,17},{35,29},{42,52},{54,11},{47,67}} do
@@ -47,6 +47,10 @@ function Street.install(village:Instance,mount:Mount,riverReady:boolean)
    local boat=place("Skiff",s*(125+i*10),-7,15+i*19,s*(.42+i*.53))
    table.insert(boats,{part=boat,base=boat.CFrame})
   end
+ end
+ for _,spot in {{41,13},{49,23},{59,21},{63,2},{73,9},{79,-7}} do
+  plant("Sedge",spot[1],spot[2])
+  plant("Sedge",spot[1]+1.5,spot[2]+.5)
  end
  for _,x in {-22,0,22} do place("Bridge",x,1,48) end
  if riverReady then
