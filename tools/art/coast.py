@@ -81,9 +81,54 @@ def make_coast(verts, faces, uvs, finish):
         panel(bottom,paint)
 
     for name,dye in [('TeaHouse','red'),('Weaver','blue')]:
-        beam(0,0,-.04,12.25,8.1,.14,'paper')
+        # Clear central aisle. Origin at the facade center, floor at -4.
+        for sign in (-1,1):
+            beam(sign*4,0,-.04,4.1,8.1,.14,'paper')
+        beam(0,3.4,-.04,4.1,1.3,.14,'paper')
+        for row in range(3):
+            for col in range(2):
+                beam(col*5.61-2.805,-3.96,2.1+row*3.8,5.51,.1,3.7,'paper')
+            beam(0,3.51,2.1+row*3.8,11.6,.38,.31)
+        # Recessed display cabinets, sliding screens and low work desk.
         for side in (-1,1):
-            for x in (1.64,5.75):
+            cx=side*3.75
+            for y in (-3.75,-1.98,-.21,1.56):
+                beam(cx,y,11.04,3.55,.18,1.04)
+            for x in (-1.71,1.71):
+                beam(cx+x,-1.14,11.04,.15,5.4,1.1)
+            for i in range(3):
+                beam(side*5.72,.05,2+i*3.77,.16,4.65,3.48,'paper')
+                for j in range(4):
+                    beam(side*5.57,.05,.69+i*3.77+j*.86,.13,4.85,.1)
+            for y in (-2.32,0,2.4):
+                beam(side*5.54,y,6,.16,.13,11.6)
+            for row in range(3):
+                for i in range(3):
+                    x=cx+i-1
+                    h=.64+.17*((i+row)%3)
+                    beam(x,-3.64+row*1.77+h/2,11,.83,h,.83,('blue','paper','red')[(row+i)%3])
+                    beam(x,-3.61+row*1.77+h,11,.87,.09,.87)
+        beam(0,-1.61,7.15,9.3,.24,1.48)
+        for x in (-4,4):
+            beam(x,-2.8,7.15,.42,2.4,1.14)
+        beam(0,-2.78,7.1,7.68,1.96,.14,dye)
+        if name=='TeaHouse':
+            for side in (-1,1):
+                beam(side*3.9,-2.84,3.5,2.38,.2,1.6)
+                for dx in (-.87,.87):
+                    beam(side*3.9+dx,-3.4,3.5,.18,1.06,1.22)
+                for dz in (-1.56,1.56):
+                    beam(side*3.9,-3.73,3.5+dz,1.64,.35,1.12,'red')
+                beam(side*3.9,-2.68,3.5,1.34,.1,.79,'blue')
+        else:
+            for side in (-1,1):
+                for i in range(4):
+                    beam(side*4.74,-.45,1.65+i*1.28,.13,4.7-i*.31,1.18,('red','blue','paper','blue')[i])
+                beam(side*4.74,2,3.6,.19,.19,5.6)
+                for z in (1,6.2):
+                    beam(side*4.74,-1,z,.16,6,.16)
+        for side in (-1,1):
+            for x in (2.12,5.75):
                 beam(x*side,0,-.25,.36,8.6,.52)
             for i in range(9):
                 beam(side*(1.97+i*.42),-2.7,-.31,.41,2.4,.33)
@@ -93,16 +138,14 @@ def make_coast(verts, faces, uvs, finish):
             for y in (-1.24,.48,2.54):
                 beam(side*3.74,y,-.55,3.87,.14,.2)
             beam(side*3.74,-1.45,-.66,4.2,.22,.85)
-            beam(side*.76,-1.26,-.32,1.46,5.45,.19)
-            for i in range(4):
-                beam(side*(.19+i*.34),-.3,-.48,.085,3.25,.15)
+
         beam(0,3,-.24,12.5,.48,.56)
-        beam(0,1.85,-1.73,5.6,.2,.24)
+        beam(0,2.49,-1.73,5.6,.2,.24)
         for side in (-1,1):
-            beam(side*2.52,1.9,-.94,.18,.22,1.7)
+            beam(side*2.52,2.49,-.94,.18,.22,1.7)
         for i in range(5):
             def drape(u,v):
-                return ((i-2)*.94+(u-.5)*.88+.09*v,1.78-v*(1.65+.12*sin(i)), -1.73-.16*sin(u*6+i)-.29*v*v)
+                return ((i-2)*.94+(u-.5)*.88+.09*v,2.48-v*(.86+.09*sin(i)), -1.73-.16*sin(u*6+i)-.29*v*v)
             for j in range(4):
                 a,b=j/4,(j+1)/4
                 panel([drape(b,1),drape(a,1),drape(a,0),drape(b,0)],dye,[(b,1),(a,1),(a,0),(b,0)])

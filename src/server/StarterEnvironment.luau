@@ -148,7 +148,16 @@ function Environment.start()
  end
  for _,x in {-23,23} do
   styled("Foundation",Vector3.new(13,1,13),Vector3.new(x,1.5,35),"Stone",true)
-  styled("House",Vector3.new(12,8,12),Vector3.new(x,6,35),"Plaster",true)
+  local house=styled("House",Vector3.new(12,8,12),Vector3.new(x,6,35),"Plaster",false)
+  house.Transparency=1
+  for _,side in {-1,1} do
+   styled("ShopWall",Vector3.new(.3,8,12),Vector3.new(x+side*5.85,6,35),"Plaster",true)
+   styled("DoorSide",Vector3.new(4,8,.35),Vector3.new(x+side*4,6,29),"Plaster",true)
+  end
+  styled("BackWall",Vector3.new(12,8,.3),Vector3.new(x,6,40.86),"Plaster",true)
+  styled("Transom",Vector3.new(4,1.4,.35),Vector3.new(x,9.3,29),"Timber",true)
+  styled("Ceiling",Vector3.new(12,.25,12),Vector3.new(x,10,35),"Timber",true)
+  require(script.Parent.VillageLife).furnish(folder,x)
   -- Deep timber gallery and slatted shutters on the two courtyard elevations.
   local inward=if x<0 then 1 else -1
   local function facade(name:string,size:Vector3,dx:number,y:number,dz:number,key:string)
@@ -170,7 +179,7 @@ function Environment.start()
    end
    facade("Rail",Vector3.new(.12,.16,3.8),6.35,5.9,dz,"Timber")
   end
-  for _,height in {3,8.7,9.85} do
+  for _,height in {8.7,9.85} do
    facade("Beam",Vector3.new(12.5,.32,.4),0,height,-6,"Timber")
   end
   for i=0,6 do
@@ -187,10 +196,10 @@ function Environment.start()
     disk("LampCap",lantern.Position+Vector3.yAxis*dy,.72,.72,.14,"Timber")
    end
   end
-  local cloth=facade("Awning",Vector3.new(5,.22,2.8),0,7.6,-7.2,"Roof")
+  local cloth=facade("Awning",Vector3.new(5,.22,2.8),0,8.35,-7.2,"Roof")
   cloth.CFrame*=CFrame.Angles(-.18,0,0)
   for i=-2,2 do
-   local flap=facade("Valance",Vector3.new(.95,.83,.11),i,6.96,-8.5,"Roof")
+   local flap=facade("Valance",Vector3.new(.95,.83,.11),i,7.75,-8.5,"Roof")
    flap.Material=Enum.Material.Fabric
    flap.Color=if inward==1 then Color3.fromRGB(165,69,46) else Color3.fromRGB(40,101,110)
   end
@@ -210,7 +219,6 @@ function Environment.start()
    end
   end
   styled("Ridge",Vector3.new(0.8,0.8,14.4),Vector3.new(x,13.4,35),"Timber",false)
-  styled("Door",Vector3.new(3,5,0.3),Vector3.new(x,4.5,28.85),"Timber",false)
   for _,dx in {-3.8,3.8} do
    styled("WindowFrame",Vector3.new(2.5,2.8,0.35),Vector3.new(x+dx,6.8,28.8),"Timber",false)
    local pane=styled("Window",Vector3.new(1.9,2.2,0.1),Vector3.new(x+dx,6.8,28.55),"Brass",false)

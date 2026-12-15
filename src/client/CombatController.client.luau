@@ -56,7 +56,7 @@ dashButton.Text="Dash [Q]"
 dashButton.Parent=gui;Theme.button(dashButton)
 dashButton.Activated:Connect(function() remote:FireServer("Utility","Q") end)
 CAS:BindActionAtPriority("AscensionDash",function(_,state)
- if Archive.isOpen() or UIS:GetFocusedTextBox() then return Enum.ContextActionResult.Pass end
+ if Archive.isOpen() or Players.LocalPlayer:GetAttribute("InsideShop") or UIS:GetFocusedTextBox() then return Enum.ContextActionResult.Pass end
  if state==Enum.UserInputState.Begin then remote:FireServer("Utility","Q") end
  return Enum.ContextActionResult.Sink
 end,false,Enum.ContextActionPriority.High.Value,Enum.KeyCode.Q)
@@ -151,7 +151,7 @@ local function refresh()
  end
 end
 UIS.InputBegan:Connect(function(input,processed)
- if processed or Archive.isOpen() or UIS:GetFocusedTextBox() then return end
+ if processed or Archive.isOpen() or Players.LocalPlayer:GetAttribute("InsideShop") or UIS:GetFocusedTextBox() then return end
  local k=input.KeyCode
  if k==Enum.KeyCode.One then slot="Melee"; remote:FireServer("Equip",slot)
  elseif k==Enum.KeyCode.Two then slot="Sword"; remote:FireServer("Equip",slot)
