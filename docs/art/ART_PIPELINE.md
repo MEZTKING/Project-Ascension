@@ -70,3 +70,8 @@ python tools/art/validate_village.py
 ```
 
 Blender 5.3.1 exported the street kit in tools/art/street.py. The project-local Python modules were needed on the development machine after the default interpreter failed to import resvg_py and zstandard. Blender warns that material.use_nodes is deprecated for 6.0. Check the packed GLB images after upgrades. No asset uploads required for local QA.
+
+## Sakura Coast seasons
+The server stamps CoastEpoch when the world opens. Clients derive their phase from that stamp and synchronized server time. New servers begin at 10 AM in spring. One real minute advances the clock an hour. Each dawn starts the next season with a two-minute blend. This is a per-server art cycle, independent of progression and calendar dates. Adjust timing in CoastCycle and its CLI tests together.
+
+SeasonPaint reads the four 256-square regions once, preserving trunk and architecture UVs. It rebuilds changed palettes in strips from immutable luminance, so successive seasons cannot accumulate colour drift. Keep the two foliage quadrants and tile quadrant of Atlas and the upper right Meadow quadrant of Tidework aligned with those regions. The purple flower swatch lies within the slate region, like the existing cedar and ceramic patches. Wisteria hangs from the eaves only in autumn. Winter is a frost palette without physical snow.

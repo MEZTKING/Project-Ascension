@@ -14,6 +14,8 @@ jobs:
           cmake --build /tmp/luau/build --target Luau.Repl.CLI Luau.Compile.CLI -j 2
       - name: Compile source
         run: find src tests -name '*.luau' -print0 | xargs -0 -n 1 /tmp/luau/build/luau-compile > /dev/null
+      - name: Coast cycle tests
+        run: /tmp/luau/build/luau tests/coast_cycle.luau
       - name: Power rules tests
         run: /tmp/luau/build/luau tests/power_rules.luau
       - name: Equipment rules tests

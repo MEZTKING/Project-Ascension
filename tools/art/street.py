@@ -21,6 +21,21 @@ def build_street(panel, beam, finish):
     beam(.79,2.77,-.17,.16,.66,.09,'glaze')
     finish('Shoji',1120)
 
+    # Hanging racemes, longest at the centre, with petals tucked under the eave.
+    for i in range(13):
+        x=(i-6)*.49
+        length=1.1+.63*cos(i*2.7)+1.2*(1-abs(x)/3)
+        z=-.21*cos(i*2.1)
+        for j in range(7):
+            t=j/7
+            radius=.22*(1-.65*t)
+            a=i+j*2.4
+            cx=x+.13*sin(a)
+            cy=-length*t
+            cz=z+.14*cos(a)
+            lathe(cx,cy,cz,[(0,-radius*1.35),(radius,0),(0,.19)],'violet',4)
+    finish('Wisteria',1130)
+
     # Tile ends, graduated ridge and sweeping eave brackets.
     for s in (-1,1):
         for i in range(25):

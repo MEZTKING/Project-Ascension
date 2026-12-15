@@ -1,4 +1,7 @@
 # Changelog
+## v0.5.0-dev — Sakura Coast
+- Added a shared per-server clock, four seasonal palettes and independent Ember Isle nights. Autumn blends Moonlit Tide foliage and wisteria with warm lanterns.
+- Added two flowering trees, a Blender wisteria mesh, atlas tone mapping, automated clock checks and Studio previews.
 ## v0.4.13-dev — Living Village
 - Added three canal crossings, two market stalls, roof ornaments, sliding screens, citrus, ceramics, bamboo, sedge, fishing skiffs and breaking foam to Verdant.
 - Yuzu and Sora walk the market and offer contextual advice. Local captions share the Archive styling. First-person views keep the narrow lanes and shops visible.

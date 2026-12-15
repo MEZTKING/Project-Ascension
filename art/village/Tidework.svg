@@ -102,4 +102,9 @@
  <path fill="#f37048" d="M32 0H64V28L45 37L32 32Z"/>
  <path fill="#ffd974" d="M4 23L14 12L9 22ZM41 24L52 11L48 21Z"/>
 </g>
+<g transform="translate(192 448)">
+ <rect width="64" height="64" fill="#9463cf"/>
+ <path fill="#d8aeff" d="M0 0H64V40L44 32L40 53L32 36L12 48L19 30L0 39Z"/>
+ <path fill="#f3d9ff" d="M4 28L8 4L20 13L46 4L39 26L26 22L17 28Z"/>
+</g>
 </svg>

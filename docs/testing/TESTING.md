@@ -1,3 +1,20 @@
+# Studio checks for v0.5.0-dev
+
+Local PaletteQA with temporary profiles and iPhone 6 Plus simulation. Both server specs, shop and bridge checks, and shoreline smoke passed. Use the client command bar during Play to set Lighting's PreviewCoastSeconds attribute. Clear it with nil to resume the live clock. The preview is Studio-only.
+
+| Seconds | Capture |
+|---|---|
+| 0 | [Sakura Coast](screens/SakuraCoast.jpg) and [spring bridge](screens/SpringBridge.jpg) |
+| 720 | [Ember Isle](screens/EmberBridge.jpg) and [combat gate](screens/NightGate.jpg) |
+| 1440 | [Summer](screens/SummerCoast.jpg) |
+| 2880 | [Moonlit Tide autumn](screens/AutumnBridge.jpg) |
+| 3600 | [Autumn at night](screens/AutumnNight.jpg) |
+| 4320 | [Winter](screens/FrostCoast.jpg) |
+
+Staged scenery views hide combat controls. The gate view shows the HUD. Mesh tint alone initially left pink crowns in summer and winter. Retested with direct UV region updates and softened lanterns. The first wisteria export exceeded the triangle budget. Simplified petals passed with the same cap. Studio restored the scripted camera after inspection.
+
+A 60-frame sample during simulated autumn dawn at the gate measured 60 FPS while focused. A background nighttime sample measured 15 FPS. Both reported 50 draws and 49,018 triangles. These short desktop measurements do not establish device performance. Used time overrides to cover the full cycle, with automatic progression checked around dawn. Physical hardware, multiplayer and a continuous 96-minute session remain untested.
+
 # Studio checks for v0.4.13-dev
 
 Local disposable QA builds with temporary profiles and iPhone 6 Plus simulation. Enable RunSmoke before Play. InventorySpec, ProfileValidatorSpec, shoreline, doorway and all three bridge checks passed. The first crossings intersected decorative boulders. Moved those clusters and added clearance assertions. The initial ray test also mistook the center shrine step at Z 54 for missing bridge support. It now checks that exact landing.

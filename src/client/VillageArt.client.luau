@@ -1,5 +1,6 @@
 --!strict
 -- Build each decorative mesh once. Never modify server collision or query geometry.
+local paintCycle=require(script.Parent:WaitForChild("SeasonPaint"))
 local assets = game:GetService("AssetService")
 local encoding = game:GetService("EncodingService")
 local data = script.Parent:WaitForChild("VillageData")
@@ -62,6 +63,7 @@ local function coast(geometry: any)
  local size=Vector2.new(512,512)
  local paint=assert(assets:CreateEditableImage({Size=size}),"Tidework memory budget")
  paint:WritePixelsBuffer(Vector2.zero,size,unpackAsset("Tidework"))
+ task.spawn(paintCycle.ground,paint)
  local kit={}
  for _,name in {"Sea","Meadow","Karst","Bluff","Strand","TeaHouse","Weaver"} do
   kit[name]=build(name,geometry[name],paint)
@@ -110,7 +112,7 @@ local function coast(geometry: any)
  village.ChildAdded:Connect(install)
  for _,source in village:GetChildren() do install(source) end
  print("[Village] Tidework ready")
- for _,name in {"Shoji","Crown","Citrus","Ceramics","Bridge","Bamboo","Sedge","Skiff","Wake"} do
+ for _,name in {"Shoji","Crown","Citrus","Ceramics","Bridge","Bamboo","Sedge","Skiff","Wake","Wisteria"} do
   kit[name]=build(name,geometry[name],paint)
  end
  require(script.Parent:WaitForChild("LivingStreet")).install(village,mount)
@@ -122,6 +124,7 @@ local function start()
  local size=Vector2.new(512,512)
  local image=assert(assets:CreateEditableImage({Size=size}),"Texture memory budget")
  image:WritePixelsBuffer(Vector2.zero,size,pixels)
+ task.spawn(paintCycle.trees,image)
  local library={}
  for _,name in {"Pine","Cherry","Tile"} do
   library[name]=build(name,geometry[name],image)

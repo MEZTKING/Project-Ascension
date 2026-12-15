@@ -234,7 +234,7 @@ function Environment.start()
   tree.Name="GroveTree"
   tree:SetAttribute("Root",CFrame.new(origin)*CFrame.Angles(0,yaw,0))
   tree:SetAttribute("Scale",scale)
-  tree:SetAttribute("Species",if (z>53 and math.abs(x)<20) or x==-48 or x==36 then "Cherry" else "Pine")
+  tree:SetAttribute("Species",if (z>53 and math.abs(x)<20) or x==-48 or x==36 or x==-33 or x==32 then "Cherry" else "Pine")
   tree.Parent=folder
   local function limb(a:Vector3,b:Vector3,w:number)
    local branch=styled("Bark",Vector3.new(w,w,(b-a).Magnitude),origin+(a+b)/2,"Timber",false)
@@ -269,6 +269,8 @@ function Environment.start()
  for _,spot in {{-61,-54,1.6},{-48,-47,.86},{-32,-64,1.15},{36,-51,1.45},{50,-58,1},{64,-34,1.7},{-55,4,1.45},{49,9,1.2},{-41,54,1.6},{-30,65,1},{35,63,1.7},{53,49,.92},{-13,61,1.35},{15,57,1.05}} do
   pine(spot[1],spot[2],spot[3])
  end
+ pine(-33,23,1.08)
+ pine(32,26,.94)
  -- Garden channel and crossing collision stay available without editable meshes.
  local channel=part("Canal",Vector3.new(72,.14,6.6),Vector3.new(0,1.12,48),Color3.fromRGB(54,149,154),Enum.Material.Glass,false)
  channel.Reflectance=.22

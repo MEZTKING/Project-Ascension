@@ -19,7 +19,7 @@ for name,m in models.items():
     for tri in m["triangles"]:
         assert len(tri)==6 and all(1<=i<=len(m["vertices"]) for i in tri[:3]), name
         assert all(1<=i<=len(m["uv"]) for i in tri[3:]), name
-street={"Bamboo","Bridge","Ceramics","Citrus","Crown","Sedge","Shoji","Skiff","Wake"}
+street={"Wisteria","Bamboo","Bridge","Ceramics","Citrus","Crown","Sedge","Shoji","Skiff","Wake"}
 assert street<=models.keys()
 assert sum(len(models[n]["triangles"]) for n in street)<10000
 assert max(abs(x) for x,y,z in models["Shoji"]["vertices"])<=1.01

@@ -27,6 +27,11 @@ function Street.install(village:Instance,mount:Mount)
  for _,s in {-1,1} do
   local x=s*23
   place("Crown",x,9.94,35)
+  for _,side in {-1,1} do
+   local flowers=place("Wisteria",x+side*4.68,9.75,27.56)
+   flowers.Transparency=1
+   flowers.CastShadow=false
+  end
   place(if s<0 then "Citrus" else "Ceramics",s*21,1,16)
   for _,side in {-1,1} do
    local part=place("Shoji",x+side,2,28.19)
