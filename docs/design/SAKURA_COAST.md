@@ -36,8 +36,14 @@ At Z 48, three crossings span the garden channel. The centre crossing leads to t
 
 ![Spring water lilies beside the shrine crossing](../testing/screens/CanalSpring.jpg)
 
+## East Cape
+
+From the training ground, walk east toward increasing X at Z 0. Four beacons mark the upper and lower landings. Follow the rope rails from X 83 to 98.6 and continue to the sand at X 104. You can climb back without jumping. The shore beyond the sand has no swimming system.
+
+[Blender mesh preview](../testing/screens/TideSteps.png) · [Background traversal checks](../testing/TESTING.md)
+
 ## Development boundaries
 
-The next terrain work is the transition from the flat training ground to the beach. Preserve combat ranges, safe spawn, walkable shop thresholds and server shoreline support. Before expanding, inspect the route on physical mobile hardware, check texture allocation and multiplayer synchronization, and run a continuous cycle. Winter currently changes colours only. Original ambient recordings and higher-detail buildings remain open.
+The next terrain work is the connecting trail and the remaining abrupt coastal edges. Preserve combat ranges, safe spawn, walkable shop thresholds and server shoreline support. Before expanding, inspect the route on physical mobile hardware, check texture allocation and multiplayer synchronization, and run a continuous cycle. Winter currently changes colours only. Original ambient recordings and higher-detail buildings remain open.
 
 [Art build instructions](../art/ART_PIPELINE.md) · [Studio evidence](../testing/TESTING.md) · [Known issues](../../KNOWN_ISSUES.md)

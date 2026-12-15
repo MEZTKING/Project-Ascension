@@ -80,3 +80,12 @@ SeasonPaint reads the four 256-square regions once, preserving trunk and archite
 Run the Living Village build commands above. tools/art/coast.py imports tools/art/riverbank.py during the Blender build. The Riverbank origin is (0, 1, 48) in Studio. Its 4,129 triangles cover both sides of the canal. Each of the nine WaterLily instances shares one 72-triangle mesh. Both sample Tidework. The seasonal grass region colours the moss and lily pads.
 
 Keep bank geometry at least 4.39 studs from the crossing centrelines at X −22, 0 and 22. The validator checks triangle spans, height, depth and mesh budgets. Check art at rail height and from the path. Review the [fallback test](../testing/TESTING.md) after changing the load order.
+
+## East Cape, v0.5.2-dev
+Use the existing village export and packing commands. The cape module builds TideSteps with 2,084 triangles, sharing the Tidework atlas. Its local origin maps to (83, 1, 0). Each tread advances 1.2 studs east and drops 0.45 studs. The bevel crown sits 0.025 studs above server support. Keep the two staggered slab centres aligned with each step. Validation checks both sides and the triangle cap. The mesh loads after the market and riverbank.
+
+Render the isolated mesh without opening a Blender window. This writes docs/testing/screens/TideSteps.png and leaves Verdant.blend unchanged.
+
+```powershell
+& D:\Blender\blender.exe -b "$PWD/art/village/Verdant.blend" -t 3 --python-exit-code 1 -P "$PWD/tools/art/preview_cape.py"
+```

@@ -37,8 +37,19 @@ function Environment.start()
     block.CFrame=turn*CFrame.new(x,y,-z)*CFrame.Angles(0,rng:NextNumber(-.16,.16),0)
     return block
    end
-   shore("Cliff",Vector3.new(21,13,28),-6,radius-8,"Stone")
-   shore("Turf",Vector3.new(20,1,24),.4,radius-8,"Grass")
+   local cliff=shore("Cliff",Vector3.new(21,13,28),-6,radius-8,"Stone")
+   local turf=shore("Turf",Vector3.new(20,1,24),.4,radius-8,"Grass")
+   -- Reserve the east stair corridor without changing the seeded coastline elsewhere.
+   if edge==3 and math.abs(i)<=1 then
+    local depth=if i==0 then 20 else 30
+    local width=if i==0 then 10 else 20
+    local center=if i==0 then 73 else 85
+    for _,block in {cliff,turf} do
+     block.Size=Vector3.new(width,block.Size.Y,depth)
+     block.CFrame=turn*CFrame.new(x,block.Position.Y,-center)
+     block:SetAttribute("Cape",true)
+    end
+   end
    local beach=shore("Beach",Vector3.new(22,4,22),-7,radius+6,"Path")
    beach.Material=Enum.Material.Sand
    beach.CanCollide=false
@@ -67,6 +78,28 @@ function Environment.start()
      end
     end
    end
+  end
+ end
+ -- Aligned to tools/art/cape.py. Collision stays live without the optional mesh.
+ for i=0,12 do
+  local surface=1-(i+1)*.45
+  local step=styled("CapeStep",Vector3.new(1.2,.65,8),Vector3.new(83.6+i*1.2,surface-.325,0),"Stone",true)
+  if i==0 then step:SetAttribute("CapeOrigin",CFrame.new(83,1,0)) end
+ end
+ for _,side in {-1,1} do
+  local rail=styled("CapeRail",Vector3.new(16.55,1.9,.26),Vector3.new(90.8,-1.2,side*3.86),"Timber",true)
+  rail.CFrame*=CFrame.Angles(0,0,-math.atan(.45/1.2))
+  for _,x in {81.5,101} do
+   local ground=if x==81.5 then 1 else -4.95
+   local post=Vector3.new(x,ground+1.6,side*3.85)
+   styled("CapeBeacon",Vector3.new(.42,3.2,.42),post,"Timber",false)
+   local lamp=part("Amber",Vector3.new(.94,1.14,.94),post+Vector3.yAxis*1.92,Color3.fromRGB(255,172,78),Enum.Material.Neon,false)
+   styled("BeaconCap",Vector3.new(1.24,.23,1.24),post+Vector3.yAxis*2.6,"Roof",false)
+   local light=Instance.new("PointLight")
+   light.Brightness=.6
+   light.Range=10
+   light.Color=lamp.Color
+   light.Parent=lamp
   end
  end
  -- Support the full painted sand shelf even where the old rectangular beach ends.

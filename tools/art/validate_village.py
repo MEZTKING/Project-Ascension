@@ -19,6 +19,12 @@ for name,m in models.items():
     for tri in m["triangles"]:
         assert len(tri)==6 and all(1<=i<=len(m["vertices"]) for i in tri[:3]), name
         assert all(1<=i<=len(m["uv"]) for i in tri[3:]), name
+cape=models["TideSteps"]
+assert len(cape["triangles"])<2200
+# Top face centres of the two slabs on each server step.
+for i in range(13):
+    tops=[p for p in cape["vertices"] if abs(p[0]-(i+.5)*1.2)<.001 and abs(p[1]+(i+1)*.45-.025)<.001]
+    assert len(tops)>=2 and min(p[2] for p in tops)<0<max(p[2] for p in tops)
 street={"Wisteria","Bamboo","Bridge","Ceramics","Citrus","Crown","Sedge","Shoji","Skiff","Wake"}
 assert street<=models.keys()
 assert sum(len(models[n]["triangles"]) for n in street)<10000

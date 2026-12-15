@@ -1,3 +1,12 @@
+# Studio checks for v0.5.2-dev
+
+EastCapeQA was launched with a hidden-window request. The Roblox updater relaunched Studio. The QA window was minimized without activation and tests ran through MCP. The Assistant plugin reported a version change and recommended restarting Studio. Commands still completed. No foreground activation or mouse and keyboard simulation was used. The minimized phone simulator showed HUD over a blank world. Do not use this run as visual or performance evidence.
+
+- With RunSmoke enabled and temporary profiles, both specs, safe spawn, shops, bridges, shoreline and 45 new east cape samples passed. Sample Z −3, 0 and 3 from the top landing to the sand and check each height difference is below 0.51. All thirteen step centres on each lane must hit the expected CapeStep surface.
+- Initially the stairs began at X 89. Shifted the route six studs inland to widen the lower landing. In Play, set Humanoid.AutoJumpEnabled to false and position the character at (79, 4, Z). Use Humanoid.MoveTo to (104, −4.95, Z) and back to (79, 1, Z). All six MoveToFinished events returned true on the revised layout at Z −2.4, 0 and 2.4. The client mesh was noncolliding and nonqueryable.
+- In the disposable QA copy only, replace the TideSteps build result with false and a diagnostic string. Native steps stayed visible, Riverbank loaded and both centre walks passed. Restored source, stopped Play and cleared the smoke attribute.
+- [Isolated Blender render](screens/TideSteps.png) revealed repeating strokes and open joints in the first version. Reworked slab UVs, recessed the core, adjusted framing and rerendered. Check in-place appearance across seasons in a future visible session.
+
 # Studio checks for v0.5.1-dev
 
 2026-12-15, local BankQA and CrossingBanks builds with temporary profiles and iPhone 6 Plus simulation. Use RunSmoke on the StudioSmoke script before Play. Verify both specs and the smoke pass in Output. The validator checks the complete span of every riverbank triangle against all three crossing corridors.

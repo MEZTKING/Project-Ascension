@@ -1,4 +1,7 @@
 # Changelog
+## v0.5.2-dev — East Cape
+- Cut a walkable descent through the east cliff with thirteen slate steps, rope rails and four amber beacons. Retained native support if the decorative mesh cannot load.
+- Added mesh validation, server surface checks and a headless Blender preview. See [Studio results](docs/testing/TESTING.md).
 ## v0.5.1-dev — Shrine channel
 - Sculpted the riverbanks, added nine lily patches, joined handrail sections and moved bamboo away from the water.
 - Isolated the optional river mesh allocation from the market and kept native banks on failure.

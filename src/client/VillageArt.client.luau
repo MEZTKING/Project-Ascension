@@ -98,7 +98,8 @@ local function coast(geometry: any)
   elseif name=="Beach" or name=="Surf" then
    source.LocalTransparencyModifier=1
   elseif name=="Cliff" then
-   mount(source,"Bluff",source.CFrame*CFrame.new(0,-5,0),Vector3.new(34,11.78,39))
+   local size=if source:GetAttribute("Cape") then Vector3.new(source.Size.X*.92,11.78,source.Size.Z*.96) else Vector3.new(34,11.78,39)
+   mount(source,"Bluff",source.CFrame*CFrame.new(0,-5,0),size)
   elseif name=="Outcrop" then
    mount(source,"Bluff",source.CFrame*CFrame.new(0,-source.Size.Y*.5,0),source.Size*1.14)
    source.LocalTransparencyModifier=1
@@ -122,6 +123,18 @@ local function coast(geometry: any)
  end)
  if not riverReady then warn("[Village] Native banks retained",reason) end
  require(script.Parent:WaitForChild("LivingStreet")).install(village,mount,riverReady)
+ -- Build optional steps last. Leave native collision visible if allocation fails.
+ local capeReady,cape=pcall(build,"TideSteps",geometry.TideSteps,paint)
+ if not capeReady then warn("[Village] Native cape steps retained",cape) return end
+ kit.TideSteps=cape
+ local function dressSteps(source:Instance)
+  if not source:IsA("BasePart") or (source.Name~="CapeStep" and source.Name~="CapeRail") then return end
+  local origin=source:GetAttribute("CapeOrigin")
+  if origin then mount(source,"TideSteps",origin,Vector3.one) end
+  source.LocalTransparencyModifier=1
+ end
+ village.ChildAdded:Connect(dressSteps)
+ for _,source in village:GetChildren() do dressSteps(source) end
 end
 
 local function start()

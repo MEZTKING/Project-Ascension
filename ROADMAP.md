@@ -1,8 +1,8 @@
 # Roadmap
 
-Current development build is v0.5.1-dev. The [Sakura Coast guide](docs/design/SAKURA_COAST.md) covers the market, shops, seasonal clock and shrine crossings. The world milestone remains open.
+Current development build is v0.5.2-dev. The [Sakura Coast guide](docs/design/SAKURA_COAST.md) covers the market, shops, seasonal clock and shrine crossings. The world milestone remains open.
 
-1. Continue terrain work from the shrine banks to the beach, preserving the combat floor and collision checks.
+1. Review the East Cape landing in a rendered Studio viewport. Connect the village path to the descent and check the remaining shoreline transitions.
 2. Refine the tea house, foliage silhouettes and material scale using matching Studio camera angles across seasons.
 3. Validate low-memory behaviour, physical phone controls, multiplayer isolation, persistence and a full seasonal cycle. See [test evidence](docs/testing/TESTING.md).
 

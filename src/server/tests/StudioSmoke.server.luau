@@ -62,6 +62,17 @@ for _,x in {-22,0,22} do
   end
  end
 end
+for _,z in {-3,0,3} do
+ local previous=1
+ for i=-1,13 do
+  local hit=workspace:Raycast(Vector3.new(83.6+i*1.2,6,z),-Vector3.yAxis*14,params)
+  assert(hit and math.abs(hit.Position.Y-previous)<.51,"East coast gap at "..i)
+  if i>=0 and i<=12 then
+   assert(hit.Instance.Name=="CapeStep" and math.abs(hit.Position.Y-(1-(i+1)*.45))<.01,"Cape surface mismatch")
+  end
+  previous=hit.Position.Y
+ end
+end
 for i=0,383 do
  local a = i*math.pi/192
  local direction = Vector3.new(math.cos(a),0,math.sin(a))
