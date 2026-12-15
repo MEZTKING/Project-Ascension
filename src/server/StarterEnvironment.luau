@@ -269,6 +269,44 @@ function Environment.start()
  for _,spot in {{-61,-54,1.6},{-48,-47,.86},{-32,-64,1.15},{36,-51,1.45},{50,-58,1},{64,-34,1.7},{-55,4,1.45},{49,9,1.2},{-41,54,1.6},{-30,65,1},{35,63,1.7},{53,49,.92},{-13,61,1.35},{15,57,1.05}} do
   pine(spot[1],spot[2],spot[3])
  end
+ -- Garden channel and crossing collision stay available without editable meshes.
+ local channel=part("Canal",Vector3.new(72,.14,6.6),Vector3.new(0,1.12,48),Color3.fromRGB(54,149,154),Enum.Material.Glass,false)
+ channel.Reflectance=.22
+ channel.CastShadow=false
+ for _,s in {-1,1} do
+  for i=-6,6 do
+   local stone=styled("Bank",Vector3.new(5.5,.44,.84),Vector3.new(i*5.5,1.18,48+s*3.65),"Stone",i%4~=0)
+   if i%4==0 then stone.Transparency=1 end
+  end
+  for _,dx in {-3.87,3.87} do
+   local lantern=part("MarketLight",Vector3.new(.78,1.15,.78),Vector3.new(s*21+dx,5.49,18.48),Color3.fromRGB(255,163,76),Enum.Material.Neon,false)
+   local glow=Instance.new("PointLight")
+   glow.Color=Color3.fromRGB(255,177,99)
+   glow.Range=6
+   glow.Brightness=.38
+   glow.Parent=lantern
+   for _,dy in {-.61,.61} do
+    styled("LampCap",Vector3.new(.86,.1,.86),lantern.Position+Vector3.yAxis*dy,"Roof",false)
+   end
+   for i=-1,1 do
+    styled("LampRing",Vector3.new(.8,.05,.8),lantern.Position+Vector3.yAxis*(i*.29),"Timber",false)
+   end
+  end
+  styled("MarketCounter",Vector3.new(7.78,2.58,1.42),Vector3.new(s*21,2.29,17),"Timber",true)
+  styled("MarketShade",Vector3.new(8.7,.22,4.2),Vector3.new(s*21,7.36,16),"Roof",true)
+  for _,dx in {-4,4} do
+   styled("MarketPost",Vector3.new(.23,6,.23),Vector3.new(s*21+dx,4,14.4),"Timber",false)
+  end
+ end
+ for _,x in {-22,0,22} do
+  for i=-6,6 do
+   local y=1.18+.88*(1-(i/6)^2)
+   styled("BridgeDeck",Vector3.new(8,.23,1),Vector3.new(x,y-.13,48+i),"Timber",true)
+  end
+  for _,s in {-1,1} do
+   styled("BridgeRail",Vector3.new(.23,1.92,12),Vector3.new(x+s*3.86,2.49,48),"Timber",true)
+  end
+ end
  -- A few windblown petals gather along the shrine walk.
  local petalRng=Random.new(154)
  for i=1,54 do
@@ -281,7 +319,7 @@ function Environment.start()
  end
  -- Cluster detail around landmarks so sight lines stay open across the arena.
  for _,side in {-1,1} do
-  for _,site in {{19,12,5},{34,-31,10},{56,-42,14},{20,50,8},{9,67,6},{48,24,9}} do
+  for _,site in {{21,10,4},{34,-31,10},{56,-42,14},{37,48,7},{9,67,6},{48,24,9}} do
    local center=Vector3.new(side*site[1],1,site[2])
    local r=site[3]
    local bed=disk("Moss",center,r*2.7,r*1.6,.09,"Leaf")

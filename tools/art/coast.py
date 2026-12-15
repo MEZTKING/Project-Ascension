@@ -3,7 +3,7 @@ from math import sin, cos, tau
 from random import Random
 
 def make_coast(verts, faces, uvs, finish):
-    regions = dict(foam=(0,.47,.25,.03),lagoon=(.25,.47,.25,.03),sea=(0,0,.5,.467),grass=(.5,0,.5,.5),slate=(0,.5,.5,.5),
+    regions = dict(mikan=(.25,.875,.0625,.125),peach=(.3125,.875,.0625,.125),indigo=(.88,.76,.105,.065),cedar=(.125,.875,.125,.125),lacquer=(.755,.76,.11,.06),glaze=(0,.875,.125,.125),foam=(0,.47,.25,.03),lagoon=(.25,.47,.25,.03),sea=(0,0,.5,.467),grass=(.5,0,.5,.5),slate=(0,.5,.5,.5),
                    wood=(.5,.5,.25,.5),paper=(.75,.5,.25,.25),
                    red=(.75,.75,.125,.25),blue=(.875,.75,.125,.25))
     def panel(points, paint, coords=((0,1),(1,1),(1,0),(0,0))):
@@ -67,6 +67,14 @@ def make_coast(verts, faces, uvs, finish):
             panel([rim(-1,i+1),rim(-1,i),(0,1.04,0)],'grass',[(0,1),(1,1),(.5,0)])
         finish(name,1060 if name=='Karst' else 1063)
 
+    for i in range(192):
+        if i%7 in (0,1): continue
+        def curl(k,off):
+            x,y,z=beach(k,4)
+            return (x*(1+off),y+.12,z*(1+off))
+        panel([curl(i,0),curl(i+1,0),curl(i+1,-.002),curl(i,-.008-.004*sin(i))],'foam')
+    finish('Wake',1500)
+
     # Shopfront faces local -Z. Individual timbers, lattices, curved split curtains.
     def beam(x,y,z,w,h,d,paint='wood'):
         l,r=x-w/2,x+w/2
@@ -80,6 +88,8 @@ def make_coast(verts, faces, uvs, finish):
         panel(top[::-1],paint)
         panel(bottom,paint)
 
+    from street import build_street
+    build_street(panel,beam,finish)
     for name,dye in [('TeaHouse','red'),('Weaver','blue')]:
         # Clear central aisle. Origin at the facade center, floor at -4.
         for sign in (-1,1):
@@ -108,6 +118,12 @@ def make_coast(verts, faces, uvs, finish):
                     h=.64+.17*((i+row)%3)
                     beam(x,-3.64+row*1.77+h/2,11,.83,h,.83,('blue','paper','red')[(row+i)%3])
                     beam(x,-3.61+row*1.77+h,11,.87,.09,.87)
+        # Framed silk wall hanging and exposed ceiling joists.
+        beam(0,.35,11.44,2.4,5.25,.11,dye)
+        for y in (-2.28,3):
+            beam(0,y,11.36,2.86,.13,.22)
+        for x in (-5,-2.5,0,2.5,5):
+            beam(x,3.69,6,.24,.31,11.8)
         beam(0,-1.61,7.15,9.3,.24,1.48)
         for x in (-4,4):
             beam(x,-2.8,7.15,.42,2.4,1.14)

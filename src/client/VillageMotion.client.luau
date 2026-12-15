@@ -62,14 +62,25 @@ local previousMode: Enum.CameraMode? = nil
 local function updateRoom()
  local root=player.Character and player.Character:FindFirstChild("HumanoidRootPart")
  local indoors=false
+ local inLane=false
  if root and root:IsA("BasePart") then
   local pos=root.Position
+  inLane=math.abs(math.abs(pos.X)-22)<7.8 and pos.Z>18 and pos.Z<=28.3 and pos.Y<9
   indoors=math.abs(math.abs(pos.X)-23)<5.9 and pos.Z>28.3 and pos.Z<41 and pos.Y<10
  end
+ -- Hide only our local silhouette when the shop camera is inside the avatar.
+ local closeView=indoors or inLane
+ local aura=player.Character and player.Character:FindFirstChild("AscensionAura")
+ if aura and aura:IsA("Highlight") and aura.Enabled==closeView then aura.Enabled=not closeView end
  talk.Visible=indoors and nearby~=nil and not Archive.isOpen()
  if not talk.Visible and followUp then reset() end
- if indoors==(previousMode~=nil) then return end
- if indoors then
+ if player:GetAttribute("InsideShop")~=indoors then
+  player:SetAttribute("InsideShop",indoors)
+  local combat=player.PlayerGui:FindFirstChild("AscensionCombat")
+  if combat and combat:IsA("ScreenGui") then combat.Enabled=not indoors end
+ end
+ if closeView==(previousMode~=nil) then return end
+ if closeView then
   local camera=workspace.CurrentCamera
   distance=if camera then (camera.Focus.Position-camera.CFrame.Position).Magnitude else 0
   previousMode=player.CameraMode
@@ -83,9 +94,6 @@ local function updateRoom()
   end
   previousMode=nil
  end
- player:SetAttribute("InsideShop",indoors)
- local combat=player.PlayerGui:FindFirstChild("AscensionCombat")
- if combat and combat:IsA("ScreenGui") then combat.Enabled=not indoors end
 end
 local function remember(obj:Instance)
  if not obj:IsA("MeshPart") or not obj.Parent or obj.Parent.Name~="GroveTree" then return end

@@ -1,3 +1,13 @@
+# Studio checks for v0.4.13-dev
+
+Local disposable QA builds with temporary profiles and iPhone 6 Plus simulation. Enable RunSmoke before Play. InventorySpec, ProfileValidatorSpec, shoreline, doorway and all three bridge checks passed. The first crossings intersected decorative boulders. Moved those clusters and added clearance assertions. The initial ray test also mistook the center shrine step at Z 54 for missing bridge support. It now checks that exact landing.
+
+- Spawn, select Power and tap Reinforcement. The highlight was visible. Walk through both shop approaches at X ±23. Humanoid MoveTo reached Z 32 with movement controls temporarily disabled to isolate input. The first-person outline initially covered the counter. After correction the aura hid locally while Reinforced stayed true. Exit restores the effect outside the first-person zone.
+- Place the local character four studs in front of each stationary villager, trigger E and inspect the five-second caption. Earlier speech bubbles overlapped the HUD. Both captions fit after moving them below combat controls. Rechecked transitions from the shop to the street and plaza. Combat returned in the lane and Classic camera returned at spawn.
+- With ReducedEffects set on the local test player, sampled bamboo and Yuzu were still and blossoms hidden. Both moved again when cleared. Wind and water sources loaded. Mix quality unverified.
+- Focused Studio samples over 60 rendered frames measured about 60 FPS. Spawn reported 73,479 triangles and 55 draws, the staged shrine view 36,629 and 32. A background sample measured 15 FPS. These are desktop simulator observations. Physical mobile frame time, multiplayer, remote loading, portrait layout and long sessions remain open.
+- [Touch controls](screens/controls13.jpg) · [Yuzu](screens/YuzuCaption.jpg) · [Bridge](screens/BridgeWalk.jpg) · [Skiffs](screens/FishingFleet.jpg). Scenery captures used staged cameras with combat hidden.
+
 # Studio checks for v0.4.12-dev
 
 Local AscensionQA with temporary profiles and iPhone 6 Plus simulation. For reproduction enable RunSmoke and append five calls to Progress.kill(player) to StudioSmoke in a disposable copy. Remove after testing. No live combat or saved data in this fixture.

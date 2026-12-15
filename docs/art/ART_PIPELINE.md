@@ -55,3 +55,18 @@ Detailed procedural sword with tapered point, fuller, grip bands and pommel; ste
 
 ## v0.4.5-dev
 Shared UI theme applied to combat, inventory, progression and build menus. Combat layout ordered and cooldowns visually dimmed. Eight original vector icon drafts exported to transparent PNG through CairoSVG in CI. Icon uploads and in-game image integration pending. v0.4.4 CI passed run 49313351585. Latest runtime unverified.
+
+## Living Village, v0.4.13-dev
+
+Edit the vector brush shapes in art/village/Tidework.svg. These are authored vector fills and curves. The atlas shares the wave-and-sun motif across indigo and vermilion textiles. The lower slate area reserves separate patches for glazed ridge tiles, cedar, citrus and peach. Keep UV margins when adjusting regions in tools/art/coast.py.
+
+From the repository root with Pillow, zstandard and resvg-py available, regenerate the atlas and Blender exports, then repack for Studio.
+
+```powershell
+python -c "import resvg_py,pathlib; p=pathlib.Path('art/village/Tidework.svg');p.with_suffix('.png').write_bytes(resvg_py.svg_to_bytes(svg_path=str(p)))"
+& D:\Blender\blender.exe -b --factory-startup --python-exit-code 1 -P "$PWD/tools/art/village_blender.py"
+python tools/art/pack_village.py
+python tools/art/validate_village.py
+```
+
+Blender 5.3.1 exported the street kit in tools/art/street.py. The project-local Python modules were needed on the development machine after the default interpreter failed to import resvg_py and zstandard. Blender warns that material.use_nodes is deprecated for 6.0. Check the packed GLB images after upgrades. No asset uploads required for local QA.

@@ -1,4 +1,9 @@
 # Changelog
+## v0.4.13-dev — Living Village
+- Added three canal crossings, two market stalls, roof ornaments, sliding screens, citrus, ceramics, bamboo, sedge, fishing skiffs and breaking foam to Verdant.
+- Yuzu and Sora walk the market and offer contextual advice. Local captions share the Archive styling. First-person views keep the narrow lanes and shops visible.
+- Added moving blossoms, water highlights, warmer afternoon light, ambient wind and water layers. Reduced Effects holds new scenery still and doors open.
+- Added bridge clearance and support tests. Fixed rock intersections and first-person aura occlusion.
 ## v0.4.12-dev
 - Koharu offers training reward collection and a Powers shortcut. Ren opens Equipment without charging Gold.
 - Equipment shows the balance, newest gear and roll shortfall. Full bags and insufficient funds disable rolls. Opening the archive releases the first-person cursor.

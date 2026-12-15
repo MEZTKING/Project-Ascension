@@ -1,7 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512">
 <title>Tidework — Verdant coastal materials</title>
 <defs>
- <g id="breaker">
+ <pattern id="tides" width="32" height="24" patternUnits="userSpaceOnUse">
+ <path fill="none" stroke="#ffe8ac" stroke-width="1.55" d="M0 12Q16 -9 32 12M4 13Q16 -2 28 13M10 13Q16 6 22 13M-16 24Q0 3 16 24Q32 3 48 24M-12 25Q0 10 12 25M20 25Q32 10 44 25"/>
+</pattern>
+<g id="breaker">
   <path fill="#409fa7" d="M0 19Q20 9 46 12T94 8L81 14Q118 8 147 16Q124 15 104 21L57 23L67 19Q38 24 0 19"/>
   <path fill="#63c7c1" d="M6 17Q35 10 54 15L38 15L84 17L45 20L51 17Z"/>
   <path fill="#d2f3dd" d="M17 16Q33 13 43 15L36 16L52 17ZM65 15L78 13L86 14L75 14ZM93 14L124 11L110 14Z"/>
@@ -71,5 +74,32 @@
  <rect x="192" y="128" width="64" height="128" fill="#214457"/>
  <path fill="#ffcf83" d="M128 230H256V233H128ZM128 238H256V240H128Z"/>
  <path opacity=".13" fill="#fffadc" d="M132 128H159L142 197L154 256H137ZM201 128H217L209 189L212 256H201Z"/>
+</g>
+<rect x="387" y="431" width="122" height="47" fill="url(#tides)" opacity=".75"/>
+<!-- split sun over the tide on both shop curtains -->
+<g fill="#ffdb8d">
+ <path id="dawn" d="M401 427A15 15 0 0 1 431 427H418L425 414L414 427ZM396 430H437L414 433Z"/>
+ <use href="#dawn" x="64"/>
+</g>
+<path fill="none" stroke="#e29a60" stroke-width="1.7" d="M278 263Q271 331 281 351T281 443L277 500M319 263Q300 354 317 377T322 504M354 270Q367 298 357 380T356 498"/>
+<path fill="#bac3ae" d="M61 395L105 361L95 377L138 370L119 380L141 382L77 389ZM170 445L243 419L217 434L228 436L184 450Z"/>
+<!-- ink-glazed roof caps -->
+<g transform="translate(0 448)">
+ <rect width="64" height="64" fill="#24354a"/>
+ <path fill="#425e71" d="M2 0H63V51L50 58L11 55L4 45Z"/>
+ <path fill="#73929b" d="M9 0H23L14 27L13 12L9 42ZM5 43Q29 62 61 48L52 55L16 53Z"/>
+ <path fill="#30465d" d="M45 0H60V45L48 51L54 37L43 44Z"/>
+</g>
+<g transform="translate(64 448)">
+ <rect width="64" height="64" fill="#844533"/>
+ <path fill="#a96241" d="M1 4L58 2L22 7L60 8L47 10L63 12V44L25 40L11 42L49 47H1Z"/>
+ <path fill="#663833" d="M0 16L36 18Q44 13 51 18L64 17L52 20Q43 17 38 20ZM60 24Q35 31 19 25L3 28L24 27Q35 32 60 24ZM0 56L39 53L64 58H35L17 61Z"/>
+ <path fill="#d58c59" d="M1 11L33 13L46 10L31 15ZM21 34Q47 39 61 33L52 37L24 36Z"/>
+</g>
+<g transform="translate(128 448)">
+ <rect width="32" height="64" fill="#ed882f"/><rect x="32" width="32" height="64" fill="#ce4a33"/>
+ <path fill="#fcb646" d="M0 0H32V30L15 34L0 29Z"/>
+ <path fill="#f37048" d="M32 0H64V28L45 37L32 32Z"/>
+ <path fill="#ffd974" d="M4 23L14 12L9 22ZM41 24L52 11L48 21Z"/>
 </g>
 </svg>

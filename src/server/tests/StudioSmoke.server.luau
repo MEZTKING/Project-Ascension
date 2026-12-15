@@ -39,6 +39,20 @@ for _,x in {-23,23} do
  local floor=workspace:Raycast(Vector3.new(x,5,32),Vector3.new(0,-4,0),params)
  assert(floor and floor.Instance.Name=="Foundation","Missing shop floor")
 end
+for _,x in {-22,0,22} do
+ for z=42,54 do
+  local hit=workspace:Raycast(Vector3.new(x,6,z),-Vector3.yAxis*6,params)
+  local shrineLanding=x==0 and z==54
+  local expected=if shrineLanding then "AltarStep" else "BridgeDeck"
+  assert(hit and hit.Instance.Name==expected,"Missing crossing at "..x..", "..z)
+ end
+ for _,rock in village:GetChildren() do
+  if rock.Name=="Outcrop" and rock:IsA("BasePart") then
+   local radius=rock.Size.Magnitude*.57
+   assert(math.abs(rock.Position.X-x)>4+radius or math.abs(rock.Position.Z-48)>6.5+radius,"Bridge buried by rock")
+  end
+ end
+end
 for i=0,383 do
  local a = i*math.pi/192
  local direction = Vector3.new(math.cos(a),0,math.sin(a))

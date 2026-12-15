@@ -1,5 +1,8 @@
 # Known issues
 
+- v0.4.13 uses local decorative villagers and boats. Their movement is cosmetic and unsynchronized. The canal is shallow scenery. Reflections use environment specular and painted highlights. Wind and water use filtered built-in sounds pending original recordings.
+- The narrow market lanes switch to first person. Check camera transitions on physical devices, small portrait HUDs and gamepads. Test streaming and low-memory fallback on published test hardware. The fallback provides bridge support and counters without the complete street kit.
+
 - Shop visits use first person. Test indoor respawn, multiplayer, physical touch and gamepad. A rejected quest claim (for example a full inventory) leaves Claim reward available without explaining the rejection. The native fallback omits Blender-only furnishings.
 
 - [Studio evidence and remaining checks](docs/testing/TESTING.md). Solo prototype only. No multiplayer, sustained performance, real touch or controller certification.

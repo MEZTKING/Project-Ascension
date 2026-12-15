@@ -81,6 +81,8 @@ local function coast(geometry: any)
   local name=source.Name
   if name=="Sea" then
    local water=mount(source,"Sea",CFrame.new(0,-7.42,0),Vector3.one)
+   water.Material=Enum.Material.SmoothPlastic
+   water.Reflectance=.14
    water.Color=Color3.fromRGB(211,233,238)
    local tween=game:GetService("TweenService"):Create(water,TweenInfo.new(4.5,Enum.EasingStyle.Sine,Enum.EasingDirection.InOut,-1,true),
     {Position=water.Position+Vector3.new(1.7,.14,.6)})
@@ -108,6 +110,10 @@ local function coast(geometry: any)
  village.ChildAdded:Connect(install)
  for _,source in village:GetChildren() do install(source) end
  print("[Village] Tidework ready")
+ for _,name in {"Shoji","Crown","Citrus","Ceramics","Bridge","Bamboo","Sedge","Skiff","Wake"} do
+  kit[name]=build(name,geometry[name],paint)
+ end
+ require(script.Parent:WaitForChild("LivingStreet")).install(village,mount)
 end
 
 local function start()
