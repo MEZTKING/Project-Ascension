@@ -1,5 +1,7 @@
 # Known issues
 
+- The shrine banks use decorative geometry above the existing shallow channel. Server collision follows the simpler banks. Low-memory fallback was exercised by forcing an allocation error in Studio. Actual device allocation and multiplayer streaming remain untested.
+
 - v0.4.13 uses local decorative villagers and boats. Their movement is cosmetic and unsynchronized. The canal is shallow scenery. Reflections use environment specular and painted highlights. Wind and water use filtered built-in sounds pending original recordings.
 - The narrow market lanes switch to first person. Check camera transitions on physical devices, small portrait HUDs and gamepads. Test streaming and low-memory fallback on published test hardware. The fallback provides bridge support and counters without the complete street kit.
 

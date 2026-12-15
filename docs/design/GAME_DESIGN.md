@@ -1,5 +1,6 @@
 # Project Ascension — Game Design v0.0.1
 Status: planning baseline, 2026-12-14. Working title.
+See the [current island guide](SAKURA_COAST.md) for implemented environments and seasonal behaviour.
 ## Confirmed direction
 Open-world Roblox action RPG. Blox Fruits inspires combat, island exploration and progression; The Strongest Battlegrounds inspires original animation quality ONLY; Sailor Piece inspires power acquisition; World // Zero inspires dungeons.
 Core loop: explore, quest, fight, collect, master, evolve, tackle harder content.

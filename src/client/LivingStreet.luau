@@ -5,7 +5,7 @@ local player=game.Players.LocalPlayer
 local v,cf,rot=Vector3.new,CFrame.new,CFrame.Angles
 type Mount=(Instance,string,CFrame,Vector3)->MeshPart
 
-function Street.install(village:Instance,mount:Mount)
+function Street.install(village:Instance,mount:Mount,riverReady:boolean)
  local folder=Instance.new("Folder")
  folder.Name="DawnMarket"
  folder.Parent=village
@@ -37,7 +37,7 @@ function Street.install(village:Instance,mount:Mount)
    local part=place("Shoji",x+side,2,28.19)
    table.insert(doors,{part=part,base=part.CFrame,x=x,side=side,open=0})
   end
-  for _,spot in {{31,32},{33,37},{30,52},{11,51},{27,12},{36,20},{41,55}} do
+  for _,spot in {{31,32},{33,37},{30,54},{11,54},{27,12},{36,20},{41,55}} do
    plant("Bamboo",s*spot[1],spot[2])
   end
   for _,spot in {{8,36},{11,40},{15,44},{29,43},{33,53},{9,54},{29,18},{13,17},{35,29},{42,52},{54,11},{47,67}} do
@@ -49,6 +49,13 @@ function Street.install(village:Instance,mount:Mount)
   end
  end
  for _,x in {-22,0,22} do place("Bridge",x,1,48) end
+ if riverReady then
+  place("Riverbank",0,1,48)
+  for _,spot in {{-31,1.1},{-16,-.6},{-9,1},{-6,-1.2},{7,.94},{12,-1.1},{16,.4},{29,-.9},{33,.84}} do
+   local patch=place("WaterLily",spot[1],1.24,48+spot[2],spot[1]*.83)
+   patch.CastShadow=false
+  end
+ end
  local ripples={}
  for i=1,24 do
   local p=Instance.new("Part")
@@ -60,14 +67,14 @@ function Street.install(village:Instance,mount:Mount)
   p.CastShadow=false
   p.Size=v(random:NextNumber(.6,2.9),.034,.095)
   p.Color=Color3.fromRGB(202,249,221)
-  p.Position=v(random:NextNumber(-34,34),1.21,random:NextNumber(45,51))
+  p.Position=v(random:NextNumber(-34,34),1.21,random:NextNumber(46,50))
   p.Parent=folder
   table.insert(ripples,p)
  end
  local wake=place("Wake",0,0,0)
  wake.CastShadow=false
  local base=wake.CFrame
- local hidden={BridgeDeck=true,BridgeRail=true,MarketCounter=true,MarketPost=true,MarketShade=true}
+ local hidden={Bank=riverReady,BridgeDeck=true,BridgeRail=true,MarketCounter=true,MarketPost=true,MarketShade=true}
  -- Non-colliding roof trim can pass between the camera and the avatar.
  local trim: {BasePart}={}
  local overhead={Crown=true,Tile=true,Bargeboard=true,Canopy=true,Eave=true,Awning=true,

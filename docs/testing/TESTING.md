@@ -1,3 +1,11 @@
+# Studio checks for v0.5.1-dev
+
+2026-12-15, local BankQA and CrossingBanks builds with temporary profiles and iPhone 6 Plus simulation. Use RunSmoke on the StudioSmoke script before Play. Verify both specs and the smoke pass in Output. The validator checks the complete span of every riverbank triangle against all three crossing corridors.
+
+- First inspection showed bamboo in the water and gaps in stepped handrails. Moved plants uphill and replaced the stepped rails with joined sloping faces. Retested [spring](screens/CanalSpring.jpg), [autumn](screens/CanalAutumn.jpg) and [night](screens/CanalNight.jpg) using staged cameras with combat hidden. A focused 60-frame nighttime sample measured 55.5 FPS, 39,037 triangles and 35 draws. This short desktop sample cannot establish phone performance.
+- In a disposable copy only, insert an error at the start of the riverReady protected call in VillageArt. The expected warning was Native banks retained. The native Bank had LocalTransparencyModifier 0, no Riverbank or lilies appeared, and Citrus and Bridge remained. Restore the original source before the normal run. The native Bank modifier returned to 1 with a Riverbank and nine WaterLily meshes.
+- The initial fallback run failed the spawn assertion. Moving the sample earlier exposed a zero position before placement on both paths. Wait for PostSimulation and Workspace membership with a five-second timeout. Keep the original radius of 12 studs. Two normal runs and one injected-failure run then passed. The injected error was removed and RunSmoke cleared.
+
 # Studio checks for v0.5.0-dev
 
 Local PaletteQA with temporary profiles and iPhone 6 Plus simulation. Both server specs, shop and bridge checks, and shoreline smoke passed. Use the client command bar during Play to set Lighting's PreviewCoastSeconds attribute. Clear it with nil to resume the live clock. The preview is Studio-only.

@@ -91,8 +91,17 @@ def build_street(panel, beam, finish):
         y=.18+.88*(1-(z/6)**2)
         beam(0,y-.12,z,8,.24,.98,'cedar')
         for s in (-1,1):
-            for dy in (1,2.14):
-                beam(s*3.86,y+dy,z,.22,.21,1.08,'lacquer')
+            # Join adjacent sections exactly along the arched profile.
+            if i<12:
+                for dy in (1,2.14):
+                    def section(t):
+                        h=.18+.88*(1-(t/6)**2)+dy
+                        return [(s*3.86+a,h+b,t) for a,b in
+                                ((-.12,-.11),(.12,-.11),(.12,.11),(-.12,.11))]
+                    front,back=section(z),section(z+1)
+                    for k in range(4):
+                        q=(k+1)%4
+                        panel([front[k],front[q],back[q],back[k]],'lacquer')
             if i%3==0:
                 beam(s*3.86,y+.95,z,.41,2.95,.41,'lacquer')
                 beam(s*3.86,y+2.52,z,.51,.28,.51,'glaze')

@@ -115,7 +115,13 @@ local function coast(geometry: any)
  for _,name in {"Shoji","Crown","Citrus","Ceramics","Bridge","Bamboo","Sedge","Skiff","Wake","Wisteria"} do
   kit[name]=build(name,geometry[name],paint)
  end
- require(script.Parent:WaitForChild("LivingStreet")).install(village,mount)
+ local riverReady,reason=pcall(function()
+  for _,name in {"WaterLily","Riverbank"} do
+   kit[name]=build(name,geometry[name],paint)
+  end
+ end)
+ if not riverReady then warn("[Village] Native banks retained",reason) end
+ require(script.Parent:WaitForChild("LivingStreet")).install(village,mount,riverReady)
 end
 
 local function start()

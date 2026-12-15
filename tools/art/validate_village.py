@@ -24,6 +24,17 @@ assert street<=models.keys()
 assert sum(len(models[n]["triangles"]) for n in street)<10000
 assert max(abs(x) for x,y,z in models["Shoji"]["vertices"])<=1.01
 assert max(abs(z) for x,y,z in models["Bridge"]["vertices"])<6.65
+# No bank triangle may bridge a protected corridor, even when its vertices clear it.
+for tri in models["Riverbank"]["triangles"]:
+    xs=[models["Riverbank"]["vertices"][i-1][0] for i in tri[:3]]
+    for center in (-22,0,22):
+        assert max(xs)<=center-4.39 or min(xs)>=center+4.39
+bank=models["Riverbank"]
+assert len(bank["triangles"])<6000
+for x,y,z in bank["vertices"]:
+    assert min(abs(x-center) for center in (-22,0,22))>=4.39, (x,z)
+    assert -.6<=y<=1.2 and abs(z)<6
+assert len(models["WaterLily"]["triangles"])<=80
 strand=models["Strand"]["vertices"]
 assert len(strand)==192*5*4
 for k in range(0,len(strand),20):

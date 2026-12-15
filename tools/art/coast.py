@@ -88,6 +88,8 @@ def make_coast(verts, faces, uvs, finish):
         panel(top[::-1],paint)
         panel(bottom,paint)
 
+    from riverbank import build_banks
+    build_banks(panel,finish)
     from street import build_street
     build_street(panel,beam,finish)
     for name,dye in [('TeaHouse','red'),('Weaver','blue')]:

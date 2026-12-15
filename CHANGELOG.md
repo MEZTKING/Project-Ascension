@@ -1,4 +1,8 @@
 # Changelog
+## v0.5.1-dev — Shrine channel
+- Sculpted the riverbanks, added nine lily patches, joined handrail sections and moved bamboo away from the water.
+- Isolated the optional river mesh allocation from the market and kept native banks on failure.
+- Fixed premature spawn sampling in Studio smoke tests. Added triangle clearance checks and a [Sakura Coast guide](docs/design/SAKURA_COAST.md).
 ## v0.5.0-dev — Sakura Coast
 - Added a shared per-server clock, four seasonal palettes and independent Ember Isle nights. Autumn blends Moonlit Tide foliage and wisteria with warm lanterns.
 - Added two flowering trees, a Blender wisteria mesh, atlas tone mapping, automated clock checks and Studio previews.

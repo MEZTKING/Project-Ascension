@@ -1,6 +1,10 @@
 # Roadmap
 
-Current focus is stabilization before island expansion. The Archive and solo smoke checks landed in v0.4.6-dev. Next verify mobile combat, multiplayer isolation, persistence and visual quality. See [test evidence](docs/testing/TESTING.md).
+Current development build is v0.5.1-dev. The [Sakura Coast guide](docs/design/SAKURA_COAST.md) covers the market, shops, seasonal clock and shrine crossings. The world milestone remains open.
+
+1. Continue terrain work from the shrine banks to the beach, preserving the combat floor and collision checks.
+2. Refine the tea house, foliage silhouettes and material scale using matching Studio camera angles across seasons.
+3. Validate low-memory behaviour, physical phone controls, multiplayer isolation, persistence and a full seasonal cycle. See [test evidence](docs/testing/TESTING.md).
 
 - [ ] v0.0.1 Initialization: design, architecture, Rojo setup, local verification
 - [ ] v0.1.0 Foundation: versioned player data, item definitions, inventory, persistence tests

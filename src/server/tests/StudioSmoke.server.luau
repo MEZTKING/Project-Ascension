@@ -14,12 +14,21 @@ assert(remotes and remotes:WaitForChild("CombatAction",10) and remotes:FindFirst
 local deadline = os.clock()+30
 repeat task.wait(.1) until #Players:GetPlayers()>0 or os.clock()>deadline
 local player = assert(Players:GetPlayers()[1],"Player failed to join")
+-- Capture spawn before session readiness can let a moving tester leave the plaza.
+local character = player.Character or player.CharacterAdded:Wait()
+local root = character:WaitForChild("HumanoidRootPart",5)
+assert(root and root:IsA("BasePart"),"Missing spawn root")
+-- CharacterAdded can precede placement. Inspect the first simulated position.
+local placementDeadline=os.clock()+5
+repeat
+ game:GetService("RunService").PostSimulation:Wait()
+until character:IsDescendantOf(workspace) or os.clock()>placementDeadline
+assert(character:IsDescendantOf(workspace),"Character never entered Workspace")
+local spawnPosition=root.Position
+assert((spawnPosition-Vector3.new(0,4,25)).Magnitude<12,"Expected safe spawn, observed "..tostring(spawnPosition))
 repeat task.wait(.1) until player:GetAttribute("EquippedPower") or os.clock()>deadline
 local p = assert(Session.get(player),"No temporary session")
 assert(p.Powers.flame and p.EquippedPower=="flame" and not p.Inventory.flame)
-local character = player.Character or player.CharacterAdded:Wait()
-local root = character:WaitForChild("HumanoidRootPart",5)
-assert(root and root:IsA("BasePart") and (root.Position-Vector3.new(0,4,25)).Magnitude<12,"Expected safe spawn")
 local village = workspace.AscensionTraining.Village
 assert(village:FindFirstChild("Sea") and village:FindFirstChild("PilgrimWay") and village:FindFirstChild("SpiritCore"))
 -- Check that the modeled shoreline has walkable server support, including corners.

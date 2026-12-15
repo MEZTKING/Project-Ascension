@@ -75,3 +75,8 @@ Blender 5.3.1 exported the street kit in tools/art/street.py. The project-local 
 The server stamps CoastEpoch when the world opens. Clients derive their phase from that stamp and synchronized server time. New servers begin at 10 AM in spring. One real minute advances the clock an hour. Each dawn starts the next season with a two-minute blend. This is a per-server art cycle, independent of progression and calendar dates. Adjust timing in CoastCycle and its CLI tests together.
 
 SeasonPaint reads the four 256-square regions once, preserving trunk and architecture UVs. It rebuilds changed palettes in strips from immutable luminance, so successive seasons cannot accumulate colour drift. Keep the two foliage quadrants and tile quadrant of Atlas and the upper right Meadow quadrant of Tidework aligned with those regions. The purple flower swatch lies within the slate region, like the existing cedar and ceramic patches. Wisteria hangs from the eaves only in autumn. Winter is a frost palette without physical snow.
+
+## Shrine channel, v0.5.1-dev
+Run the Living Village build commands above. tools/art/coast.py imports tools/art/riverbank.py during the Blender build. The Riverbank origin is (0, 1, 48) in Studio. Its 4,129 triangles cover both sides of the canal. Each of the nine WaterLily instances shares one 72-triangle mesh. Both sample Tidework. The seasonal grass region colours the moss and lily pads.
+
+Keep bank geometry at least 4.39 studs from the crossing centrelines at X −22, 0 and 22. The validator checks triangle spans, height, depth and mesh budgets. Check art at rail height and from the path. Review the [fallback test](../testing/TESTING.md) after changing the load order.
